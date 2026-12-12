@@ -27,4 +27,8 @@ export const SCHEMA_SERIES = "v0.5";
 export const CATALOG_REPO = "CGIAR-Sustainable-Farming/catalog";
 
 export const CDH_CATALOG = "https://cgiar-climate-data-hub.github.io/catalog/";
-export const FEATURED_CDH_IDS = ["npkgrids", "soilgrids", "spam2020"] as const;
+export const FEATURED_CDH_IDS = [
+  "npkgrids",
+  "soilgrids-250m",
+  "spam2020",
+] as const;

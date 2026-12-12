@@ -1,0 +1,477 @@
+# SFP DESCRIPTIVE METADATA DRAFT: public asset access does not imply catalogue approval.
+# Published description commit: 5b89bb016966edd7dedd90ed82b7e078aa3e90e1
+# Original-file data commit: 131821c7db9f474a36194bb24a6392670be2ecbf
+# Remaining formal fields: licence, licensor, citation or DOI.
+# yaml-language-server: $schema=https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/schemas/profiles/cdh.schema.json
+cdh_schema_version: v0.5.0
+extensions:
+  - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
+id: era-carob-sf001
+title: ERA–Carob agronomy and seasonal weather (SF-001)
+version: 2026-12-11-float32
+created: "2026-11-13"
+updated: "2026-12-12"
+resource_type: dataset
+description:
+  Harmonised Evidence for Resilient Agriculture (ERA) and Carob agronomic observations with
+  seasonal weather estimates, their long climate linkage input, and a daily weather companion. The observation
+  table retains source-specific row grain and original identifiers for study-level comparisons. CHIRPS
+  v3 rainfall and ERA5-Land temperature estimates describe shared trial windows; they are not field measurements
+  or independent treatment-level weather histories. A separate daily history file supports matching-calendar
+  baseline calculations across all 7,501 distinct valid observation coordinate pairs.
+keywords:
+  - agronomy
+  - crop yield
+  - field trials
+  - agricultural management
+  - irrigation
+  - soil organic carbon
+  - treatment comparisons
+  - meta-analysis
+  - ERA
+  - Carob
+access: public
+access_note:
+  Public Hugging Face distribution. The four original downloads are pinned to the data commit.
+  The snapshot label identifies these bytes. Harvard Dataverse archival version and DOI are pending.
+attribution:
+  Retain original ERA and Carob study references, source identifiers and source-specific licence
+  terms. Join Carob dataset_id to the accompanying per-dataset citation/terms lookup for source == carob.
+  Credit CHIRPS v3 RNL rainfall and ECMWF ERA5-Land temperature according to the provider notices included
+  with the dataset card. Dataset and software DOIs are pending; cite snapshot 2026-12-11-float32 and
+  data revision 131821c7db9f474a36194bb24a6392670be2ecbf. The proposed Dataverse dataset DOI and exact version will identify the archival
+  dataset; the Zenodo software version DOI will be a related identifier.
+contact:
+  - name: Peter Steward
+    organization: Alliance of Bioversity International and CIAT
+    email: P.Steward@cgiar.org
+    roles:
+      - point-of-contact
+      - maintainer
+  - name: Brayden Youngberg
+    organization: Alliance of Bioversity International and CIAT
+    email: b.youngberg@cgiar.org
+    roles:
+      - maintainer
+  - name: Andres Aguilar Ariza
+    organization: Alliance of Bioversity International and CIAT
+    email: Andres.Aguilar@cgiar.org
+    roles:
+      - maintainer
+  - name: Namita Joshi
+    organization: Alliance of Bioversity International and CIAT
+    email: N.Joshi@cgiar.org
+    roles:
+      - maintainer
+  - name: Oscar Vicente Bautista-Cespedes
+    organization: International Institute of Tropical Agriculture
+    email: O.Bautista@cgiar.org
+    roles:
+      - maintainer
+cdh:
+  domain:
+    - agricultural-production
+    - land
+    - climate
+  usage:
+    intended_uses:
+      - Discover agronomic studies by country, crop and reported outcome.
+      - Screen within-study treatment comparisons using raw outcomes, units and error types.
+      - Compare seasonal weather exposure for observations with accepted dates and coordinates, retaining
+        shared site-season grouping.
+      - Calculate matching-calendar weather baselines from the daily history, requiring complete reference-window
+        values per variable.
+    not_recommended_for:
+      - use: Treating each row as an independent experiment
+        reason:
+          Repeated outcomes, shared publications and common weather exposure require study-level grouping
+          and overlap review.
+      - use: Assuming weather coverage for every agronomic observation
+        reason:
+          At least one feature is linked to 94,844 of 357,270 observations (10,978 ERA and 83,866
+          Carob rows), across 9,096 site-seasons. Unlinked rows remain with missing weather. Corrected ERA
+          dates are screened; unresolved source-date holds are retained.
+      - use: Treating the daily companion as continuous station observations
+        reason:
+          Provider estimates cover the union of linked windows, from 30 days before planting through
+          harvest. Gaps between trials may be absent. Daily minimum and maximum temperature each have 1,190
+          missing values; rainfall has none.
+      - use: Treating this package as complete crop-model inputs
+        reason:
+          Daily solar radiation and validated soil profiles by depth are absent. Rainfall alone does
+          not establish crop water stress.
+      - use: Assuming all historical baselines are complete or filling provider gaps with zero
+        reason:
+          History retains null weather estimates, including rainfall before 1981. Require complete
+          days for the chosen baseline and variable; coordinates and calendar rows alone do not establish
+          weather completeness.
+processing:
+  - id: source
+    description:
+      "Corrected ERA archive 2026-11-23-issue94 replaces the older 12 May 2025 date build. It
+      preserves non-date values and source row ordinals. ERA SHA-256: c8cd1eac0f2fa3686519b5cc4f26b7ab72d4bdcc7945caad4944eb9eb376d717.
+      Carob archive SHA-256: fefb0cf74bcf22d82e2e2de7df59a805aa4bc9a2d7b480c7f6b86403bd524f89. Carob ZIP
+      member dates are not verified publication dates."
+    derived_from:
+      - title: Corrected ERA agronomy input bundle
+        url: https://digital-atlas.s3.amazonaws.com/era/data/packaged/era_agronomy_bundle_2026-11-23-issue94.tar.gz
+        version: 2026-11-23-issue94
+      - title: Pinned Carob agronomy CC archive
+        url: https://geodata.ucdavis.edu/carob/carob_agronomy-cc.zip
+  - id: harmonise-and-link
+    description:
+      Retain 110,277 ERA outcomes from 1,622 study IDs and 246,993 Carob rows from 201 datasets.
+      Harmonise supported units and crop identities while retaining unresolved mappings and raw values.
+      Join 1,042,344 long climate feature rows to observations by source and source_row, producing 357,270
+      rows and 362 columns. All 900 source-date hold entries remain in the embedded era_carob provenance.
+      Toolkit 0.1.0 supplies generic weather statistics, not crop-specific stress ratings or water-balance
+      estimates.
+    code:
+      url: https://github.com/CGIAR-AgWise/era-carob/tree/ebe1621c111f2664f48260f2a736b83ac95bf3a1
+      version: ebe1621c111f2664f48260f2a736b83ac95bf3a1
+  - id: daily-companion
+    description:
+      Sample UCSB-CHC/CHIRPS/V3/DAILY_RNL rainfall and ECMWF/ERA5_LAND/DAILY_AGGR temperatures
+      at trial coordinates using native provider grids. The companion has 695,282 unique site-days at 2,097
+      coordinate pairs, from 1981-01-30 to 2025-01-24, within linked trial windows only. Its embedded dataset_sha256
+      identifies the paired observation file. Daily provider estimates may differ from independently archived
+      seasonal extraction values.
+    code:
+      url: https://github.com/CGIAR-AgWise/era-carob/tree/ebe1621c111f2664f48260f2a736b83ac95bf3a1
+      version: ebe1621c111f2664f48260f2a736b83ac95bf3a1
+  - id: daily-history
+    description:
+      The supplied history producer climate/history_parquet.py has SHA-256 89a1f483830e6b9aa5cc8c440c1e87a7dfa59540d421000b10101565b9ac4892.
+      Its software release is pending; the earlier dataset-build commit is not asserted to identify this
+      new producer. History retains float64 coordinates and date32 days, with float32 rainfall and Celsius
+      temperatures, byte-stream split and Zstandard level 9 as documented by the producer. The selected
+      file has 208,212,758 rows and six columns; embedded dataset_sha256 links to the unchanged observations.
+      Upstream verification against the prior float64 file reports zero rainfall error, maximum absolute
+      temperature error 1.5258789289873675e-06 degC, and no changes at rainfall >=1 mm/day or Tmax >=35
+      or >=40 degC. Those precision comparisons are supplied evidence, not newly repeated at SFP intake.
+additional_links:
+  - rel: describedby
+    title: Rendered consumer linkage guide
+    url: https://cgiar-agwise.github.io/era-carob/climate/docs/linkage-guide.html
+  - rel: describedby
+    title: Parquet audit and software review (PR 15; release approval pending)
+    url: https://github.com/CGIAR-AgWise/era-carob/pull/15
+  - rel: describedby
+    title: Pinned linkage guide source
+    url: https://github.com/CGIAR-AgWise/era-carob/blob/ebe1621c111f2664f48260f2a736b83ac95bf3a1/climate/docs/linkage-guide.md
+  - rel: describedby
+    title: "Agronomic dictionary: 351 fields; coverage counts are historical"
+    url: https://github.com/CGIAR-AgWise/era-carob/blob/ebe1621c111f2664f48260f2a736b83ac95bf3a1/report/field_dictionary.csv
+  - rel: describedby
+    title: Seasonal feature units, provider versions and windows
+    url: https://github.com/CGIAR-AgWise/era-carob/blob/ebe1621c111f2664f48260f2a736b83ac95bf3a1/climate/feature_windows.csv
+  - rel: describedby
+    title: Exact input archive URLs and SHA-256 pins
+    url: https://github.com/CGIAR-AgWise/era-carob/blob/ebe1621c111f2664f48260f2a736b83ac95bf3a1/audit/inputs.json
+  - rel: describedby
+    title: Candidate cross-source publication links for overlap screening
+    url: https://github.com/CGIAR-AgWise/era-carob/blob/ebe1621c111f2664f48260f2a736b83ac95bf3a1/report/audit/publication_links.csv
+  - rel: describedby
+    title: SF-003 schema documentation and source-date holds
+    url: https://github.com/CGIAR-AgWise/era-carob/blob/ebe1621c111f2664f48260f2a736b83ac95bf3a1/docs/SF-003.md
+  - rel: about
+    title: ERA–Carob public dataset repository and card
+    url: https://huggingface.co/datasets/CGIAR-SFP/era-carob
+  - rel: describedby
+    title: Pinned public dataset card, attribution and provider notices
+    url: https://huggingface.co/datasets/CGIAR-SFP/era-carob/blob/9686a29db2dbec4961e9e94064a014f0507c0781/README.md
+  - rel: describedby
+    title: Per-dataset Carob citations and source licence lookup (join on dataset_id)
+    url: https://huggingface.co/datasets/CGIAR-SFP/era-carob/resolve/5b89bb016966edd7dedd90ed82b7e078aa3e90e1/carob-source-terms.json
+  - rel: describedby
+    title: Pinned technical manifest with original-file coverage and provenance
+    url: https://huggingface.co/datasets/CGIAR-SFP/era-carob/resolve/5b89bb016966edd7dedd90ed82b7e078aa3e90e1/metadata.json
+  - rel: describedby
+    title: SHA-256 checksums for the original public files
+    url: https://huggingface.co/datasets/CGIAR-SFP/era-carob/resolve/131821c7db9f474a36194bb24a6392670be2ecbf/SHA256SUMS
+structures:
+  - name: observations
+    variables:
+      - name: source
+        data_type: string
+        description: Source archive, either era or carob.
+      - name: source_row
+        data_type: int32
+        description:
+          One-based row in pinned ERA Data.Out or Carob wide table. Pair with source to identify
+          a row within this build.
+      - name: dataset_id
+        data_type: string
+        description:
+          Source-scoped ERA study ID or Carob dataset ID. Use Carob ID to retrieve citation and
+          rights metadata.
+      - name: trial_id
+        data_type: string
+        description: Carob trial identifier within dataset. Missing throughout ERA.
+      - name: country
+        data_type: string
+        description: Reported country label for the observation.
+      - name: crop_raw
+        data_type: string
+        description: Original product label, including mixtures.
+      - name: crop
+        data_type: string
+        description: Resolved product identity. Missing when mapping remains ambiguous.
+      - name: yield
+        data_type: float64
+        unit: kg ha-1
+        description:
+          Harvestable yield per hectare. Check harvest part, moisture basis and source unit before
+          pooling.
+      - name: yield_part
+        data_type: string
+        description: Harvested plant part where identified.
+      - name: soil_SOC
+        data_type: float64
+        unit: "%"
+        description: Soil organic carbon mass concentration.
+      - name: era_soc_stock_mg_ha
+        data_type: float64
+        unit: Mg ha-1
+        description: ERA soil organic carbon stock per hectare.
+      - name: era_value_raw
+        data_type: string
+        description: Original ERA outcome value. Interpret with era_outcome_raw and era_unit_raw.
+      - name: era_outcome_raw
+        data_type: string
+        description: ERA outcome label before harmonisation.
+      - name: era_unit_raw
+        data_type: string
+        description: Original case-sensitive ERA outcome unit.
+      - name: era_control_raw
+        data_type: string
+        description: Source control designation for within-study treatment comparisons.
+      - name: planting_date_raw
+        data_type: string
+        description:
+          Pre-screen planting text decoded from the corrected ERA archive; original tokens and
+          correction statuses remain in the source date audit.
+      - name: season_precip_total
+        data_type: float64
+        description: Sum of rainfall from planting through harvest, inclusive.
+        unit: mm
+      - name: season_rainy_days
+        data_type: float64
+        description: Count of season days with rainfall at least 1 mm.
+        unit: days
+      - name: season_dry_days_NDD
+        data_type: float64
+        description: Count of season days with rainfall below 1 mm, consecutive or isolated.
+        unit: days
+      - name: season_max_dry_spell
+        data_type: float64
+        description:
+          Length of longest detected spell of at least seven consecutive days below 1 mm rainfall
+          per day; zero when none qualifies.
+        unit: days
+      - name: season_tavg_mean
+        data_type: float64
+        description: Season mean of the midpoint of daily maximum and minimum temperature.
+        unit: degC
+      - name: season_tmax_mean
+        data_type: float64
+        description: Season mean of daily maximum temperature.
+        unit: degC
+      - name: season_tmin_mean
+        data_type: float64
+        description: Season mean of daily minimum temperature.
+        unit: degC
+      - name: season_tmax_max
+        data_type: float64
+        description: Highest daily maximum temperature during the season.
+        unit: degC
+      - name: season_heat_days_NTx35
+        data_type: float64
+        description: Count of season days with maximum temperature at or above 35 degC.
+        unit: days
+      - name: season_heat_days_NTx40
+        data_type: float64
+        description: Count of season days with maximum temperature at or above 40 degC; included in NTx35.
+        unit: days
+      - name: preplanting_precip_total_30d
+        data_type: float64
+        description:
+          Rainfall total from planting minus 30 days to planting minus one day; requires 30 returned
+          nonmissing daily rainfall records.
+        unit: mm
+      - name: latitude
+        data_type: float64
+        description: Trial latitude; positive north.
+        unit: degree
+      - name: longitude
+        data_type: float64
+        description: Trial longitude; positive east.
+        unit: degree
+      - name: planting_date
+        data_type: string
+        description: Accepted planting date; ISO day text where available.
+      - name: harvest_date
+        data_type: string
+        description: Accepted harvest date; ISO day text where available.
+  - name: climate-linkage
+    variables:
+      - name: source
+        data_type: string
+        description: ERA or Carob source; first part of observation key.
+      - name: source_row
+        data_type: int32
+        description: One-based row in pinned source table; pair with source.
+      - name: latitude
+        data_type: float64
+        description: Trial latitude in decimal degrees, positive north.
+        unit: degree
+      - name: longitude
+        data_type: float64
+        description: Trial longitude in decimal degrees, positive east.
+        unit: degree
+      - name: planting_date
+        data_type: date
+        description: Accepted planting day anchoring the feature window.
+      - name: window_start
+        data_type: date
+        description: First included day of feature window.
+      - name: window_end
+        data_type: date
+        description: Last included day of feature window.
+      - name: variable
+        data_type: string
+        description: One of the eleven seasonal or preplanting feature names.
+      - name: units
+        data_type: string
+        description: "Per-row unit: mm, days or degC; interpret with variable."
+      - name: value
+        data_type: float64
+        description: Finite summary in the per-row units; missing features have no long row.
+      - name: grid_id
+        data_type: string
+        description: "Builder cell label at provider spacing: 0.05 degrees for CHIRPS or 0.1 degrees for ERA5-Land."
+      - name: provider_version
+        data_type: string
+        description: Weather product, Earth Engine source and toolkit version used.
+      - name: site_season_id
+        data_type: string
+        description:
+          Run-local identifier grouping latitude, longitude, crop, planting and harvest dates;
+          unstable across builds.
+  - name: daily-weather
+    variables:
+      - name: latitude
+        data_type: float64
+        description: Trial latitude, positive north.
+        unit: degree
+      - name: longitude
+        data_type: float64
+        description: Trial longitude, positive east.
+        unit: degree
+      - name: date
+        data_type: date
+        description: Day within the union of linked trial windows.
+      - name: rain_mm
+        data_type: float64
+        description: CHIRPS v3 RNL daily rainfall estimate; no missing values in this snapshot.
+        unit: mm d-1
+      - name: tmin_c
+        data_type: float64
+        description: ERA5-Land daily minimum temperature; 1,190 missing values.
+        unit: degC
+      - name: tmax_c
+        data_type: float64
+        description: ERA5-Land daily maximum temperature; 1,190 missing values.
+        unit: degC
+  - name: daily-history
+    variables:
+      - name: latitude
+        data_type: float64
+        description: Trial latitude, positive north.
+        unit: degree
+      - name: longitude
+        data_type: float64
+        description: Trial longitude, positive east.
+        unit: degree
+      - name: date
+        data_type: date
+        description:
+          Calendar day, 1950-01-02 through 2025-12-31 inclusive; every date exists at each valid
+          site, even where weather is null.
+      - name: rain_mm
+        data_type: float32
+        description:
+          CHIRPS v3 RNL daily rainfall estimate from 1981-01-01; earlier dates and provider/spatial
+          gaps are null. Zero remains a returned zero estimate.
+        unit: mm d-1
+      - name: tmin_c
+        data_type: float32
+        description:
+          ERA5-Land daily minimum temperature from 1950-01-02, subject to provider/spatial gaps;
+          stored as float32 Celsius.
+        unit: degC
+      - name: tmax_c
+        data_type: float32
+        description:
+          ERA5-Land daily maximum temperature from 1950-01-02, subject to provider/spatial gaps;
+          stored as float32 Celsius.
+        unit: degC
+data:
+  - name: era-carob-climate.parquet
+    description:
+      Primary user download. Harmonised agronomic observations and eleven weather features; retain
+      embedded era_carob provenance. 357,270 rows × 362 columns. Selected agronomic discovery fields plus
+      all eleven weather fields are listed here. Linked agronomic dictionary describes the remaining fields.
+      Pair source and source_row for build-local identity.
+    structures:
+      - observations
+    media_type: application/vnd.apache.parquet
+    file_size: 9724112
+    checksum: sha256:065c91e42f3aaf5dcd3606f674f31914f3568776076ca2664130372659f09501
+    locations:
+      - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob/resolve/131821c7db9f474a36194bb24a6392670be2ecbf/era-carob-climate.parquet
+        title: Original Parquet file
+  - name: climate.parquet
+    description:
+      Production long climate linkage input; retain for provider, grid, window and source-row
+      provenance. 1,042,344 long rows × 13 columns; one finite feature per observation and variable.
+    structures:
+      - climate-linkage
+    media_type: application/vnd.apache.parquet
+    file_size: 1763432
+    checksum: sha256:75c1b7d6463ed9628480843efa758c8c9c49a181ea78a8bb9b1388f160111b96
+    locations:
+      - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob/resolve/131821c7db9f474a36194bb24a6392670be2ecbf/climate.parquet
+        title: Original Parquet file
+  - name: era-carob-daily.parquet
+    description:
+      Daily weather companion paired to the observation SHA-256 in its schema metadata. 695,282
+      unique site-days × 6 columns, at 2,097 sites. Pair latitude, longitude and date. Covers linked trial
+      windows only, 1981-01-30 through 2025-01-24; gaps between windows may have no rows.
+    structures:
+      - daily-weather
+    media_type: application/vnd.apache.parquet
+    file_size: 7214677
+    checksum: sha256:a33cd7232f0af7f0ae9431339f3342b578369ab24a14b1f5d5e7449fee4d1837
+    locations:
+      - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob/resolve/131821c7db9f474a36194bb24a6392670be2ecbf/era-carob-daily.parquet
+        title: Original Parquet file
+  - name: era-carob-history.parquet
+    description:
+      "Daily histories for baseline calculations: 208,212,758 site-days × 6 columns across 7,501
+      valid observation coordinates. Exactly 842,730,299 bytes. Weather is float32; coordinates remain float64.
+      Use the supplied history guide and completeness rules."
+    structures:
+      - daily-history
+    media_type: application/vnd.apache.parquet
+    file_size: 842730299
+    checksum: sha256:fba7e39fe47bcf9c73285830cc7f4f369b9e45394be628548e9ba9e19b50d6ad
+    locations:
+      - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob/resolve/131821c7db9f474a36194bb24a6392670be2ecbf/era-carob-history.parquet
+        title: Original Parquet file
+note:
+  This snapshot preserves provider gaps as nulls. History weather uses float32 and coordinates use
+  float64. Complete 1991–2020 baselines require all 10,958 days for each variable. Source-specific licences
+  and citations apply. See carob-source-terms.json and the weather provider notices in the dataset card.
+  Combined-deposit licence, accountable licensor and final citation remain pending. Metadata maintainers
+  were confirmed by Peter Steward on 12 December 2026.

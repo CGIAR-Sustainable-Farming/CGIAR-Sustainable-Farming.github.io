@@ -13,9 +13,11 @@ outcomes:
 updated: 2026-07-17
 ---
 
-Start with the [metadata review drafts](/wikis/dataset-drafts/). The approved
-catalogue is initially empty. The steps below describe how published records can
-be explored once available; the linked GLW4 example remains a CDH resource.
+Start with [ERA–Carob downloads and usage guidance](/wikis/era-carob/) or browse
+selected Climate Data Hub records in the [catalogue](/catalog/). ERA–Carob and
+[GAIA metadata](/wikis/dataset-drafts/) remain under formal SFP review. The
+steps below describe validated catalogue records; the linked GLW4 example is a
+CDH resource.
 
 ## Find a dataset
 

@@ -1,14 +1,24 @@
 ---
-title: GAIA metadata under review
-description: Acid-soil spatial products and modelled crop responses to lime; source-backed metadata drafts with open questions.
+title: Dataset metadata under review
+description: Public ERA–Carob downloads and GAIA metadata drafts, with source terms and remaining catalogue questions.
 group: The Hub
-updated: 2026-11-06
-order: 1
+updated: 2026-12-12
+order: 2
 ---
 
 These are **metadata review drafts**, not approved catalogue releases. Source
 datasets remain with their original providers. The records use the CDH v0.5.0
 standard and preserve research caveats.
+
+## ERA–Carob agronomy and seasonal weather
+
+[Open the dataset guide and downloads](/wikis/era-carob/). Four versioned
+Parquet files are public on Hugging Face: agronomic observations with seasonal
+weather, long-form climate linkage, trial-window daily weather and daily site
+histories. The [updated SFP metadata](/metadata/era-carob-sf001.yaml) names
+Brayden Youngberg, Andres Aguilar Ariza and Peter Steward as metadata
+maintainers. Compilation licensing, licensor and formal citation remain pending.
+The dataset is available; the formal catalogue record remains under review.
 
 ## Acid soil management spatial products
 
