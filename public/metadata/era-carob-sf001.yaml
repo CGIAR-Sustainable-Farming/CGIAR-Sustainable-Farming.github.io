@@ -150,6 +150,12 @@ processing:
       temperature error 1.5258789289873675e-06 degC, and no changes at rainfall >=1 mm/day or Tmax >=35
       or >=40 degC. Those precision comparisons are supplied evidence, not newly repeated at SFP intake.
 additional_links:
+  - rel: about
+    title: SFP interactive study explorer with cached observations and precomputed seasonal baselines
+    url: https://cgiar-sustainable-farming.github.io/era-carob/
+  - rel: describedby
+    title: Calendar-complete-v1 baseline derivative manifest, input hashes and completeness rules
+    url: https://cgiar-sustainable-farming.github.io/data/era-carob/calendar-complete-v1/manifest.json
   - rel: describedby
     title: Rendered consumer linkage guide
     url: https://cgiar-agwise.github.io/era-carob/climate/docs/linkage-guide.html

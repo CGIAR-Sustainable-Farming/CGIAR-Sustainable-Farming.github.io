@@ -14,24 +14,38 @@ import {
   summarize,
 } from "@/lib/catalog";
 import { projectLonLat } from "@/lib/coordinates";
+import { eraCarob, eraCarobStatus, eraCarobUrl } from "@/lib/discovery";
 import { landPath } from "@/lib/map";
 import { CDH_CATALOG, FEATURED_CDH_IDS, SITE_NAME } from "@/site.config";
 
 const entries = currentReleases(await getCollection("catalog"));
 const featured = await getCollection("featuredCdh");
 const datasets = [
+  {
+    ...eraCarob,
+    externalUrl: undefined,
+    discoveryUrl: eraCarobUrl,
+    statusLabel: eraCarobStatus,
+  },
   ...FEATURED_CDH_IDS.map((id) => {
     const entry = featured.find((item) => item.data.id === id);
     if (!entry) throw new Error(`Missing featured CDH dataset: ${id}`);
     return {
       ...summarize(entry),
       externalUrl: new URL(`${id}/`, CDH_CATALOG).href,
+      discoveryUrl: undefined,
+      statusLabel: undefined,
     };
   }),
   ...entries
     .map(summarize)
     .sort((a, b) => b.updated.localeCompare(a.updated))
-    .map((d) => ({ ...d, externalUrl: undefined })),
+    .map((d) => ({
+      ...d,
+      externalUrl: undefined,
+      discoveryUrl: undefined,
+      statusLabel: undefined,
+    })),
 ];
 
 // Facets are compiled from the metadata actually present in the records.
@@ -105,7 +119,9 @@ const catalogSchema = {
     "@type": "Dataset",
     name: d.title,
     description: d.description,
-    url: d.externalUrl ?? new URL(`/catalog/${d.id}/`, Astro.site).href,
+    url: d.discoveryUrl
+      ? new URL(d.discoveryUrl, Astro.site).href
+      : (d.externalUrl ?? new URL(`/catalog/${d.id}/`, Astro.site).href),
   })),
 };
 ---
@@ -130,18 +146,6 @@ const catalogSchema = {
       <a class="btn btn-primary" href="/wikis/">Standards</a>
     </div>
   </PageHead>
-
-  <section
-    aria-label="Public dataset with metadata under review"
-    class="container"
-  >
-    <p>
-      <strong>ERA–Carob: public downloads available.</strong>
-      Explore 357,270 agronomic observations, seasonal weather and daily
-      histories.
-      <a href="/wikis/era-carob/">View data and metadata review status →</a>
-    </p>
-  </section>
 
   <section class="toolbar">
     <div class="container">
@@ -344,7 +348,12 @@ const catalogSchema = {
               .join(" ")
               .toLowerCase()}
           >
-            <DatasetCard dataset={d} externalUrl={d.externalUrl} />
+            <DatasetCard
+              dataset={d}
+              discoveryUrl={d.discoveryUrl}
+              externalUrl={d.externalUrl}
+              statusLabel={d.statusLabel}
+            />
           </li>
         ))}
       </ul>

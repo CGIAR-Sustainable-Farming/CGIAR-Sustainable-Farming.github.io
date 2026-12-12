@@ -19,6 +19,11 @@ separate blanket licence has been assigned to this compilation.
 [Open dataset card and data viewer](https://huggingface.co/datasets/CGIAR-SFP/era-carob)
 · [Download SFP descriptive metadata](/metadata/era-carob-sf001.yaml)
 
+[Open the interactive explorer](/era-carob/) to query observations and compare
+trial weather with precomputed 1991–2020 seasonal baselines. Results and small
+files are cached on your device. Baseline summaries load without DuckDB or the
+full history file.
+
 ## Choose a table
 
 Start with **observations**. Its 357,270 rows include 94,844 with at least one
@@ -69,8 +74,8 @@ DuckDB queries against all four remote files matched local results in checks on
 12 December 2026. Filter history by exact coordinates and dates, and select only
 needed columns. Selective reads reduce transferred bytes; many range requests
 can still make a first query slow. Browser tests confirmed remote reads and
-persistent query caching; an interactive query interface is not yet deployed on
-this page.
+persistent query caching; the [interactive explorer](/era-carob/) provides
+cached observation queries and precomputed baselines.
 
 ## Interpret and cite the data
 
