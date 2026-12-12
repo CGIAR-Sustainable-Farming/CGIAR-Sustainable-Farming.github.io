@@ -1,0 +1,109 @@
+---
+title: ERA–Carob agronomy and seasonal weather
+description: Explore 357,270 agronomic observations, linked seasonal weather and daily climate histories. Public Parquet downloads with versioned metadata.
+group: The Hub
+updated: 2026-12-12
+order: 1
+---
+
+Evidence for Resilient Agriculture (ERA) and Carob bring together crop outcomes
+and management observations from agricultural studies. This combined snapshot
+adds eleven seasonal and preplanting weather fields from CHIRPS v3 rainfall and
+ERA5-Land temperature estimates.
+
+**Public data available · SFP metadata under review.** Download and query the
+files now. Formal catalogue validation remains pending for compilation
+licensing, licensor and citation fields. Source-specific terms apply; no
+separate blanket licence has been assigned to this compilation.
+
+[Open dataset card and data viewer](https://huggingface.co/datasets/CGIAR-SFP/era-carob)
+· [Download SFP descriptive metadata](/metadata/era-carob-sf001.yaml)
+
+## Choose a table
+
+Start with **observations**. Its 357,270 rows include 94,844 with at least one
+weather feature, across 9,096 site-seasons. Weather coverage is incomplete;
+unlinked agronomic observations remain available.
+
+<div style="overflow-x: auto" role="region" aria-label="Available Parquet downloads" tabindex="0">
+
+| Table           | Download                                                                                                                                                    |        Rows |      Size | Purpose                                                                    |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------: | --------: | -------------------------------------------------------------------------- |
+| Observations    | [era-carob-climate.parquet](https://huggingface.co/datasets/CGIAR-SFP/era-carob/resolve/131821c7db9f474a36194bb24a6392670be2ecbf/era-carob-climate.parquet) |     357,270 |   9.72 MB | Agronomic observations and seasonal weather; 362 columns                   |
+| Climate linkage | [climate.parquet](https://huggingface.co/datasets/CGIAR-SFP/era-carob/resolve/131821c7db9f474a36194bb24a6392670be2ecbf/climate.parquet)                     |   1,042,344 |   1.76 MB | Long-form feature values, provider versions and linkage windows            |
+| Trial weather   | [era-carob-daily.parquet](https://huggingface.co/datasets/CGIAR-SFP/era-carob/resolve/131821c7db9f474a36194bb24a6392670be2ecbf/era-carob-daily.parquet)     |     695,282 |   7.21 MB | Daily rainfall and temperatures at 2,097 sites within linked trial windows |
+| Site history    | [era-carob-history.parquet](https://huggingface.co/datasets/CGIAR-SFP/era-carob/resolve/131821c7db9f474a36194bb24a6392670be2ecbf/era-carob-history.parquet) | 208,212,758 | 842.73 MB | Daily history at 7,501 coordinate pairs for seasonal baselines             |
+
+</div>
+
+Sizes use decimal MB. Snapshot **2026-12-11-float32** contains exactly
+861,432,520 bytes across these four files. Downloads are pinned to immutable
+data revision `131821c7db9f474a36194bb24a6392670be2ecbf`; full anonymous
+downloads passed SHA-256 verification.
+
+[Checksums](https://huggingface.co/datasets/CGIAR-SFP/era-carob/resolve/131821c7db9f474a36194bb24a6392670be2ecbf/SHA256SUMS)
+·
+[Technical manifest](https://huggingface.co/datasets/CGIAR-SFP/era-carob/blob/5b89bb016966edd7dedd90ed82b7e078aa3e90e1/metadata.json)
+·
+[Download linkage and baseline guide](https://huggingface.co/datasets/CGIAR-SFP/era-carob/resolve/131821c7db9f474a36194bb24a6392670be2ecbf/linkage-guide.html)
+
+## Query with DuckDB
+
+Native DuckDB can read the versioned HTTPS files directly. No S3 mirror is
+needed for this access pattern. This query counts observations by source:
+
+```sql
+INSTALL httpfs;
+LOAD httpfs;
+
+SELECT source, count(*) AS observations
+FROM read_parquet(
+  'https://huggingface.co/datasets/CGIAR-SFP/era-carob/resolve/131821c7db9f474a36194bb24a6392670be2ecbf/era-carob-climate.parquet'
+)
+GROUP BY source
+ORDER BY source;
+```
+
+Expected counts: **246,993 Carob** and **110,277 ERA** observations. Native
+DuckDB queries against all four remote files matched local results in checks on
+12 December 2026. Filter history by exact coordinates and dates, and select only
+needed columns. Selective reads reduce transferred bytes; many range requests
+can still make a first query slow. Browser tests confirmed remote reads and
+persistent query caching; an interactive query interface is not yet deployed on
+this page.
+
+## Interpret and cite the data
+
+- Group studies by `(source, dataset_id)` and identify observations within this
+  snapshot by `(source, source_row)`. Repeated outcomes and shared weather do
+  not represent independent experiments.
+- Weather estimates describe provider grid cells, not field measurements.
+  Rainfall excludes irrigation. Nearby plots and multiple treatments may share
+  one weather history.
+- Historical rainfall begins on 1 January 1981; temperature begins on 2 January 1950.
+  History ends on 31 December 2025. Preserve null provider gaps. Require
+  complete values for the chosen reference window and report complete seasons.
+- History weather uses float32, with float64 coordinates. Trial-weather coverage
+  spans linked windows only; it is not a continuous station record.
+- Retain original study references and source identifiers. Join Carob
+  `dataset_id` to the
+  [source citation and terms lookup](https://huggingface.co/datasets/CGIAR-SFP/era-carob/blob/5b89bb016966edd7dedd90ed82b7e078aa3e90e1/carob-source-terms.json).
+  Follow CHIRPS and ERA5-Land attribution notices in the
+  [pinned dataset card](https://huggingface.co/datasets/CGIAR-SFP/era-carob/blob/9686a29db2dbec4961e9e94064a014f0507c0781/README.md).
+
+Metadata maintainers:
+**Brayden Youngberg, Andres Aguilar Ariza, Peter Steward
+and Namita Joshi**
+(Alliance of Bioversity International and CIAT), and
+**Oscar
+Vicente Bautista-Cespedes**
+(International Institute of Tropical Agriculture). Contact
+[Peter Steward](mailto:P.Steward@cgiar.org) for corrections.
+
+The archival dataset DOI, software DOI and CGSpace reporting link remain pending
+and represent different resources. For now, identify the hosted snapshot and
+data revision alongside original source citations. This discovery page does not
+claim a validated CDH catalogue record or STAC release.
+
+[Build software and provenance](https://github.com/CGIAR-AgWise/era-carob) ·
+[SFP metadata review process](/wikis/governance/)

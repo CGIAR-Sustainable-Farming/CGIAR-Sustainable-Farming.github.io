@@ -41,5 +41,7 @@ holdings by default. Links to upstream examples retain their CDH provenance.
 
 The site's `/catalog.json` uses Schema.org; it is not STAC. The
 [STAC root](/stac/catalog.json) is currently empty scaffolding. No dynamic STAC
-API or ERA–Carob release is claimed. Populating STAC requires approved records,
-supported mappings and separate validation of extents, links and assets.
+API is claimed. [ERA–Carob downloads](/wikis/era-carob/) are public on Hugging
+Face; formal SFP metadata remains under review. Populating STAC requires
+approved records, supported mappings and separate validation of extents, links
+and assets.
