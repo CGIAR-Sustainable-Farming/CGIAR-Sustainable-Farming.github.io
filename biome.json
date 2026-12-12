@@ -7,7 +7,12 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!src/content/**/*.svg", "!public/google*.html"]
+    "includes": [
+      "**",
+      "!src/content/**/*.svg",
+      "!public/google*.html",
+      "!public/data/era-carob"
+    ]
   },
   "formatter": {
     "enabled": true,

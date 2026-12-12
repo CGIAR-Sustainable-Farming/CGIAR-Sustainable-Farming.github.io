@@ -6,6 +6,7 @@
 import { getCollection } from "astro:content";
 import type { APIRoute } from "astro";
 import { currentReleases, datasetJsonLd } from "@/lib/catalog";
+import { eraCarob, eraCarobStatus, eraCarobUrl } from "@/lib/discovery";
 import {
   CDH_CATALOG,
   SITE_DESCRIPTION,
@@ -32,6 +33,15 @@ export const GET: APIRoute = async ({ site }) => {
     description: SITE_DESCRIPTION,
     url: catalogUrl,
     dataset: [
+      {
+        "@type": "Dataset",
+        "@id": new URL(eraCarobUrl, site).href,
+        url: new URL(eraCarobUrl, site).href,
+        name: eraCarob.title,
+        description: eraCarob.description,
+        creativeWorkStatus: eraCarobStatus,
+        isAccessibleForFree: true,
+      },
       ...datasets,
       ...(await getCollection("featuredCdh")).map(({ data }) => ({
         "@type": "Dataset",

@@ -1,0 +1,1 @@
+[{"actual":{"counts":[31,31,31],"days":31,"values":[143.479632,22.224669,30.716178]},"baseline":"245b26091d7d925315cf","countries":["Cameroon"],"crops":["cassava","cowpea","maize","soybean"],"harvest":"2003-04-09","id":"448bd9148e5133eeea27","latitude":4.08333,"longitude":11.55,"observations":29,"planting":"2003-03-10"}]

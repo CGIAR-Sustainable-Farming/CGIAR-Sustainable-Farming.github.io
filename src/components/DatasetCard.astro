@@ -7,9 +7,11 @@ import DataGlyph from "./DataGlyph.astro";
 interface Props {
   dataset: DatasetSummary;
   externalUrl?: string;
+  discoveryUrl?: string;
+  statusLabel?: string;
 }
 
-const { dataset: d, externalUrl } = Astro.props;
+const { dataset: d, externalUrl, discoveryUrl, statusLabel } = Astro.props;
 const facts = [
   [d.coverage, d.resolution].filter(Boolean).join(" · "),
   [d.license, d.temporal].filter(Boolean).join(" · "),
@@ -19,15 +21,16 @@ const facts = [
 <article class="card ds-card">
   <span class="label type">
     <DataGlyph size={13} type={d.type} />
-    {externalUrl
-      ? "Featured · Climate Data Hub ↗"
-      : d.type === "spatial"
-        ? "Spatial"
-        : "Tabular"}
+    {statusLabel
+      ?? (externalUrl
+        ? "Featured · Climate Data Hub ↗"
+        : d.type === "spatial"
+          ? "Spatial"
+          : "Tabular")}
   </span>
   <h2>
     <a
-      href={externalUrl ?? `/catalog/${d.id}/`}
+      href={discoveryUrl ?? externalUrl ?? `/catalog/${d.id}/`}
       rel={externalUrl ? "noopener noreferrer" : undefined}
       target={externalUrl ? "_blank" : undefined}
       title={d.title}
