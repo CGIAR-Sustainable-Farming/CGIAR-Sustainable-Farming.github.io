@@ -7,6 +7,7 @@ import { getCollection } from "astro:content";
 import type { APIRoute } from "astro";
 import { currentReleases, datasetJsonLd } from "@/lib/catalog";
 import { eraCarob, eraCarobStatus, eraCarobUrl } from "@/lib/discovery";
+import { phosphorusJsonLd, phosphorusMaps } from "@/lib/isric";
 import {
   CDH_CATALOG,
   SITE_DESCRIPTION,
@@ -42,6 +43,7 @@ export const GET: APIRoute = async ({ site }) => {
         creativeWorkStatus: eraCarobStatus,
         isAccessibleForFree: true,
       },
+      ...phosphorusMaps.map((map) => phosphorusJsonLd(map, site)),
       ...datasets,
       ...(await getCollection("featuredCdh")).map(({ data }) => ({
         "@type": "Dataset",

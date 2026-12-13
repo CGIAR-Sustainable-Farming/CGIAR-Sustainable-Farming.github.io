@@ -24,6 +24,23 @@ assert.equal(
   0,
   `Broken local links:\n${[...new Set(broken)].join("\n")}`,
 );
+// Both external maps must be searchable and resolve directly to distinct ISRIC assets.
+const catalog = readFileSync("dist/catalog/index.html", "utf8");
+const { dataset } = JSON.parse(readFileSync("dist/catalog.json", "utf8"));
+for (const [slug, property, conversion] of [
+  ["total-phosphorus", "p_t", "directly in mg/kg"],
+  ["extractable-phosphorus", "p", "Divide valid pixel values by 100"],
+]) {
+  const path = `/catalog/isric/${slug}/`;
+  const download = `https://files.isric.org/public/af250m_nutrient/af250m_nutrient_${property}_m_agg30cm.tif`;
+  assert.ok(catalog.includes(`href="${path}"`), path);
+  const matches = dataset.filter((item) => new URL(item.url).pathname === path);
+  assert.equal(matches.length, 1);
+  assert.equal(matches[0].distribution[0].contentUrl, download);
+  const page = readFileSync(`dist${path}index.html`, "utf8");
+  assert.ok(page.includes(`href="${download}"`));
+  assert.ok(page.includes(conversion) && page.includes("-32768"));
+}
 const stac = JSON.parse(readFileSync("dist/stac/catalog.json", "utf8"));
 assert.equal(stac.type, "Catalog");
 assert.equal(stac.id, "sfp");

@@ -18,6 +18,12 @@
       "best_for": "single-file downloads, visualisation, and traditional GIS tools"
     },
     {
+      "id": "geotiff",
+      "label": "GeoTIFF",
+      "media_type": "image/tiff; application=geotiff",
+      "best_for": "georeferenced raster data in GIS software"
+    },
+    {
       "id": "parquet",
       "label": "Apache Parquet",
       "media_type": "application/vnd.apache.parquet",
