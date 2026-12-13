@@ -76,3 +76,19 @@ or credentials into these repositories.
   trademark rights are granted by the code licence.
 - Datasets: individual source licences and attribution apply; no blanket data
   licence or redistribution claim.
+
+## Citing and reusing this release
+
+Use [CITATION.cff](CITATION.cff) for the software citation. Cite datasets
+separately using the source details on their landing pages.
+
+The [MIT licence](LICENSE) covers the website code, including SFP changes.
+Original SFP data and metadata in this repository are licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the
+Sustainable Farming Data Hub, link to the version used and the licence, and
+describe any changes. This covers SFP's contributions to the browser summaries
+in [public/data](public/data/). The underlying observations, climate inputs,
+third-party material and logos retain their own terms. See
+[the derivative manifest](public/data/era-carob/calendar-complete-v1/manifest.json)
+for the source revision and checksums and
+[the methods](scripts/era-carob/README.md) for reproduction instructions.

@@ -1,0 +1,5 @@
+# Keep development-only files out of release archives.
+/.claude export-ignore
+/.codex export-ignore
+/.mcp.json export-ignore
+/.agents export-ignore

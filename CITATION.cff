@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: Please cite this version of the software. Cite source datasets separately.
+type: software
+title: CGIAR Sustainable Farming Data Hub website
+authors:
+  - name: CGIAR Sustainable Farming Data Hub team
+version: 0.1.0
+repository-code: https://github.com/CGIAR-Sustainable-Farming/CGIAR-Sustainable-Farming.github.io
+url: https://cgiar-sustainable-farming.github.io/
+abstract:
+  The Sustainable Farming Data Hub website brings together dataset discovery, metadata
+  guidance and an interactive ERA–Carob explorer. Users can compare observed growing seasons
+  with 1991–2020 weather baselines. Original project data and metadata are licensed under
+  CC BY 4.0. The original ERA–Carob observations and climate inputs retain their source
+  terms. The archive includes browser summaries. Raw Parquet files remain with the data
+  provider. Logos are excluded from the licence grant.
+keywords:
+  - CGIAR
+  - sustainable farming
+  - data discovery
+  - agronomy
+  - Astro
+  - ERA–Carob
+license: MIT

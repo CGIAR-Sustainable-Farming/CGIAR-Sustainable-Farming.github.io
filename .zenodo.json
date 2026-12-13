@@ -1,0 +1,45 @@
+{
+  "title": "CGIAR Sustainable Farming Data Hub website",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "CGIAR Sustainable Farming Data Hub team"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "CGIAR Climate Data Hub",
+      "type": "Producer"
+    },
+    {
+      "name": "Steward, Pete",
+      "type": "ProjectMember"
+    }
+  ],
+  "description": "<p>The Sustainable Farming Data Hub website brings together dataset discovery, metadata guidance and an interactive ERA–Carob explorer. Users can compare observed growing seasons with 1991–2020 weather baselines.</p><p>Original project code is licensed under MIT. Original project data and metadata are licensed under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. The original ERA–Carob observations and climate inputs retain their source terms. The archive includes browser summaries. Raw Parquet files remain with the data provider. Logos are excluded from the licence grant.</p>",
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "CGIAR",
+    "sustainable farming",
+    "data discovery",
+    "agronomy",
+    "Astro",
+    "ERA–Carob"
+  ],
+  "communities": [
+    {
+      "identifier": "cgiar-sustainable-farming"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/CGIAR-Sustainable-Farming/CGIAR-Sustainable-Farming.github.io/blob/v0.1.0/README.md",
+      "relation": "isDocumentedBy"
+    },
+    {
+      "identifier": "https://cgiar-sustainable-farming.github.io/",
+      "relation": "isSupplementTo"
+    }
+  ]
+}
