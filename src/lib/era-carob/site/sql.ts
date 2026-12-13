@@ -4,6 +4,7 @@
  * a reader who copies the code gets the same numbers.
  */
 import { REVISION } from "../cache";
+import { EXPLORER_VERSION } from "../version";
 import { ref } from "./ref-period";
 
 export const REPO = "CGIAR-SFP/era-carob";
@@ -331,6 +332,7 @@ const TABLE: Record<StepId, string> = {
 
 export const SETUP = {
   python: [
+    `# From the ERA–Carob study site guide, explorer v${EXPLORER_VERSION}`,
     "# pip install duckdb",
     "import duckdb",
     "",
@@ -344,6 +346,7 @@ export const SETUP = {
     'con.execute("INSTALL httpfs; LOAD httpfs;")',
   ],
   r: [
+    `# From the ERA–Carob study site guide, explorer v${EXPLORER_VERSION}`,
     '# install.packages(c("duckdb", "DBI", "glue"))',
     "library(DBI)",
     "library(glue)",

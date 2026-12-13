@@ -1,0 +1,725 @@
+---
+import ChartExport from "@/components/ChartExport.astro";
+import EraCarobLoading from "@/components/EraCarobLoading.astro";
+import EraCarobTabs from "@/components/EraCarobTabs.astro";
+import PageHead from "@/components/PageHead.astro";
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout
+  description="A guided walk through one ERA–Carob study site: its data, its 1991–2020 climate, the weather each trial season experienced, and code to repeat every step."
+  title="Study site guide — ERA–Carob — Sustainable Farming Data Hub"
+>
+  <PageHead
+    kicker="Interactive data · ERA–Carob"
+    sub="Walk through one study site: what was measured, what its climate is normally like, and how the weather in each trial season compared. Every step shows the Python or R code that reproduces it."
+    title="Study site guide"
+  />
+  <EraCarobTabs current="site" />
+  <div class="container sg">
+    <noscript
+      ><p>
+        This guide needs JavaScript.
+        <a href="/wikis/era-carob/">Download the data and query it locally.</a>
+      </p></noscript
+    >
+    <p aria-live="polite" class="status" id="sg-status" role="status"></p>
+    <EraCarobLoading id="sg-loading" />
+
+    <section aria-labelledby="sg-h-data" class="panel step">
+      <span class="num">1</span>
+      <div>
+        <h2 id="sg-h-data">Get the data</h2>
+        <p>
+          Everything on this page comes from three published Parquet files on
+          Hugging Face, pinned to data revision
+          <code id="sg-revision"></code>. Pinning means the same code returns
+          the same numbers later, even after the dataset is updated.
+        </p>
+        <section
+          aria-label="Files"
+          class="table-scroll"
+          id="sg-files"
+          tabindex={0}
+        ></section>
+        <p class="muted">
+          Weather is gridded: CHIRPS v3 rainfall (from 1981) and ERA5-Land
+          temperature (from 1950), read at each site's coordinates. These are
+          estimates for a grid cell, not station records, and rainfall excludes
+          irrigation. The CC4A pipeline uses offset-corrected CHIRTS-ERA5
+          temperature instead of ERA5-Land, so counts above fixed temperatures
+          here will not match CC4A figures (how far ERA5-Land runs warm or cool
+          in sub-Saharan Africa is pending expert review). Source licences
+          differ by study; see the
+          <a href="/wikis/era-carob/">dataset page</a>.
+        </p>
+        <div id="sg-code-data"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="sg-h-site" class="panel step">
+      <span class="num">2</span>
+      <div>
+        <h2 id="sg-h-site">Choose a study site</h2>
+        <p>
+          A site is one study at one grid point. Sites with many years of trial
+          seasons and seasonal weather are listed first.
+        </p>
+        <div class="controls">
+          <label
+            >Search<input
+              id="sg-search"
+              placeholder="Country, place, crop or study ID"
+              type="search"
+            ></label
+          >
+          <label
+            >Years with weather<select id="sg-min">
+              <option value="0">Any</option>
+              <option selected value="1">At least 1</option>
+              <option value="3">At least 3</option>
+              <option value="5">At least 5</option>
+              <option value="10">At least 10</option>
+            </select></label
+          >
+        </div>
+        <p class="muted" id="sg-site-count"></p>
+        <section
+          aria-label="Study sites"
+          class="table-scroll sites"
+          id="sg-sites"
+          tabindex={0}
+        ></section>
+        <div class="card" id="sg-card"></div>
+        <div id="sg-code-site"></div>
+      </div>
+    </section>
+
+    <section
+      aria-labelledby="sg-h-baseline"
+      class="panel step"
+      id="sg-step-baseline"
+    >
+      <span class="num">3</span>
+      <div>
+        <h2 id="sg-h-baseline">What is the climate normally like here?</h2>
+        <div class="chart-controls">
+          <label class="inline"
+            >Reference period<select id="sg-ref">
+              <option value="1991-2020">1991–2020</option>
+              <option value="1981-2010">1981–2010</option>
+            </select></label
+          >
+        </div>
+        <p class="muted">
+          Used for the normals here and for the matched windows in steps 4 and
+          5. 1991–2020 is the current WMO standard normal period; 1981–2010 is
+          the previous one. CHIRPS rainfall starts in 1981, so both periods have
+          30 full years of rain.
+        </p>
+        <p id="sg-baseline-text"></p>
+        <div class="pair" id="sg-monthly"></div>
+        <ChartExport for="sg-monthly" label="monthly climate" />
+        <h3>Year by year</h3>
+        <p class="muted">
+          Annual rainfall for the reference period and the trial years (the page
+          loads only those years; the scripts below read every year). Green
+          bars: years when a trial season was planted. Shaded:
+          <span data-ref-period>1991–2020</span>.
+        </p>
+        <div class="chart-controls">
+          <label class="inline"
+            >Show<select id="sg-annual-type">
+              <option value="total">Annual totals</option>
+              <option
+                data-ref-template="Difference from {ref} mean"
+                value="diff"
+              >
+                Difference from 1991–2020 mean
+              </option>
+            </select></label
+          >
+        </div>
+        <figure class="fig" id="sg-annual"></figure>
+        <ChartExport for="sg-annual" label="annual rainfall" />
+        <div id="sg-code-baseline"></div>
+      </div>
+    </section>
+
+    <section
+      aria-labelledby="sg-h-seasons"
+      class="panel step"
+      id="sg-step-seasons"
+    >
+      <span class="num">4</span>
+      <div>
+        <h2 id="sg-h-seasons">What weather did each trial season get?</h2>
+        <p class="muted" hidden id="sg-no-seasons">
+          No trial season at this site has exact planting and harvest dates, so
+          its weather cannot be compared with the reference period.
+        </p>
+        <div id="sg-seasons-body">
+          <p>
+            Each season is compared with the same calendar window (same planting
+            and harvest day) within <span data-ref-period>1991–2020</span>. Pick
+            any rain, dry-spell, temperature or heat measure; day counts take a
+            threshold and can be counted as a total or as the longest run in a
+            row. The box shows the spread of complete reference seasons; for
+            counts where most seasons have none, each grey dot is sized by how
+            many reference seasons had that count. The diamond shows the trial
+            season. Differences from normal require all 30 matching seasons, or
+            29 or 28 when the trial crosses one or two year boundaries.
+          </p>
+          <p class="muted">
+            Definitions: very heavy rain days follow ETCCDI R20mm (≥ 20 mm) and
+            warm nights ETCCDI tropical nights (Tmin above 20 °C); dry days are
+            under 1 mm. Heat degree days use a single sine curve between Tmin
+            and Tmax (Baskerville &amp; Emin 1969), as in Lobell et al. 2011 and
+            CC4A. Growing degree days use the average method: (Tmax + Tmin) / 2
+            minus the base, floored at 0, with no upper cut-off. Default
+            thresholds are pending expert review.
+          </p>
+          <div class="chart-controls">
+            <div class="picker" id="sg-pick-season"></div>
+            <label class="inline"
+              >Plot<select id="sg-seasons-type">
+                <option value="box">Box per season</option>
+                <option value="dots">Every reference season (dots)</option>
+                <option
+                  data-ref-template="Rank among {ref} (bars)"
+                  value="rank"
+                >
+                  Rank among 1991–2020 (bars)
+                </option>
+              </select></label
+            >
+          </div>
+          <figure class="fig" id="sg-seasons-chart"></figure>
+          <ChartExport for="sg-seasons-chart" label="season weather" />
+          <p class="muted" id="sg-seasons-note"></p>
+          <section
+            aria-label="Season weather"
+            class="table-scroll"
+            id="sg-season-table"
+            tabindex={0}
+          ></section>
+          <p class="muted">
+            Rank: where the season's rainfall falls among the reference seasons
+            (below 20th = dry, above 80th = wet). Only windows with no missing
+            days are used.
+          </p>
+          <h3>Weather through one season</h3>
+          <div class="chart-controls">
+            <label class="inline">Season<select id="sg-season"></select></label>
+            <div class="picker" id="sg-pick-through"></div>
+            <label class="inline"
+              >Show<select id="sg-through-type">
+                <option value="running">Running total or 7-day mean</option>
+                <option value="daily">Day by day</option>
+              </select></label
+            >
+            <label class="inline"
+              >Second variable<select id="sg-through-layout">
+                <option value="none">None</option>
+                <option value="overlay">Overlaid (right-hand axis)</option>
+                <option value="stacked">Stacked below</option>
+              </select></label
+            >
+            <div class="picker" id="sg-pick-through2"></div>
+          </div>
+          <details class="more-seasons" id="sg-more-seasons">
+            <summary>Overlay other trial seasons (up to 4)</summary>
+            <div class="season-checks" id="sg-season-checks"></div>
+          </details>
+          <div class="legend" id="sg-cumulative-legend"></div>
+          <figure class="fig" id="sg-cumulative"></figure>
+          <ChartExport for="sg-cumulative" label="weather through one season" />
+          <p class="muted" id="sg-cumulative-note"></p>
+        </div>
+        <div id="sg-code-seasons"></div>
+      </div>
+    </section>
+
+    <section
+      aria-labelledby="sg-h-outcomes"
+      class="panel step"
+      id="sg-step-outcomes"
+    >
+      <span class="num">5</span>
+      <div>
+        <h2 id="sg-h-outcomes">How did yields vary across seasons?</h2>
+        <p class="muted" hidden id="sg-no-outcomes">
+          No dated yield observations at this site.
+        </p>
+        <div id="sg-outcomes-body">
+          <p>
+            Mean yield per treatment and season, above how each season's weather
+            differed from its <span data-ref-period>1991–2020</span> normal, for
+            any measure from the same list as step 4. Good and poor seasons that
+            line up with dry or hot ones are a lead to follow up, not proof:
+            yields also change with varieties, pests and management over the
+            years.
+          </p>
+          <div class="chart-controls">
+            <label class="inline"
+              >Crop and yield part<select id="sg-crop"></select></label
+            >
+            <label class="inline"
+              >Show<select id="sg-yview">
+                <option value="yield">Yield</option>
+                <option value="vs_control">
+                  Difference from control (kg/ha)
+                </option>
+                <option value="vs_control_pct">
+                  Difference from control (%)
+                </option>
+              </select></label
+            >
+            <label class="inline"
+              >Yield as<select id="sg-yas">
+                <option value="yield">Measured</option>
+                <option value="detrended">
+                  Detrended (each treatment's linear trend removed where clear)
+                </option>
+                <option value="vs_mean">
+                  Anomaly: minus the treatment's mean
+                </option>
+                <option value="vs_trend">
+                  Anomaly: minus the treatment's trend
+                </option>
+              </select></label
+            >
+          </div>
+          <h3>Treatments</h3>
+          <p class="muted">
+            Tick the treatments to plot (up to 6) and pick one as the control.
+            Columns show only the management that differs between treatments, as
+            recorded in the data; names are as published, so check the source
+            paper for details the data does not record. "vs control (%)" is the
+            ratio of mean yields over the seasons both were planted, 100 × (mean
+            treatment ÷ mean control − 1); a flag marks fewer than 5 paired
+            seasons or a low mean control yield (cut-off pending expert review).
+            The geometric-mean column, 100 × (exp(mean of ln(treatment ÷
+            control) per season) − 1), weighs every season the same whatever its
+            yield level; it cannot be taken when a season has zero yield. Both
+            are back-transformed log response ratios (Hedges et al. 1999): the
+            first from the mean yields, the second averaged over seasons;
+            pending expert review.
+          </p>
+          <section
+            aria-label="Treatments"
+            class="table-scroll"
+            id="sg-treatments"
+            tabindex={0}
+          ></section>
+          <p class="muted" id="sg-treatments-note"></p>
+          <div class="chart-controls">
+            <div class="picker" id="sg-pick-yield"></div>
+          </div>
+          <div class="legend" id="sg-outcome-legend"></div>
+          <figure class="fig" id="sg-outcomes"></figure>
+          <ChartExport for="sg-outcomes" label="yield and weather" />
+          <p class="muted" id="sg-outcome-note"></p>
+        </div>
+        <div id="sg-code-outcomes"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="sg-h-download" class="panel step">
+      <span class="num">6</span>
+      <div>
+        <h2 id="sg-h-download">Take it with you</h2>
+        <p>
+          Download the tables behind this page for the selected site, or copy
+          one script that rebuilds all of them.
+        </p>
+        <div class="actions">
+          <button class="btn btn-primary" id="sg-dl-rows" type="button">
+            Observations at this site
+          </button>
+          <button class="btn btn-ghost" id="sg-dl-summary" type="button">
+            Season weather vs <span data-ref-period>1991–2020</span>
+          </button>
+          <button class="btn btn-ghost" id="sg-dl-windows" type="button">
+            Every season and reference window
+          </button>
+          <button class="btn btn-ghost" id="sg-dl-daily" type="button">
+            Daily weather used here
+          </button>
+        </div>
+        <details class="code">
+          <summary>Full script in Python</summary>
+          <pre><code id="sg-script-py"></code></pre>
+        </details>
+        <details class="code">
+          <summary>Full script in R</summary>
+          <pre><code id="sg-script-r"></code></pre>
+        </details>
+        <p class="muted">
+          The scripts read the files remotely with DuckDB, so only this site's
+          parts of the 843 MB history file are fetched. Change the site lines in
+          <code>site_rows</code>
+          and <code>daily</code> to run another site.
+        </p>
+      </div>
+    </section>
+  </div>
+</Layout>
+<script>
+import "@/lib/era-carob/site/app";
+</script>
+<style>
+.sg {
+  padding-bottom: var(--space-8);
+}
+.sg :global(p code),
+.sg :global(dd code) {
+  overflow-wrap: anywhere;
+}
+.status {
+  min-height: 1.5em;
+  margin-bottom: var(--space-4);
+  color: var(--text-soft);
+}
+.panel {
+  min-width: 0;
+  padding: var(--space-6);
+  margin-bottom: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.step {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: var(--space-4);
+}
+.step[aria-busy="true"] {
+  cursor: progress;
+}
+.step[aria-busy="true"] > div {
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+@keyframes sg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step[aria-busy="true"] .num::after {
+    animation-duration: 3s;
+  }
+}
+.num {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-weight: 700;
+  color: var(--text-inverse);
+  background: var(--cdh-blue-950);
+  border-radius: 50%;
+}
+/* Waiting steps: the step number gets a spinning ring. */
+.step[aria-busy="true"] .num {
+  position: relative;
+}
+.step[aria-busy="true"] .num::after {
+  position: absolute;
+  inset: -5px;
+  content: "";
+  border: 3px solid transparent;
+  border-top-color: var(--chart-1);
+  border-radius: 50%;
+  animation: sg-spin 0.9s linear infinite;
+}
+h2 {
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-9);
+}
+h3 {
+  margin: var(--space-5) 0 var(--space-2);
+  font-size: var(--font-size-7);
+}
+p {
+  margin-block: var(--space-3);
+}
+.muted {
+  color: var(--text-soft);
+}
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  margin-block: var(--space-4);
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  font-weight: 600;
+}
+label.inline {
+  flex-direction: row;
+  align-items: center;
+  margin-top: var(--space-3);
+}
+select,
+input {
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+.chart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+  align-items: flex-end;
+}
+/* Variable pickers are built in the browser, so their parts need :global. */
+.picker {
+  display: contents;
+}
+.picker[hidden] {
+  display: none;
+}
+.picker :global(label) {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: 0;
+  margin-top: var(--space-3);
+  font-weight: 600;
+}
+.picker :global(label[hidden]) {
+  display: none;
+}
+.picker :global(select),
+.picker :global(input) {
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+.picker :global(input) {
+  width: 5.5em;
+}
+.table-scroll :global(.flag) {
+  color: var(--warn-text);
+  cursor: help;
+}
+.picker :global(.hint) {
+  flex-basis: 100%;
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-size-5);
+  color: var(--text-soft);
+}
+.picker :global(.hint[hidden]) {
+  display: none;
+}
+label.inline select {
+  width: auto;
+  max-width: 100%;
+}
+.table-scroll {
+  margin-top: var(--space-3);
+  overflow-x: auto;
+}
+.sites {
+  max-height: 340px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.table-scroll :global(table) {
+  width: 100%;
+  font-size: var(--font-size-4);
+  border-collapse: collapse;
+}
+.table-scroll :global(th),
+.table-scroll :global(td) {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+.table-scroll :global(td.wrap) {
+  min-width: 260px;
+  white-space: normal;
+}
+.sites :global(th) {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+}
+.table-scroll :global(.n) {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.table-scroll :global(tr.on) {
+  background: var(--cdh-blue-50);
+}
+.table-scroll :global(button.link) {
+  padding: 0;
+  font: inherit;
+  color: var(--link);
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+.card {
+  padding: var(--space-4) var(--space-5);
+  margin-top: var(--space-4);
+  background: var(--cdh-blue-50);
+  border-radius: var(--radius-md);
+}
+.card :global(h3) {
+  margin: 0 0 var(--space-2);
+}
+.card :global(dl) {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  font-size: var(--font-size-5);
+}
+.card :global(dt) {
+  font-weight: 600;
+}
+.card :global(dd) {
+  margin: 0;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+}
+.pair :global(svg),
+.fig :global(svg) {
+  max-width: 100%;
+  height: auto;
+}
+.fig {
+  margin: var(--space-3) 0 0;
+}
+.more-seasons {
+  margin-top: var(--space-3);
+}
+.more-seasons > summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.season-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-2);
+}
+.season-checks :global(label) {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-weight: 400;
+}
+.season-checks :global(input) {
+  width: auto;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-3);
+  font-size: var(--font-size-4);
+}
+.legend :global(i) {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: var(--space-2);
+  border-radius: 50%;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block: var(--space-4);
+}
+.sg :global(details.code) {
+  margin-top: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.sg :global(details.code > summary) {
+  padding: var(--space-3) var(--space-4);
+  font-weight: 600;
+  cursor: pointer;
+}
+.sg :global(.code-head) {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-4);
+}
+.sg :global(.seg) {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+.sg :global(.seg button) {
+  padding: var(--space-1) var(--space-3);
+  font: inherit;
+  font-size: var(--font-size-4);
+  color: var(--text-soft);
+  cursor: pointer;
+  background: var(--surface);
+  border: 0;
+}
+.sg :global(.seg button[aria-pressed="true"]) {
+  color: var(--text-inverse);
+  background: var(--cdh-blue-950);
+}
+.sg :global(details.code pre) {
+  max-height: 460px;
+  padding: var(--space-4);
+  margin: var(--space-3) 0 0;
+  overflow: auto;
+  font-size: var(--font-size-3);
+  line-height: 1.5;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+@media (width < 720px) {
+  .panel {
+    padding: var(--space-4);
+  }
+  .step {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+</style>

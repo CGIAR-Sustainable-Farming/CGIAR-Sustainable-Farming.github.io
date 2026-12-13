@@ -1,0 +1,73 @@
+All notable changes to the ERA–Carob explorer: the study site guide (at
+`/era-carob/`) and practice × climate. Versions follow semantic versioning as
+set out in `src/lib/era-carob/version.ts`. Each entry names the data revision
+the views read.
+
+## 1.0.0 — 2026-12-13
+
+Data revision `131821c`.
+
+### Changed
+
+- **The study site guide is now the explorer at `/era-carob/`.** Links to the
+  old `/era-carob/site-guide/` address forward there, with their settings kept.
+- The home page and the dataset guide describe the new views.
+
+### Removed
+
+- The original explorer at `/era-carob/` (0.1.0), including its precomputed
+  baseline viewer. Links to it now open the study site guide; settings from the
+  old explorer are not carried over. The precomputed baseline files and the
+  scripts that build and check them are kept for now.
+
+### Added
+
+- Explorer version and this changelog. The version is shown in the tab bar,
+  under every PNG download, in the practice × climate comparisons CSV and in the
+  Python and R code.
+
+## 0.2.0 — 2026-12-13
+
+Data revision `131821c`. Pull request
+[#4](https://github.com/CGIAR-Sustainable-Farming/CGIAR-Sustainable-Farming.github.io/pull/4).
+
+### Added
+
+- **Study site guide.** One site's data and crop seasons, step by step, with the
+  Python and R code that reproduces each step.
+  - 30-year climate normals, with a choice of 1991–2020 or 1981–2010 as the
+    reference period.
+  - Each trial season compared with the same calendar window in every reference
+    year, using one shared list of rain, dry-spell, temperature and heat
+    variables. Thresholds are adjustable.
+  - Plot types: a box per season, every reference season as dots, or percentile
+    rank. Annual rain can be shown as totals or as the difference from the mean.
+  - Weather through one season, as a running total or day by day. A second
+    variable can be overlaid or stacked, and up to 4 other trial seasons can be
+    added.
+  - Yields against a chosen control: the ratio of mean yields and the geometric
+    mean of per-season ratios. A flag marks fewer than 5 paired seasons or a low
+    control yield. A trend is removed only where its 95% CI excludes zero.
+  - Crop hints: growing degree day base temperatures (AquaCrop and WOFOST
+    defaults) and CC4A hot-day thresholds (CC4A evidence tables, from Concern
+    Worldwide 2017).
+- **Practice × climate.** Paired treatment-vs-control comparisons against
+  seasonal weather, with tercile summaries, study balance warnings and a
+  comparisons CSV.
+- PNG and CSV download under each chart, a loading bar with download progress,
+  and a tab bar linking the views.
+
+All thresholds and cut-offs are pending expert review.
+
+## 0.1.0 — 2026-12-12
+
+Data revision `131821c`. Pull request
+[#3](https://github.com/CGIAR-Sustainable-Farming/CGIAR-Sustainable-Farming.github.io/pull/3).
+
+### Added
+
+- **Explorer** at `/era-carob/`. Precomputed matching-calendar baselines for
+  each trial window, and observation queries run in the browser (DuckDB-WASM)
+  against the verified observation file. Files and results are cached on the
+  device; saved data can be cleared and results exported.
+- A searchable catalogue card for ERA–Carob.

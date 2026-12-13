@@ -1,15 +1,17 @@
 ---
 // Tab bar shared by the ERA–Carob explorer views. Each tab is its own page so
 // every view keeps a shareable URL.
+import { EXPLORER_VERSION } from "@/lib/era-carob/version";
+
 interface Props {
-  current: "practice" | "site";
+  current: "practice" | "site" | "changelog";
 }
 
 const { current } = Astro.props;
 const tabs = [
   {
     id: "site",
-    href: "/era-carob/site-guide/",
+    href: "/era-carob/",
     label: "Study site guide",
     hint: "One site: baseline, season weather, data and code",
   },
@@ -33,6 +35,13 @@ const tabs = [
       <span>{t.hint}</span>
     </a>
   ))}
+  <a
+    aria-current={current === "changelog" ? "page" : undefined}
+    class="version"
+    href="/era-carob/changelog/"
+    title="What changed in each version"
+    >{`Explorer v${EXPLORER_VERSION} · Changelog`}</a
+  >
 </nav>
 
 <style>
@@ -66,6 +75,11 @@ a.on {
 }
 strong {
   font-size: var(--font-size-6);
+}
+a.version {
+  align-self: center;
+  margin-left: auto;
+  font-size: var(--font-size-3);
 }
 span {
   font-size: var(--font-size-3);

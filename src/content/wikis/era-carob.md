@@ -19,10 +19,12 @@ separate blanket licence has been assigned to this compilation.
 [Open dataset card and data viewer](https://huggingface.co/datasets/CGIAR-SFP/era-carob)
 · [Download SFP descriptive metadata](/metadata/era-carob-sf001.yaml)
 
-[Open the interactive explorer](/era-carob/) to query observations and compare
-trial weather with precomputed 1991–2020 seasonal baselines. Results and small
-files are cached on your device. Baseline summaries load without DuckDB or the
-full history file.
+[Open the interactive explorer](/era-carob/) to walk through one study site: its
+observations, 30-year climate normals, the weather in each trial season against
+matched reference windows, and yields against a control, with the Python and R
+code for every step. [Practice × climate](/era-carob/practice-climate/) compares
+treatments with their controls across studies against seasonal weather. Both
+read the published Parquet files in your browser and cache them on your device.
 
 ## Choose a table
 
@@ -74,8 +76,8 @@ DuckDB queries against all four remote files matched local results in checks on
 12 December 2026. Filter history by exact coordinates and dates, and select only
 needed columns. Selective reads reduce transferred bytes; many range requests
 can still make a first query slow. Browser tests confirmed remote reads and
-persistent query caching; the [interactive explorer](/era-carob/) provides
-cached observation queries and precomputed baselines.
+persistent query caching; the [interactive explorer](/era-carob/) runs these
+queries in the browser and shows the code for each.
 
 ## Interpret and cite the data
 
