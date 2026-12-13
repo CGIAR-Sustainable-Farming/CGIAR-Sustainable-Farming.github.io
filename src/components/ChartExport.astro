@@ -1,0 +1,58 @@
+---
+// PNG and CSV download buttons for one ERA–Carob explorer chart. The page
+// script enables them once the chart is drawn (see lib/era-carob/chart-export).
+interface Props {
+  /** id of the figure the buttons export. */
+  for: string;
+  /** Short chart name for screen readers, e.g. "monthly climate". */
+  label: string;
+  /** Off where the page already offers the chart's data as a CSV. */
+  csv?: boolean;
+}
+
+const { for: id, label, csv = true } = Astro.props;
+---
+
+<div class="chart-export" data-export-for={id}>
+  <span>Download</span>
+  <button
+    aria-label={`Download ${label} chart as PNG`}
+    class="btn btn-ghost"
+    data-fmt="png"
+    disabled
+    type="button"
+  >
+    PNG
+  </button>
+  {csv && (
+    <button
+      aria-label={`Download ${label} data as CSV`}
+      class="btn btn-ghost"
+      data-fmt="csv"
+      disabled
+      type="button"
+    >
+      CSV
+    </button>
+  )}
+</div>
+
+<style>
+.chart-export {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: var(--space-2);
+  font-size: var(--font-size-4);
+  color: var(--text-soft);
+}
+.chart-export .btn {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-4);
+}
+.chart-export .btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+</style>

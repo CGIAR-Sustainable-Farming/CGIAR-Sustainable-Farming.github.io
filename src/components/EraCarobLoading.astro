@@ -1,0 +1,121 @@
+---
+// Floating "waiting for data" indicator shared by the ERA–Carob explorer
+// views. Driven from TS by src/lib/era-carob/loading.ts. Starts busy so it
+// shows while the page's script and query engine load. It appears only after
+// a short delay, so quick queries do not flash it.
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<div aria-live="polite" class="loading" data-state="busy" id={id} role="status">
+  <span aria-hidden="true" class="spinner"></span>
+  <span class="text">
+    <span class="msg">Loading the data…</span>
+    <span aria-hidden="true" class="meta"></span>
+  </span>
+  <span aria-hidden="true" class="bar"><span></span></span>
+</div>
+
+<style>
+.loading {
+  position: fixed;
+  bottom: var(--space-5);
+  left: 50%;
+  z-index: 20;
+  display: grid;
+  visibility: hidden;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  width: min(560px, calc(100vw - 32px));
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-5);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-menu);
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity 0.15s,
+    transform 0.15s,
+    visibility 0s 0.15s;
+}
+.loading[data-state="busy"] {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition:
+    opacity 0.2s 0.2s,
+    transform 0.2s 0.2s,
+    visibility 0s 0.2s;
+}
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--border);
+  border-top-color: var(--chart-1);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+.text {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  align-items: baseline;
+  min-width: 0;
+}
+.meta {
+  font-size: var(--font-size-3);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-mute);
+}
+.bar {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 4px;
+  overflow: hidden;
+  background: var(--border);
+  border-radius: 2px;
+}
+.bar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 30%;
+  background: var(--chart-1);
+  border-radius: 2px;
+  animation: slide 1.4s ease-in-out infinite;
+}
+.loading[data-determinate] .bar span {
+  width: calc(var(--p, 0) * 100%);
+  transition: width 0.3s;
+  animation: none;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes slide {
+  from {
+    left: -30%;
+  }
+  to {
+    left: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 3s;
+  }
+  .bar span {
+    width: 100%;
+    opacity: 0.5;
+    animation: none;
+  }
+}
+</style>
