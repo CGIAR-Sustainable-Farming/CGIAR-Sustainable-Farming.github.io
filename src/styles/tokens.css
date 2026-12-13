@@ -51,6 +51,18 @@
 
   --shadow-menu: 0 12px 30px rgb(20 16 8 / 12%);
 
+  /* Chart categories (studies) and states; read by chart scripts at runtime */
+  --chart-1: #1b7f6b;
+  --chart-2: #c26a2e;
+  --chart-3: #4a6fa5;
+  --chart-4: #8a5a9e;
+  --chart-5: #a8862a;
+  --chart-6: #a33b4a;
+  --chart-other: var(--grey-3);
+  --chart-summary: var(--grey-8);
+  --warn-bg: #fdf1d8;
+  --warn-text: #6b4500;
+
   /* Spacing scale — use for ordinary margins, padding, and layout gaps. */
   --space-1: 4px;
   --space-2: 8px;

@@ -2,13 +2,14 @@ import * as duckdb from "@duckdb/duckdb-wasm";
 import workerUrl from "@duckdb/duckdb-wasm/dist/duckdb-browser-eh.worker.js?url";
 import wasmUrl from "@duckdb/duckdb-wasm/dist/duckdb-eh.wasm?url";
 import { REVISION, readCache, writeCache } from "./cache";
+import type { Status } from "./loading";
 
 const SHA = "065c91e42f3aaf5dcd3606f674f31914f3568776076ca2664130372659f09501";
 const URL = `https://huggingface.co/datasets/CGIAR-SFP/era-carob/resolve/${REVISION}/era-carob-climate.parquet`;
 let db: duckdb.AsyncDuckDB | undefined;
 let connection: duckdb.AsyncDuckDBConnection | undefined;
 let loading: Promise<duckdb.AsyncDuckDBConnection> | undefined;
-export async function engine(status: (message: string) => void) {
+export async function engine(status: Status) {
   loading ??= (async () => {
     status("Starting query engine…");
     db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), new Worker(workerUrl));
@@ -31,7 +32,9 @@ export async function engine(status: (message: string) => void) {
       });
       if (!response.ok)
         throw new Error(`Observations download failed (${response.status}).`);
-      bytes = await response.arrayBuffer();
+      bytes = await readWithProgress(response, 9724112, (f) =>
+        status("Downloading observations once (9.72 MB)…", f),
+      );
       if (bytes.byteLength !== 9724112)
         throw new Error("Unexpected observations size. Cache was not updated.");
       const hash = Array.from(
@@ -70,4 +73,28 @@ export async function dispose() {
 }
 export async function cancel() {
   if (connection && db) await connection.cancelSent();
+}
+
+// Streams a response body so the loading bar can show download progress.
+async function readWithProgress(
+  response: Response,
+  size: number,
+  progress: (fraction: number) => void,
+): Promise<ArrayBuffer> {
+  if (!response.body) return response.arrayBuffer();
+  const out = new Uint8Array(size);
+  const reader = response.body.getReader();
+  let at = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (at + value.byteLength > size) {
+      await reader.cancel();
+      throw new Error("Unexpected observations size. Cache was not updated.");
+    }
+    out.set(value, at);
+    at += value.byteLength;
+    progress(at / size);
+  }
+  return out.buffer.slice(0, at);
 }

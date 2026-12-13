@@ -1,0 +1,82 @@
+---
+// Tab bar shared by the ERA–Carob explorer views. Each tab is its own page so
+// every view keeps a shareable URL.
+interface Props {
+  current: "practice" | "site";
+}
+
+const { current } = Astro.props;
+const tabs = [
+  {
+    id: "site",
+    href: "/era-carob/site-guide/",
+    label: "Study site guide",
+    hint: "One site: baseline, season weather, data and code",
+  },
+  {
+    id: "practice",
+    href: "/era-carob/practice-climate/",
+    label: "Practice × climate",
+    hint: "Across studies: does a practice work better in some seasons?",
+  },
+];
+---
+
+<nav aria-label="ERA–Carob explorer views" class="container tabs">
+  {tabs.map((t) => (
+    <a
+      aria-current={t.id === current ? "page" : undefined}
+      class={t.id === current ? "on" : ""}
+      href={t.href}
+    >
+      <strong>{t.label}</strong>
+      <span>{t.hint}</span>
+    </a>
+  ))}
+</nav>
+
+<style>
+.tabs {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--border-strong);
+}
+a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: -1px;
+  color: var(--text-soft);
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+a:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+a.on {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border-strong);
+  border-bottom-color: var(--surface);
+}
+strong {
+  font-size: var(--font-size-6);
+}
+span {
+  font-size: var(--font-size-3);
+}
+@media (width < 720px) {
+  span {
+    display: none;
+  }
+  a {
+    flex: 1;
+    text-align: center;
+  }
+}
+</style>
