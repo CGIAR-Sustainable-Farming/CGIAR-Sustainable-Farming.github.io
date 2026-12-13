@@ -8,6 +8,7 @@ import * as Plot from "@observablehq/plot";
 import { REVISION } from "../cache";
 import { chartExports } from "../chart-export";
 import { loader } from "../loading";
+import { EXPLORER_VERSION } from "../version";
 import pairsSql from "./pairs.sql?raw";
 
 type Pair = {
@@ -98,7 +99,7 @@ const wait = loader("pc-loading");
 // PNG button under the chart (the comparisons CSV below holds its data).
 const setExport = chartExports(() =>
   [
-    "ERA–Carob practice × climate",
+    `ERA–Carob practice × climate, explorer v${EXPLORER_VERSION}`,
     "CHIRPS rainfall, ERA5-Land temperature",
     `data revision ${REVISION.slice(0, 7)}`,
     location.href,
@@ -687,7 +688,7 @@ function downloadCsv() {
     const s = Array.isArray(v) ? v.join(" ") : v == null ? "" : String(v);
     return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
-  const head = `# ERA–Carob practice × climate comparisons; data revision ${REVISION}; view ${location.href}`;
+  const head = `# ERA–Carob practice × climate comparisons; explorer v${EXPLORER_VERSION}; data revision ${REVISION}; view ${location.href}`;
   const body = shown.map((p) =>
     cols.map((c) => cell(p[c as keyof Pair])).join(","),
   );

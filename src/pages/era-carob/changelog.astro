@@ -1,0 +1,37 @@
+---
+import EraCarobTabs from "@/components/EraCarobTabs.astro";
+import PageHead from "@/components/PageHead.astro";
+import Layout from "@/layouts/Layout.astro";
+import { Content } from "@/lib/era-carob/CHANGELOG.md";
+import changelog from "@/lib/era-carob/CHANGELOG.md?raw";
+import { EXPLORER_VERSION } from "@/lib/era-carob/version";
+
+// The newest entry must be the version the views report.
+const latest = changelog.match(/^## (\d+\.\d+\.\d+)/m)?.[1];
+if (latest !== EXPLORER_VERSION)
+  throw new Error(
+    `CHANGELOG.md starts at ${latest ?? "no version"}, but EXPLORER_VERSION is ${EXPLORER_VERSION}. Add a changelog entry or fix version.ts.`,
+  );
+---
+
+<Layout
+  description="Versions of the ERA–Carob explorer and what changed in each."
+  title="Changelog — ERA–Carob explorer — Sustainable Farming Data Hub"
+>
+  <PageHead
+    kicker="Interactive data · ERA–Carob"
+    sub={`Current version ${EXPLORER_VERSION}. What changed in each version of the explorer: the study site guide and practice × climate.`}
+    title="Explorer changelog"
+  />
+  <EraCarobTabs current="changelog" />
+  <div class="container">
+    <article class="prose changelog"><Content /></article>
+  </div>
+</Layout>
+
+<style>
+.changelog {
+  max-width: 72ch;
+  margin-bottom: var(--space-8);
+}
+</style>

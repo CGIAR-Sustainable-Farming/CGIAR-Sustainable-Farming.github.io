@@ -7,6 +7,7 @@ import * as Plot from "@observablehq/plot";
 import { REVISION } from "../cache";
 import { chartExports, saveBlob, toCsv } from "../chart-export";
 import { loader, type Status } from "../loading";
+import { EXPLORER_VERSION } from "../version";
 import { gddHint, heatHint } from "./crop-base";
 import { siteHistory } from "./history";
 import { isRefKey, ref as period, setRef } from "./ref-period";
@@ -94,7 +95,7 @@ const fileStem = (s: Site) =>
 // PNG/CSV buttons under each chart; renderers record what each chart draws.
 const setExport = chartExports(() =>
   [
-    "ERA–Carob study site guide",
+    `ERA–Carob study site guide, explorer v${EXPLORER_VERSION}`,
     "CHIRPS v3 rainfall, ERA5-Land temperature",
     `data revision ${REVISION.slice(0, 7)}`,
     location.href,
