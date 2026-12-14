@@ -14,6 +14,8 @@ const layers = [
     identifier: "f72f5698-4a3d-4af2-ae12-a4b1cf151cec",
     file: "af250m_nutrient_p_t_m_agg30cm.tif",
     bytes: 819274536,
+    example:
+      "633 means 633 mg/kg. Follow ISRIC’s project and dataset units despite the ambiguous “100 ppm” label in the file.",
     conversion: "Read valid pixel values directly in mg/kg (ppm).",
     keywords: ["total P", "total phosphorus"],
   },
@@ -25,6 +27,7 @@ const layers = [
     identifier: "9ab49037-8827-456f-b819-8e4c84aa22ca",
     file: "af250m_nutrient_p_m_agg30cm.tif",
     bytes: 989219110,
+    example: "1,784 ÷ 100 gives 17.84 mg/kg.",
     conversion:
       "Divide valid pixel values by 100 to convert mg/100 kg to mg/kg (ppm). For example, 1,784 represents 17.84 mg/kg.",
     keywords: ["extractable P", "extractable phosphorus", "Mehlich-3", "M3-P"],
@@ -65,7 +68,7 @@ export const phosphorusMaps = layers.map((layer) => ({
     // WGS84 raster envelope, including masked cells.
     bboxes: [[-29.7296383, -34.9045899, 55.4245283, 28.68291]],
     series: "Africa SoilGrids nutrients",
-    updated: "2026-12-13",
+    updated: "2026-12-14",
   } satisfies DatasetSummary,
 }));
 
@@ -87,6 +90,7 @@ export function phosphorusJsonLd(map: PhosphorusMap, site: URL | undefined) {
     isAccessibleForFree: true,
     keywords: map.summary.keywords,
     usageInfo: map.metadata,
+    creativeWorkStatus: "External data · Metadata under review",
     distribution: [
       {
         "@type": "DataDownload",

@@ -79,3 +79,14 @@ restricted to scripts/prepare-upstream.mjs allowlist. SFP identity, local
 content and catalogue are not upstream mirrors. Keep standard upgrades
 deliberate. Public source evidence only; private planning stays outside this
 checkout.
+
+## Metadata changes
+
+Every added or edited dataset, including external discovery entries, needs a
+catalogue YAML record prepared with **cdh-metadata** and checked with
+**cdh-metadata-verify**. Read both SKILL.md files in the upstream skills
+checkout under .agents/skills, using the catalogue's pinned revision. Follow the
+SFP catalogue README for profile validation, live asset checks, source review
+and an independent metadata-only user test. Reference the reviewed record and
+evidence in the site PR. A site build alone cannot establish that the metadata
+passed. Check COG layout separately from ranges.

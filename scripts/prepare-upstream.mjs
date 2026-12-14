@@ -22,6 +22,12 @@ const sources = {
   },
   skills: { repo: "CGIAR-Climate-Data-Hub/skills", ref: "main" },
   catalog: { repo: "CGIAR-Sustainable-Farming/catalog", ref: "main" },
+  // External discovery uses only two reviewed drafts at this revision.
+  // Approved records continue to come from catalog/main.
+  isric: {
+    repo: "CGIAR-Sustainable-Farming/catalog",
+    ref: "2c226b3ac4aef3d4e2f5c72341b9d96b6f9b6986",
+  },
   standard: {
     repo: "CGIAR-Climate-Data-Hub/cdh-metadata-standard",
     ref: "8cec4dcc61ff40232d2ef1f27f6abb7c17e3e0c7",

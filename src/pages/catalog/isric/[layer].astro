@@ -58,16 +58,24 @@ const dataset = phosphorusJsonLd(map, Astro.site);
         </p>
         <h2>Read one location</h2>
         <p>
-          ISRIC hosts the file. This GDAL command reads a raw pixel near Nairobi
-          using HTTP byte ranges. Replace the last two numbers with longitude
-          and latitude in degrees.
+          ISRIC hosts the file. The GeoTIFF is compressed and tiled, with nine
+          internal overviews. Its layout fails Cloud Optimized GeoTIFF (COG)
+          validation. This GDAL command reads a raw pixel near Nairobi using
+          HTTP byte ranges. Replace the last two numbers with longitude and
+          latitude in degrees.
         </p>
       </div>
       <SnippetTabs
         code={{ sh: sample.replace("__URL__", map.download).trim() }}
       />
       <div class="prose">
+        <p>Expected result: {map.example}</p>
         <h2>Source and reuse</h2>
+        <p>
+          This external listing is under metadata review. The source records
+          cover 1980–2016. Each file contains one static map, with no annual
+          layers.
+        </p>
         <p>
           ISRIC – World Soil Information published this regional map on 5
           December 2016. It supplements the global SoilGrids layers. See the
@@ -80,8 +88,10 @@ const dataset = phosphorusJsonLd(map, Astro.site);
         </p>
         <p>
           <a href={map.metadata}>ISRIC’s record</a>
-          names the Open Database License (ODbL 1.0) but links to the Database
-          Contents License (DbCL 1.0). Check
+          names the Open Database License (ODbL 1.0), which the
+          <a href={nutrientProject}>project page</a>
+          links to directly. The record itself links to the Database Contents
+          License (DbCL 1.0). Check
           <a href="https://resources.isric.org/guide/data-software-policy/"
             >ISRIC’s data policy</a
           >
@@ -96,6 +106,7 @@ const dataset = phosphorusJsonLd(map, Astro.site);
           { title: "250 m · 0–30 cm depth" },
           { title: "WGS 84 · EPSG:4326" },
           { title: "GeoTIFF · 1 band · Int16" },
+          { title: "HTTP byte ranges · non-COG" },
           { title: "External data hosted by ISRIC" },
         ]}
         title="Map details"

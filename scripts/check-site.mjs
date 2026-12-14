@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { parse } from "yaml";
 
 const root = resolve("dist");
 const files = readdirSync(root, { recursive: true }).filter((f) =>
@@ -36,9 +37,21 @@ for (const [slug, property, conversion] of [
   assert.ok(catalog.includes(`href="${path}"`), path);
   const matches = dataset.filter((item) => new URL(item.url).pathname === path);
   assert.equal(matches.length, 1);
+  const record = parse(
+    readFileSync(`.cache/isric/drafts/isric-${slug}.yaml`, "utf8"),
+  );
+  assert.equal(matches[0].sameAs, record.citation.url);
+  assert.equal(matches[0].datePublished, record.citation.date);
+  assert.equal(record.data[0].locations[0].url, download);
+  assert.equal(record.data[0].media_type, "image/tiff; application=geotiff");
+  assert.equal(
+    matches[0].distribution[0].contentSize,
+    `${record.data[0].file_size} bytes`,
+  );
   assert.equal(matches[0].distribution[0].contentUrl, download);
   const page = readFileSync(`dist${path}index.html`, "utf8");
   assert.ok(page.includes(`href="${download}"`));
+  assert.ok(page.includes("non-COG") && page.includes("under metadata review"));
   assert.ok(page.includes(conversion) && page.includes("-32768"));
 }
 const stac = JSON.parse(readFileSync("dist/stac/catalog.json", "utf8"));
