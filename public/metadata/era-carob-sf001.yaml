@@ -151,11 +151,8 @@ processing:
       or >=40 degC. Those precision comparisons are supplied evidence, not newly repeated at SFP intake.
 additional_links:
   - rel: about
-    title: SFP interactive study explorer with cached observations and precomputed seasonal baselines
+    title: "SFP interactive explorer: study site guide and practice × climate, computed in the browser from the published Parquet files"
     url: https://cgiar-sustainable-farming.github.io/era-carob/
-  - rel: describedby
-    title: Calendar-complete-v1 baseline derivative manifest, input hashes and completeness rules
-    url: https://cgiar-sustainable-farming.github.io/data/era-carob/calendar-complete-v1/manifest.json
   - rel: describedby
     title: Rendered consumer linkage guide
     url: https://cgiar-agwise.github.io/era-carob/climate/docs/linkage-guide.html
