@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { parse } from "yaml";
 import type { DatasetSummary } from "./catalog";
+import facets from "./era-carob/discovery-facets.json";
 import {
   commodity,
   commodityWithParents,
@@ -13,24 +14,14 @@ import {
 const record = parse(
   readFileSync("public/metadata/era-carob-sf001.yaml", "utf8"),
 );
-const index = JSON.parse(
-  readFileSync("public/data/era-carob/calendar-complete-v1/index.json", "utf8"),
-);
-const countries = [
-  ...new Set<string>(
-    index.studies.flatMap((s: { countries: string[] }) => s.countries),
-  ),
-];
+// Countries and crops of the weather-linked studies (search facets).
+const countries: string[] = facets.countries;
 const slug = (value: string) =>
   value
     .toLowerCase()
     .replaceAll(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
-const crops = [
-  ...new Set<string>(
-    index.studies.flatMap((s: { crops: string[] }) => s.crops),
-  ),
-];
+const crops: string[] = facets.crops;
 const commodities = [
   ...new Set(
     crops

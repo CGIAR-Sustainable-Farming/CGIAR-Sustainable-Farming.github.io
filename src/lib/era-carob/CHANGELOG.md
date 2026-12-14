@@ -3,6 +3,25 @@ All notable changes to the ERA–Carob explorer: the study site guide (at
 set out in `src/lib/era-carob/version.ts`. Each entry names the data revision
 the views read.
 
+## 1.0.1 — 2026-12-14
+
+Data revision `131821c`. Results unchanged.
+
+### Removed
+
+- The original explorer's precomputed baselines
+  (`/data/era-carob/calendar-complete-v1/`, 8,889 files) and the scripts that
+  built, validated and browser-tested them. Nothing on the site used them after
+  1.0.0. They remain in the git history (#3).
+- The metadata record's link to the retired baseline manifest. Its explorer link
+  now describes the current views.
+
+### Changed
+
+- The catalogue card's country and crop facets now come from a small build-time
+  list (`src/lib/era-carob/discovery-facets.json`) taken from the retired index.
+  The facets are unchanged.
+
 ## 1.0.0 — 2026-12-13
 
 Data revision `131821c`.
