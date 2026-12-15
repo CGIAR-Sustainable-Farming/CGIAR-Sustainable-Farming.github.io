@@ -22,6 +22,12 @@ const sources = {
   },
   skills: { repo: "CGIAR-Climate-Data-Hub/skills", ref: "main" },
   catalog: { repo: "CGIAR-Sustainable-Farming/catalog", ref: "main" },
+  // Keep the public report URLs alongside the Hub's /era-carob/ explorer.
+  // Review these self-contained HTML files before advancing the pin.
+  eraCarob: {
+    repo: "CGIAR-Sustainable-Farming/era-carob",
+    ref: "5c46120efea71012e6e5130be56a1a55498e75c2",
+  },
   // External discovery uses only two reviewed drafts at this revision.
   // Approved records continue to come from catalog/main.
   isric: {
