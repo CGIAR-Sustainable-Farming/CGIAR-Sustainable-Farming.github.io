@@ -3,6 +3,18 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parse } from "yaml";
 
+process.env.STANDARD_DIR = resolve(".cache/standard");
+const { isHuggingFace } = await import(
+  "../.cache/isric/.agents/skills/sfp-hugging-face/scripts/check.mjs"
+);
+const verified = JSON.parse(readFileSync(".cache/verified-hf.json", "utf8"));
+function checkDownload(page, url) {
+  if (!isHuggingFace(url)) return;
+  assert.ok(
+    verified.some((item) => item.page === page && item.url === url),
+    `Unverified Hugging Face distribution on ${page}: ${url}`,
+  );
+}
 const root = resolve("dist");
 const files = readdirSync(root, { recursive: true }).filter((f) =>
   f.endsWith(".html"),
@@ -10,6 +22,12 @@ const files = readdirSync(root, { recursive: true }).filter((f) =>
 const broken = [];
 for (const file of files) {
   const html = readFileSync(resolve(root, file), "utf8");
+  if (file.startsWith("catalog/")) {
+    for (const [, url] of html.matchAll(
+      /href=["'](https?:\/\/[^"']+\/resolve\/[^"']+)["']/gi,
+    ))
+      checkDownload(`/${file.replace(/index\.html$/, "")}`, url);
+  }
   for (const match of html.matchAll(
     /(?:href|src)="(\/[^"#?]*)(?:[?#][^"]*)?"/g,
   )) {
@@ -25,9 +43,15 @@ assert.equal(
   0,
   `Broken local links:\n${[...new Set(broken)].join("\n")}`,
 );
-// Both discovery records must prefer immutable COGs and retain the original sources.
 const catalog = readFileSync("dist/catalog/index.html", "utf8");
 const { dataset } = JSON.parse(readFileSync("dist/catalog.json", "utf8"));
+for (const item of dataset) {
+  for (const entry of [item.distribution ?? []].flat()) {
+    if (entry.contentUrl)
+      checkDownload(new URL(item.url).pathname, entry.contentUrl);
+  }
+}
+// Both discovery records must prefer immutable COGs and retain the original sources.
 for (const [slug, property, conversion] of [
   ["total-phosphorus", "p_t", "directly in mg/kg"],
   ["extractable-phosphorus", "p", "Divide valid pixel values by 100"],
