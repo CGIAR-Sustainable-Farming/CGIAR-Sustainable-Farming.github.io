@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { parse } from "yaml";
 
 const root = resolve("dist");
 const files = readdirSync(root, { recursive: true }).filter((f) =>
@@ -24,6 +25,56 @@ assert.equal(
   0,
   `Broken local links:\n${[...new Set(broken)].join("\n")}`,
 );
+// Both discovery records must prefer immutable COGs and retain the original sources.
+const catalog = readFileSync("dist/catalog/index.html", "utf8");
+const { dataset } = JSON.parse(readFileSync("dist/catalog.json", "utf8"));
+for (const [slug, property, conversion] of [
+  ["total-phosphorus", "p_t", "directly in mg/kg"],
+  ["extractable-phosphorus", "p", "Divide valid pixel values by 100"],
+]) {
+  const path = `/catalog/isric/${slug}/`;
+  const download = `https://files.isric.org/public/af250m_nutrient/af250m_nutrient_${property}_m_agg30cm.tif`;
+  assert.ok(catalog.includes(`href="${path}"`), path);
+  const matches = dataset.filter((item) => new URL(item.url).pathname === path);
+  assert.equal(matches.length, 1);
+  const record = parse(
+    readFileSync(`.cache/isric/drafts/isric-${slug}.yaml`, "utf8"),
+  );
+  assert.equal(matches[0].sameAs, record.citation.url);
+  assert.equal(matches[0].datePublished, record.citation.date);
+  const [cog, original] = record.data;
+  const url = new URL(cog.locations[0].url);
+  const layer = property === "p_t" ? "total" : "mehlich-3";
+  assert.equal(url.origin, "https://huggingface.co");
+  assert.match(
+    url.pathname,
+    /^\/datasets\/CGIAR-SFP\/isric-ssa-phosphorus-250m\/resolve\/[a-f0-9]{40}\/data\//,
+  );
+  assert.ok(
+    url.pathname.endsWith(`/isric-ssa-${layer}-phosphorus-0-30cm-250m.cog.tif`),
+  );
+  assert.equal(url.search, "");
+  assert.equal(original.locations[0].url, download);
+  assert.equal(
+    cog.media_type,
+    "image/tiff; application=geotiff; profile=cloud-optimized",
+  );
+  assert.equal(original.media_type, "image/tiff; application=geotiff");
+  assert.match(cog.checksum, /^sha256:[a-f0-9]{64}$/);
+  const page = readFileSync(`dist${path}index.html`, "utf8");
+  assert.equal(matches[0].distribution.length, 2);
+  for (const [i, asset] of record.data.entries()) {
+    const dist = matches[0].distribution[i];
+    assert.equal(dist.contentSize, `${asset.file_size} bytes`);
+    assert.equal(dist.contentUrl, asset.locations[0].url);
+    assert.equal(dist.encodingFormat, asset.media_type);
+    assert.ok(page.includes(`href="${dist.contentUrl}"`));
+  }
+  assert.ok(page.includes(cog.checksum.slice(7)));
+  assert.ok(page.includes("under metadata review"));
+  assert.ok(page.includes(`/vsicurl/${url.href}`));
+  assert.ok(page.includes(conversion) && page.includes("-32768"));
+}
 const stac = JSON.parse(readFileSync("dist/stac/catalog.json", "utf8"));
 assert.equal(stac.type, "Catalog");
 assert.equal(stac.id, "sfp");

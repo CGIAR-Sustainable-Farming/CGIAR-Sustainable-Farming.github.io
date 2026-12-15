@@ -15,6 +15,7 @@ import {
 } from "@/lib/catalog";
 import { projectLonLat } from "@/lib/coordinates";
 import { eraCarob, eraCarobStatus, eraCarobUrl } from "@/lib/discovery";
+import { phosphorusMaps } from "@/lib/isric";
 import { landPath } from "@/lib/map";
 import { CDH_CATALOG, FEATURED_CDH_IDS, SITE_NAME } from "@/site.config";
 
@@ -27,6 +28,12 @@ const datasets = [
     discoveryUrl: eraCarobUrl,
     statusLabel: eraCarobStatus,
   },
+  ...phosphorusMaps.map((map) => ({
+    ...map.summary,
+    externalUrl: undefined,
+    discoveryUrl: map.url,
+    statusLabel: "ISRIC · SFP mirror",
+  })),
   ...FEATURED_CDH_IDS.map((id) => {
     const entry = featured.find((item) => item.data.id === id);
     if (!entry) throw new Error(`Missing featured CDH dataset: ${id}`);

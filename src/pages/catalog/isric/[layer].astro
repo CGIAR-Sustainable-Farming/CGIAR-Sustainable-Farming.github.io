@@ -1,0 +1,172 @@
+---
+import JsonLd from "@/components/JsonLd.astro";
+import PageHead from "@/components/PageHead.astro";
+import RailBox from "@/components/RailBox.astro";
+import SnippetTabs from "@/components/SnippetTabs.astro";
+import Layout from "@/layouts/Layout.astro";
+import {
+  nutrientProject,
+  type PhosphorusMap,
+  phosphorusJsonLd,
+  phosphorusMaps,
+} from "@/lib/isric";
+import { CDH_CATALOG, SITE_NAME } from "@/site.config";
+import sample from "@/snippets/subset-geotiff.sh?raw";
+
+export function getStaticPaths() {
+  return phosphorusMaps.map((map) => ({
+    params: { layer: map.slug },
+    props: { map },
+  }));
+}
+
+interface Props {
+  map: PhosphorusMap;
+}
+
+const { map } = Astro.props;
+const related = phosphorusMaps.filter((other) => other.slug !== map.slug);
+const dataset = phosphorusJsonLd(map, Astro.site);
+---
+
+<Layout description={map.description} title={`${map.title} — ${SITE_NAME}`}>
+  <JsonLd data={{ "@context": "https://schema.org", ...dataset }} slot="head" />
+  <PageHead
+    kicker="ISRIC · Africa SoilGrids nutrients"
+    sub={map.description}
+    title={map.title}
+  />
+  <div class="container details">
+    <article>
+      <div class="actions">
+        <a class="btn btn-primary" href={map.download}>
+          Download COG from Hugging Face ({`${(map.bytes / 1e6).toFixed(1)} MB`})
+        </a>
+        <a class="btn btn-ghost" href={map.sourceFile}
+          >Original ISRIC GeoTIFF ({`${(map.sourceBytes / 1e6).toFixed(1)} MB`})</a
+        >
+      </div>
+      <div class="prose">
+        <h2>Read the map</h2>
+        <p>
+          Each 250 m cell estimates phosphorus concentration in the fine earth
+          fraction of soil at 0–30 cm depth. Treat <code>-32768</code> as
+          missing before converting values. <strong>{map.conversion}</strong>
+        </p>
+        <p>
+          These predictions describe soil conditions. They cannot establish how
+          much fertiliser was applied or when.
+        </p>
+        <h2>Read one location</h2>
+        <p>
+          This GDAL command reads one raw pixel near Nairobi from the Cloud
+          Optimized GeoTIFF (COG) on Hugging Face. It requests only the parts of
+          the file it needs. Replace the last two numbers with longitude and
+          latitude in degrees.
+        </p>
+      </div>
+      <SnippetTabs
+        code={{ sh: sample.replace("__URL__", map.download).trim() }}
+      />
+      <div class="prose">
+        <p>Expected result: {map.example}</p>
+        <h2>Verify the download</h2>
+        <p>
+          The <a href={map.repository}>CGIAR-SFP mirror</a> preserves all
+          full-resolution values and missing cells. Use the rebuilt overviews
+          for display only. The <a href={map.manifest}>conversion manifest</a>
+          {" "}
+          lists checksums for both formats.
+        </p>
+        <p>COG SHA-256 <code class="digest">{map.checksum}</code></p>
+        <h2>Source and reuse</h2>
+        <p>
+          This listing is under metadata review. The source records cover
+          1980–2016. Each file contains one static map, with no annual layers.
+        </p>
+        <p>
+          ISRIC – World Soil Information published this regional map on 5
+          December 2016. It supplements the global SoilGrids layers. See the{" "}
+          <a href={nutrientProject}>soil nutrient project</a>{" "}
+          and{" "}
+          <a href="https://doi.org/10.1007/s10705-017-9870-x"
+            >Hengl et al. (2017)</a
+          >{" "}
+          for methods and attribution.
+        </p>
+        <p>
+          Credit Johan Leenaars, Tom Hengl and ISRIC – World Soil Information.
+          Cite the <a href={map.metadata}>ISRIC dataset record</a> and mapping
+          study. The mirror retains the project’s{" "}
+          <a href="https://opendatacommons.org/licenses/odbl/1-0/"
+            >Open Database License 1.0</a
+          >. ISRIC’s record also links to the{" "}
+          <a href="https://opendatacommons.org/licenses/dbcl/1-0/"
+            >Database Contents License 1.0</a
+          >. Preserve both notices and follow{" "}
+          <a href="https://resources.isric.org/guide/data-software-policy/"
+            >ISRIC’s data policy</a
+          >.
+        </p>
+      </div>
+    </article>
+    <aside>
+      <RailBox
+        items={[
+          { title: map.summary.coverage },
+          { title: "250 m · 0–30 cm depth" },
+          { title: "WGS 84 · EPSG:4326" },
+          { title: "COG · 1 band · Int16" },
+          { title: "HTTP byte ranges · 512 × 512 tiles" },
+          { title: "CGIAR-SFP on Hugging Face" },
+        ]}
+        title="Map details"
+      />
+      <RailBox
+        items={[
+          ...related.map((other) => ({ title: other.title, href: other.url })),
+          {
+            title: "SoilGrids 2.0 global soil properties",
+            href: new URL("soilgrids-250m/", CDH_CATALOG).href,
+            external: true,
+          },
+          { title: "Browse all datasets", href: "/catalog/" },
+        ]}
+        title="Related maps"
+      />
+    </aside>
+  </div>
+</Layout>
+
+<style>
+.digest {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 28%);
+  gap: var(--space-7);
+  margin-block: var(--space-6) var(--space-8);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+.actions a {
+  text-align: center;
+  white-space: normal;
+}
+aside {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+@media (max-width: 800px) {
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+</style>
