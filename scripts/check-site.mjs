@@ -25,7 +25,7 @@ assert.equal(
   0,
   `Broken local links:\n${[...new Set(broken)].join("\n")}`,
 );
-// Both external maps must be searchable and resolve directly to distinct ISRIC assets.
+// Both discovery records must prefer immutable COGs and retain the original sources.
 const catalog = readFileSync("dist/catalog/index.html", "utf8");
 const { dataset } = JSON.parse(readFileSync("dist/catalog.json", "utf8"));
 for (const [slug, property, conversion] of [
@@ -42,16 +42,37 @@ for (const [slug, property, conversion] of [
   );
   assert.equal(matches[0].sameAs, record.citation.url);
   assert.equal(matches[0].datePublished, record.citation.date);
-  assert.equal(record.data[0].locations[0].url, download);
-  assert.equal(record.data[0].media_type, "image/tiff; application=geotiff");
-  assert.equal(
-    matches[0].distribution[0].contentSize,
-    `${record.data[0].file_size} bytes`,
+  const [cog, original] = record.data;
+  const url = new URL(cog.locations[0].url);
+  const layer = property === "p_t" ? "total" : "mehlich-3";
+  assert.equal(url.origin, "https://huggingface.co");
+  assert.match(
+    url.pathname,
+    /^\/datasets\/CGIAR-SFP\/isric-ssa-phosphorus-250m\/resolve\/[a-f0-9]{40}\/data\//,
   );
-  assert.equal(matches[0].distribution[0].contentUrl, download);
+  assert.ok(
+    url.pathname.endsWith(`/isric-ssa-${layer}-phosphorus-0-30cm-250m.cog.tif`),
+  );
+  assert.equal(url.search, "");
+  assert.equal(original.locations[0].url, download);
+  assert.equal(
+    cog.media_type,
+    "image/tiff; application=geotiff; profile=cloud-optimized",
+  );
+  assert.equal(original.media_type, "image/tiff; application=geotiff");
+  assert.match(cog.checksum, /^sha256:[a-f0-9]{64}$/);
   const page = readFileSync(`dist${path}index.html`, "utf8");
-  assert.ok(page.includes(`href="${download}"`));
-  assert.ok(page.includes("non-COG") && page.includes("under metadata review"));
+  assert.equal(matches[0].distribution.length, 2);
+  for (const [i, asset] of record.data.entries()) {
+    const dist = matches[0].distribution[i];
+    assert.equal(dist.contentSize, `${asset.file_size} bytes`);
+    assert.equal(dist.contentUrl, asset.locations[0].url);
+    assert.equal(dist.encodingFormat, asset.media_type);
+    assert.ok(page.includes(`href="${dist.contentUrl}"`));
+  }
+  assert.ok(page.includes(cog.checksum.slice(7)));
+  assert.ok(page.includes("under metadata review"));
+  assert.ok(page.includes(`/vsicurl/${url.href}`));
   assert.ok(page.includes(conversion) && page.includes("-32768"));
 }
 const stac = JSON.parse(readFileSync("dist/stac/catalog.json", "utf8"));

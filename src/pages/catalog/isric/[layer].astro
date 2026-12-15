@@ -40,10 +40,11 @@ const dataset = phosphorusJsonLd(map, Astro.site);
     <article>
       <div class="actions">
         <a class="btn btn-primary" href={map.download}>
-          Download GeoTIFF from ISRIC ({(map.bytes / 1e6).toFixed(1)}
-          MB)
+          Download COG from Hugging Face ({`${(map.bytes / 1e6).toFixed(1)} MB`})
         </a>
-        <a class="btn btn-ghost" href={map.metadata}>ISRIC metadata ↗</a>
+        <a class="btn btn-ghost" href={map.sourceFile}
+          >Original ISRIC GeoTIFF ({`${(map.sourceBytes / 1e6).toFixed(1)} MB`})</a
+        >
       </div>
       <div class="prose">
         <h2>Read the map</h2>
@@ -58,10 +59,9 @@ const dataset = phosphorusJsonLd(map, Astro.site);
         </p>
         <h2>Read one location</h2>
         <p>
-          ISRIC hosts the file. The GeoTIFF is compressed and tiled, with nine
-          internal overviews. Its layout fails Cloud Optimized GeoTIFF (COG)
-          validation. This GDAL command reads a raw pixel near Nairobi using
-          HTTP byte ranges. Replace the last two numbers with longitude and
+          This GDAL command reads one raw pixel near Nairobi from the Cloud
+          Optimized GeoTIFF (COG) on Hugging Face. It requests only the parts of
+          the file it needs. Replace the last two numbers with longitude and
           latitude in degrees.
         </p>
       </div>
@@ -70,32 +70,43 @@ const dataset = phosphorusJsonLd(map, Astro.site);
       />
       <div class="prose">
         <p>Expected result: {map.example}</p>
+        <h2>Verify the download</h2>
+        <p>
+          The <a href={map.repository}>CGIAR-SFP mirror</a> preserves all
+          full-resolution values and missing cells. Use the rebuilt overviews
+          for display only. The <a href={map.manifest}>conversion manifest</a>
+          {" "}
+          lists checksums for both formats.
+        </p>
+        <p>COG SHA-256 <code class="digest">{map.checksum}</code></p>
         <h2>Source and reuse</h2>
         <p>
-          This external listing is under metadata review. The source records
-          cover 1980–2016. Each file contains one static map, with no annual
-          layers.
+          This listing is under metadata review. The source records cover
+          1980–2016. Each file contains one static map, with no annual layers.
         </p>
         <p>
           ISRIC – World Soil Information published this regional map on 5
-          December 2016. It supplements the global SoilGrids layers. See the
-          <a href={nutrientProject}>soil nutrient project</a>
-          and
+          December 2016. It supplements the global SoilGrids layers. See the{" "}
+          <a href={nutrientProject}>soil nutrient project</a>{" "}
+          and{" "}
           <a href="https://doi.org/10.1007/s10705-017-9870-x"
             >Hengl et al. (2017)</a
-          >
+          >{" "}
           for methods and attribution.
         </p>
         <p>
-          <a href={map.metadata}>ISRIC’s record</a>
-          names the Open Database License (ODbL 1.0), which the
-          <a href={nutrientProject}>project page</a>
-          links to directly. The record itself links to the Database Contents
-          License (DbCL 1.0). Check
+          Credit Johan Leenaars, Tom Hengl and ISRIC – World Soil Information.
+          Cite the <a href={map.metadata}>ISRIC dataset record</a> and mapping
+          study. The mirror retains the project’s{" "}
+          <a href="https://opendatacommons.org/licenses/odbl/1-0/"
+            >Open Database License 1.0</a
+          >. ISRIC’s record also links to the{" "}
+          <a href="https://opendatacommons.org/licenses/dbcl/1-0/"
+            >Database Contents License 1.0</a
+          >. Preserve both notices and follow{" "}
           <a href="https://resources.isric.org/guide/data-software-policy/"
             >ISRIC’s data policy</a
-          >
-          and confirm terms with ISRIC before redistribution.
+          >.
         </p>
       </div>
     </article>
@@ -105,9 +116,9 @@ const dataset = phosphorusJsonLd(map, Astro.site);
           { title: map.summary.coverage },
           { title: "250 m · 0–30 cm depth" },
           { title: "WGS 84 · EPSG:4326" },
-          { title: "GeoTIFF · 1 band · Int16" },
-          { title: "HTTP byte ranges · non-COG" },
-          { title: "External data hosted by ISRIC" },
+          { title: "COG · 1 band · Int16" },
+          { title: "HTTP byte ranges · 512 × 512 tiles" },
+          { title: "CGIAR-SFP on Hugging Face" },
         ]}
         title="Map details"
       />
@@ -128,6 +139,10 @@ const dataset = phosphorusJsonLd(map, Astro.site);
 </Layout>
 
 <style>
+.digest {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
 .details {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(16rem, 28%);

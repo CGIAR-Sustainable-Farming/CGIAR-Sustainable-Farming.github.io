@@ -23,7 +23,7 @@ const external = ["isric-total-phosphorus", "isric-extractable-phosphorus"].map(
     assert.equal(review.authored_with, "cdh-metadata");
     const result = review["cdh-metadata-verify"];
     assert.equal(result.id, id);
-    assert.ok(result.assets_inspected > 0 && review.score >= 8);
+    assert.ok(result.assets_inspected === 2 && review.score >= 8);
     assert.ok(!result.findings.some((f) => f.severity === "HIGH"));
     return path;
   },

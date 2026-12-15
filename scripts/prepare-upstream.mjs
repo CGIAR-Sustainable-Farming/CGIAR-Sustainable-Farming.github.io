@@ -26,7 +26,7 @@ const sources = {
   // Approved records continue to come from catalog/main.
   isric: {
     repo: "CGIAR-Sustainable-Farming/catalog",
-    ref: "2c226b3ac4aef3d4e2f5c72341b9d96b6f9b6986",
+    ref: "aeae9e311539319816585c10abe279424b13819b",
   },
   standard: {
     repo: "CGIAR-Climate-Data-Hub/cdh-metadata-standard",
