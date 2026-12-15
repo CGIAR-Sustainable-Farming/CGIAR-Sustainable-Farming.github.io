@@ -22,11 +22,11 @@ const sources = {
   },
   skills: { repo: "CGIAR-Climate-Data-Hub/skills", ref: "main" },
   catalog: { repo: "CGIAR-Sustainable-Farming/catalog", ref: "main" },
-  // External discovery uses only two reviewed drafts at this revision.
+  // Pin the HF checker and the two reviewed discovery drafts together.
   // Approved records continue to come from catalog/main.
   isric: {
     repo: "CGIAR-Sustainable-Farming/catalog",
-    ref: "aeae9e311539319816585c10abe279424b13819b",
+    ref: "e13d281e9c7f30cee8dfbf6f66eb50e6ac6bafa3",
   },
   standard: {
     repo: "CGIAR-Climate-Data-Hub/cdh-metadata-standard",
@@ -53,6 +53,8 @@ for (const [key, source] of Object.entries(sources)) {
     encoding: "utf8",
   }).trim();
 }
+if (sources.isric.commit !== sources.isric.ref)
+  throw new Error("Unexpected catalogue checker revision");
 if (sources.standard.commit !== sources.standard.ref)
   throw new Error("Pinned standard tag changed; review required");
 for (const file of guides) {

@@ -90,3 +90,10 @@ SFP catalogue README for profile validation, live asset checks, source review
 and an independent metadata-only user test. Reference the reviewed record and
 evidence in the site PR. A site build alone cannot establish that the metadata
 passed. Check COG layout separately from ranges.
+
+For Hugging Face distributions and mirrors, also use the SFP catalogue's
+**sfp-hugging-face** skill. Both approved records and external discovery
+downloads must pass the pinned package checker in the build. Keep data and
+metadata commits distinct. Update the checker pin only after reviewing the
+catalogue change. Register new discovery pages in scripts/validate-catalog.mjs
+with their reviewed YAML. Never hard-code an unverified download.
