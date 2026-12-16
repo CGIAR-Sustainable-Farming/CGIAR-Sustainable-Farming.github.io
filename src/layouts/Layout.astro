@@ -20,7 +20,10 @@ interface Props {
 const { title, description = SITE_DESCRIPTION } = Astro.props;
 
 const site = String(Astro.site);
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const canonical = new URL(
+  Astro.url.pathname === "/404/" ? "/404.html" : Astro.url.pathname,
+  Astro.site,
+).href;
 
 const siteGraph = {
   "@context": "https://schema.org",

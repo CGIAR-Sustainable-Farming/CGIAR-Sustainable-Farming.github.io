@@ -1,6 +1,6 @@
 ---
 import { issueUrl } from "@/lib/github";
-import { GITHUB_URL, SITE_REPO } from "@/site.config";
+import { CATALOG_REPO, GITHUB_URL } from "@/site.config";
 import LogoBlock from "./LogoBlock.astro";
 
 const GROUPS = [
@@ -33,7 +33,7 @@ const GROUPS = [
     "Get involved",
     [
       ["Contribute", "/contribute/"],
-      ["Report an issue", issueUrl(SITE_REPO)],
+      ["Report an issue", issueUrl(CATALOG_REPO, "[site] ")],
       ["GitHub", GITHUB_URL],
     ],
   ],

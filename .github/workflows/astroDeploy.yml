@@ -29,9 +29,11 @@ jobs:
       - run: bun run ci
       - name: Refresh sources, validate, type-check and build
         run: bun run build
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+          # check-site restricts hidden paths to the public discovery endpoints.
+          include-hidden-files: true
   deploy:
     needs: build
     runs-on: ubuntu-latest

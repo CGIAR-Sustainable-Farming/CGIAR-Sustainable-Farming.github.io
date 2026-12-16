@@ -360,7 +360,36 @@ const catalogSchema = {
               discoveryUrl={d.discoveryUrl}
               externalUrl={d.externalUrl}
               statusLabel={d.statusLabel}
-            />
+            >
+              {d.id === eraCarob.id && (
+                <nav aria-label="ERA and Carob sources" class="source-links">
+                  <span>
+                    <a href="https://github.com/ERAgriculture/ERA_Agronomy">
+                      ERA project
+                    </a>
+                    <a
+                      aria-label="Download ERA data (tar.gz, 17.7 MB)"
+                      href="https://digital-atlas.s3.amazonaws.com/era/data/packaged/era_agronomy_bundle_2026-11-23-issue94.tar.gz"
+                    >
+                      Data ↓
+                    </a>
+                    <a href="/wikis/era-carob/#cite-era-studies">Cite ERA</a>
+                  </span>
+                  <span>
+                    <a href="https://carob-data.org/">Carob project</a>
+                    <a
+                      aria-label="Carob data collections"
+                      href="https://carob-data.org/data/index.html"
+                    >
+                      Data
+                    </a>
+                    <a href="/wikis/era-carob/#cite-carob-datasets">
+                      Cite Carob
+                    </a>
+                  </span>
+                </nav>
+              )}
+            </DatasetCard>
           </li>
         ))}
       </ul>
@@ -546,9 +575,30 @@ apply();
 </script>
 
 <style>
+/* Keep source links above the card's stretched explorer link. */
+.source-links {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--font-size-3);
+}
+
+.source-links span {
+  display: grid;
+  grid-template-columns: 6.5em 4em 1fr;
+  gap: var(--space-2);
+}
+
+.source-links a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 .head-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
+  max-width: 100%;
 }
 
 .toolbar {
