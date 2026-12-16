@@ -26,6 +26,11 @@ code for every step. [Practice × climate](/era-carob/practice-climate/) compare
 treatments with their controls across studies against seasonal weather. Both
 read the published Parquet files in your browser and cache them on your device.
 
+Read the [dataset guide](/era-carob/climate/docs/linkage-guide.html) for the
+file layout and the
+[climate linkage report](/era-carob/climate/docs/climate_report.html) for
+weather coverage and methods.
+
 ## Choose a table
 
 Start with **observations**. Its 357,270 rows include 94,844 with at least one
@@ -112,5 +117,5 @@ and represent different resources. For now, identify the hosted snapshot and
 data revision alongside original source citations. This discovery page does not
 claim a validated CDH catalogue record or STAC release.
 
-[Build software and provenance](https://github.com/CGIAR-AgWise/era-carob) ·
-[SFP metadata review process](/wikis/governance/)
+[Build software and provenance](https://github.com/CGIAR-Sustainable-Farming/era-carob)
+· [SFP metadata review process](/wikis/governance/)

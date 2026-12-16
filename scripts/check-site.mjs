@@ -19,6 +19,21 @@ const root = resolve("dist");
 const files = readdirSync(root, { recursive: true }).filter((f) =>
   f.endsWith(".html"),
 );
+// Project Pages and the Hub used to compete for the same /era-carob/ prefix.
+for (const route of [
+  "index.html",
+  "practice-climate/index.html",
+  "site-guide/index.html",
+  "changelog/index.html",
+  "Era-report.html",
+  "climate/docs/climate_report.html",
+  "climate/docs/linkage-guide.html",
+]) {
+  assert.ok(
+    files.includes(`era-carob/${route}`),
+    `Missing /era-carob/${route}`,
+  );
+}
 const broken = [];
 for (const file of files) {
   const html = readFileSync(resolve(root, file), "utf8");
