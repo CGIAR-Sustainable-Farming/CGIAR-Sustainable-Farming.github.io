@@ -109,6 +109,22 @@ assert.equal(
   0,
   `Broken local links:\n${[...new Set(broken)].join("\n")}`,
 );
+const eraDraft = parse(
+  readFileSync("dist/metadata/era-carob-sf001.yaml", "utf8"),
+);
+const guide =
+  "https://cgiar-sustainable-farming.github.io/era-carob/climate/docs/linkage-guide.html";
+assert.ok(
+  eraDraft.additional_links.some(({ url }) => url === guide),
+  "Missing SFP linkage guide URL",
+);
+assert.ok(existsSync(resolve(root, "." + new URL(guide).pathname)));
+assert.ok(
+  !readFileSync("dist/wikis/cloud-optimizing-data/index.html", "utf8").includes(
+    "https://duckdb.org/docs/stable/data/parquet/overview.html#partial-reading",
+  ),
+  "DuckDB redirect drops the partial-reading fragment",
+);
 const catalog = readFileSync("dist/catalog/index.html", "utf8");
 for (const href of [
   "/era-carob/",

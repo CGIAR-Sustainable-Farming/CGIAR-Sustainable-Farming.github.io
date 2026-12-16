@@ -1,5 +1,5 @@
 # SFP DESCRIPTIVE METADATA DRAFT: public asset access does not imply catalogue approval.
-# Published description commit: 5b89bb016966edd7dedd90ed82b7e078aa3e90e1
+# Original description commit: 5b89bb016966edd7dedd90ed82b7e078aa3e90e1
 # Original-file data commit: 131821c7db9f474a36194bb24a6392670be2ecbf
 # Remaining formal fields: licence, licensor, citation or DOI.
 # yaml-language-server: $schema=https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/schemas/profiles/cdh.schema.json
@@ -10,7 +10,7 @@ id: era-carob-sf001
 title: ERA–Carob agronomy and seasonal weather (SF-001)
 version: 2026-12-11-float32
 created: "2026-11-13"
-updated: "2026-12-12"
+updated: "2026-12-16"
 resource_type: dataset
 description:
   Harmonised Evidence for Resilient Agriculture (ERA) and Carob agronomic observations with
@@ -155,7 +155,7 @@ additional_links:
     url: https://cgiar-sustainable-farming.github.io/era-carob/
   - rel: describedby
     title: Rendered consumer linkage guide
-    url: https://cgiar-agwise.github.io/era-carob/climate/docs/linkage-guide.html
+    url: https://cgiar-sustainable-farming.github.io/era-carob/climate/docs/linkage-guide.html
   - rel: describedby
     title: Parquet audit and software review (PR 15; release approval pending)
     url: https://github.com/CGIAR-AgWise/era-carob/pull/15

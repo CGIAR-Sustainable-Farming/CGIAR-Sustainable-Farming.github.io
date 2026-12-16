@@ -29,8 +29,7 @@ read the published Parquet files in your browser and cache them on your device.
 Read the [dataset guide](/era-carob/climate/docs/linkage-guide.html) for the
 file layout and the
 [climate linkage report](/era-carob/climate/docs/climate_report.html) for
-weather coverage and methods. The draft YAML still points to the retired AgWise
-copy of the guide. Use the SFP link above.
+weather coverage and methods.
 
 ## Cite ERA studies
 
