@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, lstatSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parse } from "yaml";
 
@@ -16,9 +16,39 @@ function checkDownload(page, url) {
   );
 }
 const root = resolve("dist");
-const files = readdirSync(root, { recursive: true }).filter((f) =>
-  f.endsWith(".html"),
-);
+const paths = readdirSync(root, { recursive: true });
+// Pages needs hidden files for discovery. Reject unexpected hidden output
+// and symlinks before the uploader can archive anything outside dist.
+const skillRoot = ".well-known/agent-skills";
+const skillIndex = `${skillRoot}/index.json`;
+const { skills } = JSON.parse(readFileSync(resolve(root, skillIndex), "utf8"));
+assert.ok(skills.length, "No skills in discovery index");
+const allowed = new Set([
+  ".well-known",
+  ".well-known/api-catalog",
+  skillRoot,
+  skillIndex,
+]);
+for (const { url } of skills) {
+  assert.match(
+    url,
+    /^\/\.well-known\/agent-skills\/[a-z0-9][a-z0-9-]*(?:\.tar\.gz|\/SKILL\.md)$/,
+  );
+  assert.ok(paths.includes(url.slice(1)), `Missing skill: ${url}`);
+  const id = url.split("/")[3].replace(/\.tar\.gz$/, "");
+  allowed.add(`${skillRoot}/${id}`);
+  allowed.add(`${skillRoot}/${id}/SKILL.md`);
+  allowed.add(`${skillRoot}/${id}.tar.gz`);
+}
+for (const path of paths) {
+  assert.ok(
+    !lstatSync(resolve(root, path)).isSymbolicLink(),
+    `Unexpected symlink: ${path}`,
+  );
+  if (/(^|\/)\./.test(path))
+    assert.ok(allowed.has(path), `Unexpected hidden path: ${path}`);
+}
+const files = paths.filter((f) => f.endsWith(".html"));
 // Project Pages and the Hub used to compete for the same /era-carob/ prefix.
 for (const route of [
   "index.html",
@@ -35,8 +65,29 @@ for (const route of [
   );
 }
 const broken = [];
+const targets = new Map();
 for (const file of files) {
   const html = readFileSync(resolve(root, file), "utf8");
+  const ids = [...html.matchAll(/\s(?:id|name)="([^"]+)"/g)].map((m) => m[1]);
+  targets.set(resolve(root, file), new Set(ids));
+}
+for (const file of files) {
+  const html = readFileSync(resolve(root, file), "utf8");
+  for (const [, path, fragment] of html.matchAll(
+    /\shref="(\/[^"#?]*)?#([^"]+)"/g,
+  )) {
+    if (
+      path?.startsWith("//")
+      || fragment === "top"
+      || fragment.startsWith(":~:")
+    )
+      continue;
+    const target = resolve(root, path ? `.${decodeURIComponent(path)}` : file);
+    const ids =
+      targets.get(target) ?? targets.get(resolve(target, "index.html"));
+    if (ids && !ids.has(decodeURIComponent(fragment)))
+      broken.push(`${file}: ${path ?? ""}#${fragment}`);
+  }
   if (file.startsWith("catalog/")) {
     for (const [, url] of html.matchAll(
       /href=["'](https?:\/\/[^"']+\/resolve\/[^"']+)["']/gi,
@@ -59,6 +110,18 @@ assert.equal(
   `Broken local links:\n${[...new Set(broken)].join("\n")}`,
 );
 const catalog = readFileSync("dist/catalog/index.html", "utf8");
+for (const href of [
+  "/era-carob/",
+  "/wikis/era-carob/#cite-era-studies",
+  "/wikis/era-carob/#cite-carob-datasets",
+  "https://github.com/ERAgriculture/ERA_Agronomy",
+  "https://carob-data.org/",
+  "https://carob-data.org/data/index.html",
+])
+  assert.ok(
+    catalog.includes(`href="${href}"`),
+    `Missing catalogue link: ${href}`,
+  );
 const { dataset } = JSON.parse(readFileSync("dist/catalog.json", "utf8"));
 for (const item of dataset) {
   for (const entry of [item.distribution ?? []].flat()) {

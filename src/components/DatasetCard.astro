@@ -43,6 +43,7 @@ const facts = [
     </p>
   )}
   <p class="summary" title={d.description}>{d.description}</p>
+  <slot />
   <div class="meta mono caption">
     {facts.map((f) => <span title={f || undefined}>{f}</span>)}
   </div>

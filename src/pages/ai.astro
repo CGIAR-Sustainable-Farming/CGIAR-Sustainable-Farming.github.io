@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import PageHead from "@/components/PageHead.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
 import Layout from "@/layouts/Layout.astro";
-import { githubUrl } from "@/lib/github";
+import { blobUrl, githubUrl } from "@/lib/github";
 import { SITE_NAME, SKILLS_REPO, SKILLS_SITE } from "@/site.config";
 
 const skills = (await getCollection("skills")).sort((a, b) =>
@@ -110,7 +110,11 @@ const ENDPOINTS = [
         <li>
           <a
             class="card skill-card"
-            href={`${SKILLS_SITE}skills/${s.id}/`}
+            href={
+              s.id === "sciplot-skill"
+                ? blobUrl(SKILLS_REPO, `.agents/skills/${s.id}/SKILL.md`)
+                : `${SKILLS_SITE}skills/${s.id}/`
+            }
             title={s.data.description}
           >
             <span class="mono skill-name">{s.data.name}</span>

@@ -2,7 +2,7 @@
 title: ERA–Carob agronomy and seasonal weather
 description: Explore 357,270 agronomic observations, linked seasonal weather and daily climate histories. Public Parquet downloads with versioned metadata.
 group: The Hub
-updated: 2026-12-12
+updated: 2026-12-16
 order: 1
 ---
 
@@ -29,7 +29,45 @@ read the published Parquet files in your browser and cache them on your device.
 Read the [dataset guide](/era-carob/climate/docs/linkage-guide.html) for the
 file layout and the
 [climate linkage report](/era-carob/climate/docs/climate_report.html) for
-weather coverage and methods.
+weather coverage and methods. The draft YAML still points to the retired AgWise
+copy of the guide. Use the SFP link above.
+
+## Cite ERA studies
+
+[Evidence for Resilient Agriculture](https://github.com/ERAgriculture/ERA_Agronomy)
+·
+[Agronomy data guide](https://eragriculture.github.io/ERA_Agronomy/ERA-User-Guide.html)
+·
+[ERA input bundle, 23 November 2026, issue 94 (17.7 MB)](https://digital-atlas.s3.amazonaws.com/era/data/packaged/era_agronomy_bundle_2026-11-23-issue94.tar.gz)
+
+For `source = 'era'`, group observations by `dataset_id`. Cite the original
+study using the publication DOI or web address in `uri`. For example, the finger
+millet study `SA0036` gives Sathish as the author and `10.1111/sum.12277` as the
+paper DOI. To open a bare DOI, prefix it with `https://doi.org/`. Use this
+identifier only for the source paper.
+
+In this snapshot, 4,000 of 110,277 ERA rows lack a publication link. Match
+`dataset_id` to `B.Code` in the ERA bundle and use `reference` as an author
+clue. If you cannot verify the paper, report the study ID and flag the missing
+citation.
+
+## Cite Carob datasets
+
+[Carob project](https://carob-data.org/) ·
+[Data collections](https://carob-data.org/data/index.html) ·
+[Citation and reuse guidance](https://carob-data.org/data/using.html) ·
+[Agronomy archive (ZIP, 6.4 MB)](https://geodata.ucdavis.edu/carob/carob_agronomy-cc.zip)
+
+For `source = 'carob'`, match `dataset_id` to the
+[201 original citations and licences](https://huggingface.co/datasets/CGIAR-SFP/era-carob/blob/5b89bb016966edd7dedd90ed82b7e078aa3e90e1/carob-source-terms.json).
+Use `data_citation` for each dataset, follow `uri` to the source and check
+`license` before reuse. Cite the Carob agronomy compilation with the date you
+accessed it alongside each original dataset. For example,
+`doi_10.7910_DVN_AMAZXA` identifies
+[Vandamme et al.’s rice screening data](https://doi.org/10.7910/DVN/AMAZXA). The
+Carob ZIP can change. Check the archive hashes in the
+[pinned input manifest](https://github.com/CGIAR-Sustainable-Farming/era-carob/blob/ebe1621c111f2664f48260f2a736b83ac95bf3a1/audit/inputs.json)
+when reproducing the snapshot.
 
 ## Choose a table
 
@@ -97,10 +135,8 @@ queries in the browser and shows the code for each.
   complete values for the chosen reference window and report complete seasons.
 - History weather uses float32, with float64 coordinates. Trial-weather coverage
   spans linked windows only; it is not a continuous station record.
-- Retain original study references and source identifiers. Join Carob
-  `dataset_id` to the
-  [source citation and terms lookup](https://huggingface.co/datasets/CGIAR-SFP/era-carob/blob/5b89bb016966edd7dedd90ed82b7e078aa3e90e1/carob-source-terms.json).
-  Follow CHIRPS and ERA5-Land attribution notices in the
+- Retain original study references and source identifiers. Follow CHIRPS and
+  ERA5-Land attribution notices in the
   [pinned dataset card](https://huggingface.co/datasets/CGIAR-SFP/era-carob/blob/9686a29db2dbec4961e9e94064a014f0507c0781/README.md).
 
 Metadata maintainers:

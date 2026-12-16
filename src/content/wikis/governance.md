@@ -2,7 +2,7 @@
 title: Review and publication
 description: How SFP drafts become published catalogue records.
 group: The Hub
-updated: 2026-11-06
+updated: 2026-12-16
 order: 2
 ---
 
@@ -28,3 +28,29 @@ SFP policy.
 Draft updates never automatically promote a dataset. Daily website refreshes
 publish the approved catalogue and link separately to review drafts. Failed
 checks leave the previous site online.
+
+## Resource classes
+
+A catalogue card can open an SFP record, a dataset under review or a provider’s
+own page. Check the status on the card before citing it.
+[Drafts under review](/wikis/dataset-drafts/) describe outstanding questions.
+
+## Licensing
+
+Check the licence for each dataset and any source-specific conditions. For a
+compilation, keep the original citations and verify reuse terms for each input.
+Public access alone does not grant permission to redistribute.
+
+## FAIR alignment
+
+Findable, accessible, interoperable and reusable data need stable identifiers,
+clear access instructions, machine-readable metadata and documented reuse terms.
+The [metadata conventions](/wikis/metadata-conventions/) explain how to describe
+these in a record.
+
+## Lifecycle and maintenance
+
+When a provider changes a release, check the version, links, file sizes and
+checksums before updating the record. Record the changes and preserve references
+to earlier releases. Use the [contribution guide](/contribute/) to report a
+broken link or outdated record.

@@ -1,6 +1,12 @@
 import { execFileSync } from "node:child_process";
 
-import { constants, copyFileSync, mkdirSync } from "node:fs";
+import {
+  constants,
+  copyFileSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname } from "node:path";
 
 const run = (command, args) =>
@@ -26,10 +32,19 @@ for (const report of [
 ]) {
   const destination = `dist/era-carob/${report}`;
   mkdirSync(dirname(destination), { recursive: true });
-  copyFileSync(
-    `.cache/eraCarob/${report}`,
-    destination,
-    constants.COPYFILE_EXCL,
-  );
+  const source = `.cache/eraCarob/${report}`;
+  if (report === "Era-report.html") {
+    // The historical renderer left section 1 as a paragraph and prefixed
+    // the five TOC links with numbers missing from the rendered heading IDs.
+    const html = readFileSync(source, "utf8")
+      .replace(
+        "<p># 1- ERA data Description</p>",
+        '<h2 id="era-data-description">1- ERA data Description</h2>',
+      )
+      .replace(/href="#id_[1-5]-+([a-z-]+)"/g, 'href="#$1"');
+    writeFileSync(destination, html, { flag: "wx" });
+  } else {
+    copyFileSync(source, destination, constants.COPYFILE_EXCL);
+  }
 }
 run("node", ["scripts/check-site.mjs"]);

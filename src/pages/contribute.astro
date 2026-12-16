@@ -5,14 +5,13 @@ import PageHead from "@/components/PageHead.astro";
 import Layout from "@/layouts/Layout.astro";
 import { codeHeader, shikiConfig } from "@/lib/code-block";
 import { issueUrl } from "@/lib/github";
-import { CATALOG_REPO, SITE_NAME, SITE_REPO } from "@/site.config";
+import { CATALOG_REPO, SITE_NAME } from "@/site.config";
 
 const guides = (await getCollection("contributionGuides"))
   .sort((a, b) => a.data.order - b.data.order)
   .map(({ id, data }) => ({ id, ...data }));
 
-// Each kind opens a prefilled issue on the repo that owns the problem:
-// dataset issues live with the records, everything else with the site.
+// The catalogue tracker accepts Hub feedback. Website issues are disabled.
 const REPORT_KINDS = [
   [
     "Dataset issue",
@@ -22,14 +21,14 @@ const REPORT_KINDS = [
   [
     "Website / UX bug",
     "Broken link, layout, search, accessibility",
-    issueUrl(SITE_REPO, "[site] "),
+    issueUrl(CATALOG_REPO, "[site] "),
   ],
   [
     "Wiki / docs error",
     "Outdated, incorrect, or missing documentation",
-    issueUrl(SITE_REPO, "[docs] "),
+    issueUrl(CATALOG_REPO, "[docs] "),
   ],
-  ["Something else", "Doesn't fit any of the above", issueUrl(SITE_REPO)],
+  ["Something else", "Doesn't fit any of the above", issueUrl(CATALOG_REPO)],
 ];
 
 const description = `How to contribute a dataset, edit the docs, write a tutorial, or report an issue on the ${SITE_NAME}.`;
@@ -45,7 +44,7 @@ const description = `How to contribute a dataset, edit the docs, write a tutoria
       <div class="label">Need help?</div>
       <p>
         Unsure where to start, or stuck partway?{" "}
-        <a href={issueUrl(SITE_REPO)}>Open an issue on GitHub</a>{" "}
+        <a href={issueUrl(CATALOG_REPO)}>Open an issue on GitHub</a>{" "}
         with your question and the Hub team will pick it up.
       </p>
     </div>
@@ -123,7 +122,7 @@ const description = `How to contribute a dataset, edit the docs, write a tutoria
         <p class="intro">
           Spotted something off in a dataset, a broken link, or a glitch on this
           site? Tell us. Pick what you're reporting — each opens a prefilled
-          GitHub issue on the right repository.
+          issue in the SFP catalogue repository.
         </p>
         <ul class="kinds">
           {REPORT_KINDS.map(([label, hint, href]) => (
