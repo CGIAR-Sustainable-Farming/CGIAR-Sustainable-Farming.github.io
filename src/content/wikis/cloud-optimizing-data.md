@@ -125,7 +125,7 @@ parts an analysis needs without loading the whole table.
 Readers can also use statistics to skip row groups that do not match a filter.
 Sorting by commonly filtered fields, such as country and year, makes this more
 effective. Tools such as DuckDB select columns and skip irrelevant row groups
-[automatically](https://duckdb.org/docs/stable/data/parquet/overview.html#partial-reading).
+[automatically](https://duckdb.org/docs/2.0/data/parquet/overview#partial-reading).
 
 ### Vectors: GeoParquet
 

@@ -65,7 +65,11 @@ if (sources.standard.commit !== sources.standard.ref)
   throw new Error("Pinned standard tag changed; review required");
 for (const file of guides) {
   const path = `src/content/wikis/${file}`;
-  const body = readFileSync(`.cache/guides/${path}`, "utf8");
+  // The old DuckDB redirect drops the section fragment on navigation.
+  const body = readFileSync(`.cache/guides/${path}`, "utf8").replaceAll(
+    "https://duckdb.org/docs/stable/data/parquet/overview.html#partial-reading",
+    "https://duckdb.org/docs/2.0/data/parquet/overview#partial-reading",
+  );
   const split = body.indexOf("\n---", 3);
   if (!body.startsWith("---\n") || split < 0)
     throw new Error(`Missing frontmatter: ${path}`);
