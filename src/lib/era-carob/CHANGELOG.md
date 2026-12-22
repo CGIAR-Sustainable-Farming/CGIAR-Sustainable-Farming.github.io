@@ -3,6 +3,15 @@ All notable changes to the ERA–Carob explorer: the study site guide (at
 set out in `src/lib/era-carob/version.ts`. Each entry names the data revision
 the views read.
 
+## 1.6.0 — R7 release
+
+One dataset at revision `4ed19fadbecf70eac84fcb91c4735feffaa59d32` provides
+separate core and non-commercial views. The selector switches component without
+transferring incompatible site filters. Exports include study credits, source
+terms, the component and a link to the licensing guide. R7 retains suppressed
+details for 4,641 sensitive observations as missing. The two components contain
+343,114 observations, including 94,748 with seasonal estimates.
+
 ## 1.0.1 — 2026-12-14
 
 Data revision `131821c`. Results unchanged.

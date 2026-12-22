@@ -6,22 +6,32 @@
 import * as Plot from "@observablehq/plot";
 import { REVISION } from "../cache";
 import { chartExports, saveBlob, toCsv } from "../chart-export";
+import {
+  allCredits,
+  bindNotices,
+  citation,
+  credit,
+  downloadCredits,
+  notes,
+  weather,
+} from "../credits";
+import { archive } from "../files";
 import { loader, type Status } from "../loading";
+import { verifiedFile } from "../range";
+import { BASE, FILES, RELEASE } from "../release";
+import references from "../sources.txt?raw";
 import { EXPLORER_VERSION } from "../version";
 import { gddHint, heatHint } from "./crop-base";
 import { siteHistory } from "./history";
 import { isRefKey, ref as period, setRef } from "./ref-period";
 import {
-  BASE,
   code,
-  FILES,
   LOW_CONTROL_KG_HA,
   MANAGEMENT,
   MIN_PAIRED_SEASONS,
   MIN_TREND_SEASONS,
   MIN_TREND_YEARS,
   ORDER,
-  REPO,
   SETUP,
   type Site,
   type StepId,
@@ -49,6 +59,9 @@ type SiteInfo = Site & {
   last: number | null;
   treatments: number;
   n_rows: number;
+  n_accepted: number;
+  n_zero: number;
+  n_missing: number;
   elev_min: number | null;
   elev_max: number | null;
 };
@@ -91,15 +104,25 @@ let generation = 0; // site selections
 let cumulativeRun = 0; // season picks in the cumulative chart
 const DEFAULT = "era|SA0036|13.0784|77.5792";
 const fileStem = (s: Site) =>
-  `era-carob-${s.dataset_id}-${num(s.latitude, 3)}_${num(s.longitude, 3)}`;
+  `era-carob-${RELEASE}-${s.dataset_id}-${num(s.latitude, 3)}_${num(s.longitude, 3)}`;
 // PNG/CSV buttons under each chart; renderers record what each chart draws.
-const setExport = chartExports(() =>
-  [
-    `ERA–Carob study site guide, explorer v${EXPLORER_VERSION}`,
-    "CHIRPS v3 rainfall, ERA5-Land temperature",
-    `data revision ${REVISION.slice(0, 7)}`,
-    location.href,
-  ].join(" · "),
+const setExport = chartExports(
+  () =>
+    [
+      `ERA–Carob study site guide, explorer v${EXPLORER_VERSION}`,
+      weather,
+      RELEASE,
+      site ? citation(site) : "",
+      "Source-specific terms apply. Full credits and provider notices embedded in PNG metadata.",
+      `data revision ${REVISION.slice(0, 7)}`,
+      period().text,
+    ].join(" · "),
+  () => (site ? { ...credit(site), reference_period: period().key } : {}),
+  () => ({
+    credits: site ? [credit(site)] : [],
+    reference_period: period().key,
+    notices: notes,
+  }),
 );
 const exportFor = (s: SiteInfo | undefined, what: string, file: string) => ({
   title: s ? `${what}: ${siteName(s)} (${s.dataset_id})` : what,
@@ -188,34 +211,16 @@ function renderCode() {
       code(site as Site, ids, "python", setup, extra),
       code(site as Site, ids, "r", setup, extra),
     ] as const;
-  const dl = `${FILES.observations.sha}`;
+  const heading =
+    "# "
+    + citation(site).replace(/[\r\n]/g, " ")
+    + " · "
+    + weather
+    + " · Source-specific terms apply\n";
   codeBlock(
     "sg-code-data",
-    [
-      "# Option A: read the files straight from Hugging Face (nothing to download)",
-      ...SETUP.python,
-      "",
-      "# Option B: keep local copies and check them against the published checksums",
-      "# pip install huggingface_hub",
-      "import hashlib",
-      "from huggingface_hub import hf_hub_download",
-      "",
-      `OBS = hf_hub_download("${REPO}", "${FILES.observations.name}", repo_type="dataset", revision=REV)`,
-      `assert hashlib.sha256(open(OBS, "rb").read()).hexdigest() == "${dl}"`,
-      `# The ${mb(FILES.history.bytes)} history file can be downloaded the same way, but`,
-      "# reading it remotely (Option A) fetches only the sites you query.",
-    ].join("\n"),
-    [
-      "# Option A: read the files straight from Hugging Face (nothing to download)",
-      ...SETUP.r,
-      "",
-      "# Option B: keep local copies and check them against the published checksums",
-      '# install.packages("digest")',
-      `download.file(obs, "${FILES.observations.name}", mode = "wb")`,
-      `stopifnot(digest::digest(file = "${FILES.observations.name}", algo = "sha256") ==`,
-      `  "${dl}")`,
-      `obs <- "${FILES.observations.name}"`,
-    ].join("\n"),
+    heading + SETUP.python.join("\n"),
+    heading + SETUP.r.join("\n"),
   );
   codeBlock("sg-code-site", ...both(["siteRows", "cropSeasons"]));
   codeBlock("sg-code-baseline", ...both(["daily", "monthly", "annual"]));
@@ -242,7 +247,7 @@ function renderCode() {
 // ---------- step 2: sites ----------
 async function loadSites() {
   sites = (
-    await rows(`SELECT source, dataset_id, latitude, longitude,
+    await rows(`SELECT source, dataset_id, latitude, longitude, site_id,
       any_value(country) AS country,
       string_agg(DISTINCT location, '; ') AS location,
       list(DISTINCT crop ORDER BY crop) FILTER (crop IS NOT NULL) AS crops,
@@ -253,10 +258,13 @@ async function loadSites() {
       max(try_cast(left(planting_date, 4) AS INT)) AS last,
       min(elevation) AS elev_min, max(elevation) AS elev_max,
       count(DISTINCT treatment)::INT AS treatments,
-      count(*)::INT AS n_rows
+      count(*)::INT AS n_rows,
+      count(*) FILTER (weather_status = 'computed')::INT AS n_accepted,
+      count(*) FILTER (weather_status = 'computed' AND "yield" = 0)::INT AS n_zero,
+      count(*) FILTER (weather_status = 'computed' AND "yield" IS NULL)::INT AS n_missing
     FROM read_parquet('observations.parquet')
-    WHERE latitude IS NOT NULL AND "yield" > 0
-    GROUP BY source, dataset_id, latitude, longitude`)
+    WHERE site_id IS NOT NULL
+    GROUP BY source, dataset_id, latitude, longitude, site_id`)
   ).map(
     (r) =>
       ({
@@ -379,13 +387,19 @@ function renderCard(s: SiteInfo, cs?: Row[]) {
   el("sg-card").innerHTML = `<h3>${esc(siteName(s))}</h3>
   <dl>
     <dt>Study</dt><dd>${esc(s.source.toUpperCase())} · <code>${esc(s.dataset_id)}</code></dd>
+    <dt>Source terms</dt><dd>${esc(credit(s).source_terms)} ${credit(s).label_reference ? '<a href="' + esc(credit(s).label_reference) + '">Read licence</a>' : " · Check original version"}</dd>
+${credit(s).field_caution ? '<dt>Study limitation</dt><dd role="note"><strong>' + esc(credit(s).field_caution) + "</strong></dd>" : ""}
+<dt>Study credit</dt><dd id="sg-credit">${esc(citation(s))}</dd>${credit(s).provider_terms || credit(s).provider_disclaimer ? "<dt>Provider conditions</dt><dd><details><summary>Terms and disclaimer</summary>" + esc(credit(s).provider_terms) + " " + esc(credit(s).provider_disclaimer) + "</details></dd>" : ""}
+<dt>Weather</dt><dd>${esc(weather)}</dd>
+    <dt>Additional fields</dt><dd>See provider notices for ERA5-Land hourly inputs, GMTED2010, climate classifications and Copernicus attribution.</dd>
     <dt>Grid point</dt><dd>${num(s.latitude, 4)}°, ${num(s.longitude, 4)}°</dd>
     <dt>Altitude</dt><dd>${elev}</dd>
     <dt>Crops</dt><dd>${esc(s.crops.join(", ") || "not reported")}</dd>
-    <dt>Seasons</dt><dd>${cs ? seasonSummary(cs) || "planting dates not recorded" : "loading…"}</dd>
+    <dt>Seasons</dt><dd>${cs ? seasonSummary(cs) || "no accepted trial windows" : "loading…"}</dd>
     <dt>Years observed</dt><dd>${s.years} (${s.first ?? "—"}–${s.last ?? "—"}); ${s.years_wx} with seasonal weather</dd>
     <dt>Treatments</dt><dd>${s.treatments}</dd>
-    <dt>Rows</dt><dd>${s.n_rows.toLocaleString()} yield observations</dd>
+    <dt>Rows</dt><dd>${s.n_rows.toLocaleString()} observations across all dates</dd>
+    <dt>Accepted weather windows</dt><dd>${s.n_accepted} rows, including ${s.n_zero} recorded zero yields and ${s.n_missing} missing yields</dd>
   </dl>`;
 }
 
@@ -524,7 +538,9 @@ function renderBaseline(monthly: Row[], annual: Row[], seasons: Row[]) {
   );
   const mean = (k: string) => {
     const v = base.map((a) => a[k] as number).filter(Number.isFinite);
-    return v.reduce((x, y) => x + y, 0) / v.length;
+    return v.length === period().years
+      ? v.reduce((x, y) => x + y, 0) / v.length
+      : Number.NaN;
   };
   const rainMean = mean("rain_mm");
   const yrs = annual.filter((a) => (a.yr as number) >= 1981);
@@ -532,7 +548,9 @@ function renderBaseline(monthly: Row[], annual: Row[], seasons: Row[]) {
   // Totals, or each year's difference from the reference-period mean.
   const diff = el<HTMLSelectElement>("sg-annual-type").value === "diff";
   const yOf = (d: Row) =>
-    diff ? (d.rain_mm as number) - rainMean : (d.rain_mm as number);
+    typeof d.rain_mm === "number"
+      ? d.rain_mm - (diff ? rainMean : 0)
+      : Number.NaN;
   const signed = (v: number) => `${v > 0 ? "+" : ""}${num(v, 0)}`;
   el("sg-annual").replaceChildren(
     Plot.plot({
@@ -592,13 +610,20 @@ function renderBaseline(monthly: Row[], annual: Row[], seasons: Row[]) {
       trial_season_planted: trialYears.has(a.yr as number),
       [`mean_${period().from}_${period().to}_mm`]: rainMean,
       difference_from_mean_mm:
-        typeof a.rain_mm === "number" ? a.rain_mm - rainMean : null,
+        typeof a.rain_mm === "number" && Number.isFinite(rainMean)
+          ? a.rain_mm - rainMean
+          : null,
     })),
   });
-  const annualRain = monthly.reduce(
-    (s, m) => s + ((m.rain_mm as number) || 0),
-    0,
-  );
+  if (
+    !Number.isFinite(rainMean)
+    || monthly.some((m) => !Number.isFinite(m.tmax_c))
+  ) {
+    el("sg-baseline-text").textContent =
+      "Some weather is missing. Annual rainfall differences require all 30 reference years. Blank values indicate unavailable measurements.";
+    return;
+  }
+  const annualRain = rainMean;
   const wettest = [...monthly].sort(
     (a, b) => (b.rain_mm as number) - (a.rain_mm as number),
   )[0];
@@ -687,6 +712,15 @@ function varSteps(which: "season" | "yield") {
   ];
 }
 
+// Some trials share a planting date across multiple harvest windows.
+const windowKey = (r: Row) => `${iso(r.planting)}/${iso(r.harvest)}`;
+function seasonLabel(row: Row) {
+  const shared = summary.some(
+    (other) => other.planting === row.planting && other.harvest !== row.harvest,
+  );
+  return shared ? windowKey(row) : iso(row.planting);
+}
+
 let seasonRun = 0;
 async function renderSeasons() {
   if (!summary.length) return;
@@ -698,19 +732,21 @@ async function renderSeasons() {
   const label = def.label(t);
   const unit = def.unit;
   const digits = digitsFor(unit);
-  const label4 = (r: Row) => iso(r.planting);
+  const label4 = seasonLabel;
   const ref = vals.filter((r) => r.kind === "reference" && r.complete);
   const trial = vals.filter((r) => r.kind === "trial" && r.complete);
-  const order = summary.map((s) => iso(s.planting));
+  const order = summary.map(seasonLabel);
   const width = Math.max(320, el("sg-seasons-chart").clientWidth);
   const all = [...ref, ...trial].map((r) => r.value as number);
   const top = Math.max(0, ...all);
   const note = el("sg-seasons-note");
   note.textContent = "";
-  if (isCount(def) && top === 0) {
+  if (!all.length || (isCount(def) && top === 0)) {
     el("sg-seasons-chart").replaceChildren();
     setExport("sg-seasons-chart", null);
-    note.textContent = `No trial or reference season here had any: ${label}.${def.threshold ? " Try a lower threshold." : ""}`;
+    note.textContent = !all.length
+      ? "No complete windows for this measure."
+      : `No trial or reference season here had any: ${label}.${def.threshold ? " Try a lower threshold." : ""}`;
     return;
   }
   // Counts that are mostly zero cannot be read as boxes: size dots by how
@@ -758,7 +794,7 @@ async function renderSeasons() {
       rank,
       text: [
         tr
-          ? `Planted ${season}, harvested ${iso(tr.harvest)}\nThis season: ${f(tr.value as number)}${rank != null ? ` (percentile ${num(rank, 0)})` : ""}`
+          ? `Planted ${iso(tr.planting)}, harvested ${iso(tr.harvest)}\nThis season: ${f(tr.value as number)}${rank != null ? ` (percentile ${num(rank, 0)})` : ""}`
           : `Planted ${season}: this season has missing days`,
         v.length
           ? `${period().text}, ${v.length} seasons: median ${f(quantile(v, 0.5))}; middle half ${num(quantile(v, 0.25), digits)}–${num(quantile(v, 0.75), digits)}; range ${num(v[0], digits)}–${num(v.at(-1) as number, digits)}${isCount(def) ? `; ${zeroN} with none` : ""}`
@@ -769,7 +805,7 @@ async function renderSeasons() {
   const type = el<HTMLSelectElement>("sg-seasons-type").value;
   const xAxis = {
     domain: order,
-    label: "Trial season (planting date)",
+    label: "Planting date / harvest when shared",
     labelOffset: 72,
     tickRotate: -35,
   };
@@ -929,10 +965,10 @@ async function renderSeasons() {
       kind: r.kind,
       year: r.yr,
       complete: r.complete,
-      value: r.value,
+      value: r.complete ? r.value : null,
       percentile_among_reference:
         r.kind === "trial"
-          ? tips.find((d) => d.season === iso(r.planting))?.rank
+          ? tips.find((d) => d.season === seasonLabel(r))?.rank
           : null,
     })),
   });
@@ -966,7 +1002,7 @@ function renderSeasonTable() {
     sel.replaceChildren(
       ...summary.map(
         (s) =>
-          new Option(`${iso(s.planting)} → ${iso(s.harvest)}`, iso(s.planting)),
+          new Option(`${iso(s.planting)} → ${iso(s.harvest)}`, seasonLabel(s)),
       ),
     );
     const dry = [...summary]
@@ -974,7 +1010,7 @@ function renderSeasonTable() {
       .sort(
         (a, b) => (a.rain_percentile as number) - (b.rain_percentile as number),
       )[0];
-    if (dry) sel.value = iso(dry.planting);
+    if (dry) sel.value = seasonLabel(dry);
   }
   renderSeasonChecks();
 }
@@ -988,14 +1024,14 @@ let extraSeasons = (new URLSearchParams(location.search).get("vcs") ?? "")
 
 function renderSeasonChecks() {
   const primary = el<HTMLSelectElement>("sg-season").value;
-  const all = summary.map((s) => iso(s.planting));
+  const all = summary.map(seasonLabel);
   extraSeasons = extraSeasons
     .filter((p) => all.includes(p) && p !== primary)
     .slice(0, MAX_EXTRA);
   const full = extraSeasons.length >= MAX_EXTRA;
   el("sg-season-checks").replaceChildren(
     ...summary.map((s) => {
-      const p = iso(s.planting);
+      const p = seasonLabel(s);
       const box = document.createElement("input");
       box.type = "checkbox";
       box.value = p;
@@ -1013,7 +1049,7 @@ function renderSeasonChecks() {
         shown(renderCumulative());
       });
       const lab = document.createElement("label");
-      lab.append(box, `${p} → ${iso(s.harvest)}`);
+      lab.append(box, `${iso(s.planting)} → ${iso(s.harvest)}`);
       return lab;
     }),
   );
@@ -1126,7 +1162,7 @@ function niceTicks(lo: number, hi: number, n = 5) {
 async function renderCumulative() {
   const my = ++cumulativeRun;
   const pick = el<HTMLSelectElement>("sg-season").value;
-  const s = summary.find((x) => iso(x.planting) === pick);
+  const s = summary.find((x) => seasonLabel(x) === pick);
   if (!s) return;
   // Day by day shows one season: no other seasons, and a second variable
   // goes below rather than on a second axis.
@@ -1149,10 +1185,10 @@ async function renderCumulative() {
   const extras: { season: string; color: string; a: number[]; b: number[] }[] =
     [];
   for (const [i, p] of (byDay ? [] : extraSeasons).entries()) {
-    const x = summary.find((r) => iso(r.planting) === p);
+    const x = summary.find((r) => seasonLabel(r) === p);
     if (!x || p === pick) continue;
     extras.push({
-      season: `${p} → ${iso(x.harvest)}`,
+      season: `${iso(x.planting)} → ${iso(x.harvest)}`,
       color: css(EXTRA_COLORS[i % EXTRA_COLORS.length]),
       a: await trialCurve(def, t, x, "through_var"),
       b:
@@ -1416,7 +1452,7 @@ async function renderCumulative() {
     ...exportFor(
       site,
       `${name0(def, t)}${second ? ` and ${name0(second.def, second.t)}` : ""}${byDay ? ", day by day," : ""} through the ${name} season`,
-      `${byDay ? "daily" : "through-season"}-${iso(s.planting)}-${def.id}${second ? `-${second.def.id}` : ""}`,
+      `${byDay ? "daily" : "through-season"}-${iso(s.planting)}-${iso(s.harvest)}-${def.id}${second ? `-${second.def.id}` : ""}`,
     ),
     legend: el("sg-cumulative-legend"),
     rows: Array.from({ length: days }, (_, i) => {
@@ -1560,9 +1596,9 @@ async function renderOutcomes() {
       ? css("--chart-summary")
       : palette[others.indexOf(t) % palette.length];
   const plotted = shownTrts.filter((t) => !(vsControl && t === control));
-  const data = view
-    .filter((r) => plotted.includes(r.treatment as string))
-    .filter((r) => typeof r[col] === "number")
+  const selected = view.filter((r) => plotted.includes(r.treatment as string));
+  const data = selected
+    .filter((r) => Number.isFinite(r[col]))
     .map((r) => ({ ...r, date: new Date(r.planting as number) }) as Row);
   const unit = col === "vs_control_pct" ? "%" : " kg/ha";
   const signed = (v: number) =>
@@ -1578,6 +1614,8 @@ async function renderOutcomes() {
   const allDates = outcomes
     .filter((o) => comboKey(o) === pick)
     .map((o) => o.planting as number);
+  const cropWindows = new Set(view.map(windowKey));
+  const multiple = new Set(view.map((r) => r.planting)).size < cropWindows.size;
   const xDomain = [
     new Date(Math.min(...allDates) - 2e10),
     new Date(Math.max(...allDates) + 2e10),
@@ -1602,9 +1640,17 @@ async function renderOutcomes() {
   }
   if (vsControl)
     notes.push(
-      `Each point compares a treatment with ${control} planted on the same date; seasons without ${control} are left out.${col === "vs_control_pct" ? " Per-season % runs high when the control yield is low; the table's % uses the ratio of mean yields instead." : ""}`,
+      `Each point compares a treatment with ${control} with matching planting and harvest dates; seasons without ${control} are left out.${col === "vs_control_pct" ? " Per-season % runs high when the control yield is low; the table's % uses the ratio of mean yields instead." : ""}`,
     );
+  if (col === "vs_control_pct") {
+    const zero = selected.filter((r) => r.control_yield === 0).length;
+    const missing = selected.filter((r) => r.control_yield == null).length;
+    notes.push(
+      `Percent changes unavailable for ${zero} comparisons with zero control yield and ${missing} without a matching control. Use kg/ha for zero controls.`,
+    );
+  }
   const anomaly = diffs
+    .filter((r) => cropWindows.has(windowKey(r)))
     .filter(
       (s) =>
         typeof s[pick5.get().def.pct ? "difference_pct" : "difference"]
@@ -1612,6 +1658,7 @@ async function renderOutcomes() {
     )
     .map((s) => ({
       planting: new Date(s.planting as number),
+      harvest: new Date(s.harvest as number),
       v: s[pick5.get().def.pct ? "difference_pct" : "difference"] as number,
     }));
   const { def, t } = pick5.get();
@@ -1620,6 +1667,10 @@ async function renderOutcomes() {
   if (!anomaly.length)
     notes.push(
       `No season here has a full ${period().text} reference for: ${wLabel}.`,
+    );
+  if (multiple)
+    notes.push(
+      "Some planting dates have multiple harvests. Each point represents a separate window. Hover or download the table for exact dates.",
     );
   el("sg-outcome-note").textContent = notes.join(" ");
   el("sg-outcomes").replaceChildren(
@@ -1640,27 +1691,21 @@ async function renderOutcomes() {
       marks: [
         ...(zeroLine ? [Plot.ruleY([0], { stroke: css("--grey-6") })] : []),
         // Treatments solid, the control dashed.
-        Plot.line(
-          data.filter((d) => d.treatment !== control),
-          {
-            x: "date",
-            y: col,
-            z: "treatment",
-            stroke: (d: Row) => color(d.treatment as string),
-            strokeWidth: 1.5,
-            strokeOpacity: 0.7,
-          },
-        ),
-        Plot.line(
-          data.filter((d) => d.treatment === control),
-          {
-            x: "date",
-            y: col,
-            stroke: css("--chart-summary"),
-            strokeWidth: 1.5,
-            strokeDasharray: "5 4",
-          },
-        ),
+        Plot.line(multiple ? [] : data.filter((d) => d.treatment !== control), {
+          x: "date",
+          y: col,
+          z: "treatment",
+          stroke: (d: Row) => color(d.treatment as string),
+          strokeWidth: 1.5,
+          strokeOpacity: 0.7,
+        }),
+        Plot.line(multiple ? [] : data.filter((d) => d.treatment === control), {
+          x: "date",
+          y: col,
+          stroke: css("--chart-summary"),
+          strokeWidth: 1.5,
+          strokeDasharray: "5 4",
+        }),
         Plot.dot(data, {
           x: "date",
           y: col,
@@ -1669,7 +1714,7 @@ async function renderOutcomes() {
           tip: true,
           title: (d: Row) =>
             [
-              `${d.treatment}, planted ${iso(d.planting)}`,
+              `${d.treatment}, planted ${iso(d.planting)}, harvested ${iso(d.harvest)}`,
               `${yLabel[col].replace(/ \(.*\)$/, "")}: ${signed(d[col] as number)}`,
               col !== "yield" ? `Measured yield: ${num(d.yield, 0)} kg/ha` : "",
               vsControl ? `${control}: ${num(d.control_yield, 0)} kg/ha` : "",
@@ -1693,7 +1738,14 @@ async function renderOutcomes() {
       },
       marks: [
         Plot.ruleY([0]),
-        Plot.rectY(anomaly, {
+        Plot.dot(multiple ? anomaly : [], {
+          x: "planting",
+          y: "v",
+          fill: css("--chart-2"),
+          tip: true,
+          title: (d: Row) => `${windowKey(d)} · ${num(d.v, 2)}${wUnit}`,
+        }),
+        Plot.rectY(multiple ? [] : anomaly, {
           x1: (d: { planting: Date }) => new Date(d.planting.getTime() - 6e9),
           x2: (d: { planting: Date }) => new Date(d.planting.getTime() + 6e9),
           y: "v",
@@ -1707,21 +1759,32 @@ async function renderOutcomes() {
     }),
   );
   const wHead = `${wLabel} vs ${period().text} (${wUnit.trim()})`;
-  const byPlanting = new Map(anomaly.map((x) => [iso(x.planting), x.v]));
-  const yieldRows: Row[] = data.map((d) => ({
+  const byWindow = new Map(anomaly.map((x) => [windowKey(x), x.v]));
+  const yieldRows: Row[] = (vsControl ? selected : data).map((d) => ({
     treatment: d.treatment,
     planting: iso(d.planting),
+    harvest: iso(d.harvest),
     [yLabel[col]]: d[col],
     measured_yield_kg_ha: d.yield,
     control: vsControl ? control : "",
     control_yield_kg_ha: vsControl ? d.control_yield : "",
     observation_rows: d.n_rows,
-    [wHead]: byPlanting.get(iso(d.planting)),
+    ...(vsControl
+      ? {
+          percent_unavailable: d.pct_unavailable,
+          log_ratio_unavailable: d.log_ratio_unavailable,
+        }
+      : {}),
+    [wHead]: byWindow.get(windowKey(d)),
   }));
-  const withYield = new Set(yieldRows.map((r) => r.planting));
+  const withYield = new Set(yieldRows.map(windowKey));
   const weatherOnly: Row[] = anomaly
-    .filter((x) => !withYield.has(iso(x.planting)))
-    .map((x) => ({ planting: iso(x.planting), [wHead]: x.v }));
+    .filter((x) => !withYield.has(windowKey(x)))
+    .map((x) => ({
+      planting: iso(x.planting),
+      harvest: iso(x.harvest),
+      [wHead]: x.v,
+    }));
   setExport("sg-outcomes", {
     ...exportFor(
       site,
@@ -1737,7 +1800,7 @@ async function renderOutcomes() {
   el("sg-outcome-legend").innerHTML = shownTrts
     .map(
       (tr) =>
-        `<span><i style="background:${color(tr)}"></i>${esc(tr)}${tr === control ? " (control, dashed)" : ""}</span>`,
+        `<span><i style="background:${color(tr)}"></i>${esc(tr)}${tr === control ? (multiple ? " (control)" : " (control, dashed)") : ""}</span>`,
     )
     .join("");
   renderTreatmentTable(trts, view, color);
@@ -1771,14 +1834,16 @@ function renderTreatmentTable(
     // Geometric mean of the per-season ratios, exp(mean ln(T/C)) − 1: each
     // season weighs the same whatever its yield level. Undefined when any
     // season has a zero yield. Optional extra, pending expert review.
-    const logs = p.map((r) =>
-      Math.log((r.yield as number) / (r.control_yield as number)),
-    );
+    const logs = p.some((r) => r.log_ratio_unavailable)
+      ? null
+      : p.map((r) =>
+          Math.log((r.yield as number) / (r.control_yield as number)),
+        );
     return {
       n: p.length,
       kg: mean("vs_control"),
       pct: ctl > 0 ? 100 * (mean("yield") / ctl - 1) : null,
-      geo: logs.every(Number.isFinite)
+      geo: logs?.every(Number.isFinite)
         ? 100 * (Math.exp(logs.reduce((a, b) => a + b, 0) / logs.length) - 1)
         : null,
       flags,
@@ -1813,8 +1878,8 @@ function renderTreatmentTable(
       <td>${r.marked_control ? "yes" : ""}</td>
       <td class="n">${r.seasons}</td><td class="n">${num(r.mean_yield_kg_ha, 0)}</td>
       <td class="n">${v ? `${v.kg > 0 ? "+" : ""}${num(v.kg, 0)}` : ""}</td>
-      <td class="n">${v && v.pct != null ? `${v.pct > 0 ? "+" : ""}${num(v.pct, 0)}%${flag}` : ""}</td>
-      <td class="n">${v ? (v.geo != null ? `${v.geo > 0 ? "+" : ""}${num(v.geo, 0)}%${flag}` : `<span title="A season with zero yield: no geometric mean">—</span>`) : ""}</td>
+      <td class="n">${v && v.pct != null ? `${v.pct > 0 ? "+" : ""}${num(v.pct, 0)}%${flag}` : v ? "Undefined (zero mean control)" : ""}</td>
+      <td class="n">${v ? (v.geo != null ? `${v.geo > 0 ? "+" : ""}${num(v.geo, 0)}%${flag}` : "Undefined (zero yield)") : ""}</td>
       <td class="n">${v ? `${v.wins} of ${v.n}` : ""}</td></tr>`;
     })
     .join("")}</tbody></table>`;
@@ -1825,15 +1890,51 @@ function renderTreatmentTable(
 
 // ---------- downloads ----------
 async function downloadTable(table: string, name: string) {
+  const picked = site;
+  if (!picked) return;
+  const ref = period().key;
   const data = await rows(`SELECT * FROM ${table}`);
+  if (site !== picked || period().key !== ref) return;
+  for (const row of data) {
+    for (const key of Object.keys(row)) {
+      if (
+        key.startsWith("era_")
+        && /practice_(codes|names)$/.test(key)
+        && row[key] != null
+      ) {
+        row[key] = Array.from(row[key] as Iterable<unknown>);
+      }
+      if (
+        !/^(date|planting|harvest|w_start|w_end|season_window_start|season_window_end|preplant_window_start|preplant_window_end)$/.test(
+          key,
+        )
+      )
+        continue;
+      if (typeof row[key] === "number") row[key] = iso(row[key]);
+    }
+  }
   if (!data.length) return;
-  saveBlob(new Blob([toCsv(data)], { type: "text/csv" }), name);
+  saveBlob(
+    new Blob(
+      [
+        toCsv(
+          data.map((row) => ({
+            ...row,
+            ...credit(picked),
+            reference_period: ref,
+          })),
+        ),
+      ],
+      { type: "text/csv" },
+    ),
+    name,
+  );
 }
 
 /** Site's days for the needed years into DuckDB table `daily` (same shape as sql.daily). */
 async function loadDaily(s: Site, report: Status, stale: () => boolean) {
   // Only the years this page uses: the reference period plus every
-  // year a trial season touches (the history file is read in yearly blocks).
+  // year touched by an accepted trial. Each decoded group spans 1981–2025.
   const trial = await rows(
     "SELECT DISTINCT unnest(range(year(planting), year(harvest) + 1))::INT AS y FROM seasons",
   );
@@ -1843,7 +1944,13 @@ async function loadDaily(s: Site, report: Status, stale: () => boolean) {
       ...trial.map((r) => r.y as number),
     ]),
   ].sort((a, b) => a - b);
-  const days = await siteHistory(s.latitude, s.longitude, report, years);
+  const days = await siteHistory(
+    s.site_id,
+    s.latitude,
+    s.longitude,
+    report,
+    years,
+  );
   // A newer site selection now owns the shared `daily` table.
   if (stale()) return;
   report(`Storing ${days.length.toLocaleString()} days for the queries…`);
@@ -1851,8 +1958,9 @@ async function loadDaily(s: Site, report: Status, stale: () => boolean) {
     "CREATE OR REPLACE TABLE daily (date DATE, rain_mm FLOAT, tmin_c FLOAT, tmax_c FLOAT)",
   );
   const v = (x: number | null) =>
-    x == null || !Number.isFinite(x) ? "NULL" : String(x);
+    x == null || !Number.isFinite(x) ? "NULL" : x.toExponential();
   for (let i = 0; i < days.length; i += 5000) {
+    if (stale()) return;
     const values = days
       .slice(i, i + 5000)
       .map(
@@ -1866,12 +1974,35 @@ async function loadDaily(s: Site, report: Status, stale: () => boolean) {
 
 // ---------- flow ----------
 async function selectSite(key: string) {
-  const s =
-    sites.find((x) => siteKey(x) === key)
-    ?? sites.find((x) => siteKey(x) === DEFAULT);
-  if (!s) return;
+  const s = sites.find((x) => siteKey(x) === key);
+  if (!s) {
+    status("Study site unavailable in this subset. Choose a listed site.");
+    return;
+  }
   site = s;
   const my = ++generation;
+  ++outcomeRun;
+  ++seasonRun;
+  ++cumulativeRun;
+  const downloads =
+    document.querySelectorAll<HTMLButtonElement>('[id^="sg-dl-"]');
+  for (const button of downloads) button.disabled = true;
+  for (const id of [
+    "sg-monthly",
+    "sg-annual",
+    "sg-seasons-chart",
+    "sg-cumulative",
+    "sg-outcomes",
+  ])
+    setExport(id, null);
+  for (const id of [
+    "sg-step-baseline",
+    "sg-step-seasons",
+    "sg-step-outcomes",
+  ]) {
+    el(id).hidden = true;
+  }
+  lastBaseline = null;
   const q = new URLSearchParams(location.search);
   q.set("site", siteKey(s));
   q.set("data", REVISION.slice(0, 7));
@@ -1881,7 +2012,11 @@ async function selectSite(key: string) {
   renderCode();
   for (const id of ["sg-step-baseline", "sg-step-seasons", "sg-step-outcomes"])
     el(id).setAttribute("aria-busy", "true");
-  const sql = steps(s, "observations.parquet", `${BASE}/${FILES.history.name}`);
+  const sql = steps(
+    s,
+    "observations.parquet",
+    `${BASE}/history-128/part-${String(s.site_id % 128).padStart(3, "0")}.parquet`,
+  );
   status("");
   wait.idle(); // restart the elapsed clock for this site
   try {
@@ -1889,15 +2024,12 @@ async function selectSite(key: string) {
     await conn.query(sql.siteRows);
     await conn.query(sql.cropSeasons);
     const cs = await rows("SELECT * FROM crop_seasons");
-    if (my === generation) {
-      renderCard(s, cs);
-      // New site: hints follow its crops until step 5 picks one.
-      yieldSel = { crop: null, part: null };
-      for (const p of [pick4, pickC, pickC2, pick5]) p.refresh();
-    }
-    wait.busy(
-      `Reading this site's daily weather (only its parts of the ${mb(FILES.history.bytes)} history file)…`,
-    );
+    if (my !== generation) return;
+    renderCard(s, cs);
+    // New site: hints follow its crops until step 5 picks one.
+    yieldSel = { crop: null, part: null };
+    for (const p of [pick4, pickC, pickC2, pick5]) p.refresh();
+    wait.busy(`Reading selected site weather…`);
     const t0 = performance.now();
     await conn.query(sql.seasons);
     await loadDaily(
@@ -1911,6 +2043,7 @@ async function selectSite(key: string) {
     const [n] = await rows(
       "SELECT count(*)::INT AS n, min(date) AS a, max(date) AS b FROM daily",
     );
+    if (my !== generation) return;
     status(
       `Daily weather loaded: ${(n.n as number).toLocaleString()} days, ${iso(n.a)} to ${iso(n.b)} (${((performance.now() - t0) / 1000).toFixed(1)} s).`,
     );
@@ -1926,8 +2059,10 @@ async function selectSite(key: string) {
       "summary",
       "outcomes",
       "treatments",
-    ] as const)
+    ] as const) {
+      if (my !== generation) return;
       await conn.query(sql[id]);
+    }
     if (my !== generation) return;
     const [monthly, annual, seasons] = await Promise.all([
       rows("SELECT * FROM monthly_normals"),
@@ -1941,17 +2076,32 @@ async function selectSite(key: string) {
     if (my !== generation) return;
     el("sg-season").replaceChildren();
     el("sg-crop").replaceChildren();
+    for (const id of [
+      "sg-step-baseline",
+      "sg-step-seasons",
+      "sg-step-outcomes",
+    ]) {
+      el(id).hidden = false;
+    }
     renderBaseline(monthly, annual, seasons);
     el("sg-no-seasons").hidden = summary.length > 0;
     el("sg-seasons-body").hidden = summary.length === 0;
+    renderCode();
     if (summary.length) {
       renderSeasonTable();
       await renderSeasons();
+      if (my !== generation) return;
       await renderCumulative();
+      if (my !== generation) return;
     }
     el("sg-no-outcomes").hidden = outcomes.length > 0;
     el("sg-outcomes-body").hidden = outcomes.length === 0;
     if (outcomes.length) await renderOutcomes();
+    if (my !== generation) return;
+    for (const button of downloads)
+      button.disabled =
+        !summary.length
+        && ["sg-dl-summary", "sg-dl-windows"].includes(button.id);
   } catch (error) {
     if (my === generation)
       status(
@@ -1971,21 +2121,103 @@ async function selectSite(key: string) {
 }
 
 async function start() {
+  bindNotices();
   el("sg-files").innerHTML =
     `<table><thead><tr><th>File</th><th class="n">Size</th><th>What it holds</th><th>SHA-256</th></tr></thead><tbody>${Object.values(
       FILES,
     )
       .map(
         (f) =>
-          `<tr><td><a href="${BASE}/${f.name}">${f.name}</a></td><td class="n">${mb(f.bytes)}</td><td class="wrap">${esc(f.what)}</td><td><code title="${f.sha}">${f.sha.slice(0, 12)}…</code></td></tr>`,
+          `<tr><td><button type="button" class="btn btn-ghost" data-package="${f.name}" disabled>${f.name} + credits (ZIP)</button></td><td class="n">${mb(f.bytes)}</td><td class="wrap">${esc(f.what)}</td><td><code title="${f.sha}">${f.sha.slice(0, 12)}…</code></td></tr>`,
       )
       .join("")}</tbody></table>`;
   el("sg-revision").textContent = REVISION;
+  for (const b of document.querySelectorAll<HTMLButtonElement>(
+    '[id^="sg-dl-"]',
+  ))
+    b.disabled = true;
   try {
     const { engine } = await import("../engine");
     conn = await engine(wait.busy);
     wait.busy("Listing study sites…");
     await loadSites();
+    wait.idle();
+    const credits = el<HTMLButtonElement>("sg-credits");
+    credits.disabled = false;
+    for (const button of document.querySelectorAll<HTMLButtonElement>(
+      "[data-package]",
+    )) {
+      button.disabled = false;
+      button.addEventListener("click", async () => {
+        const f = Object.values(FILES).find(
+          (x) => x.name === button.dataset.package,
+        );
+        if (!f) return;
+        button.disabled = true;
+        const message = el("sg-file-status");
+        message.textContent = "Checking " + f.name + "…";
+        try {
+          const bytes = await verifiedFile(f);
+          const hash = f.sha;
+          const sources =
+            f === FILES.observations
+              ? allCredits()
+              : (
+                  await rows(
+                    "SELECT DISTINCT source,dataset_id FROM read_parquet('observations.parquet') WHERE weather_status='computed' ORDER BY 1,2",
+                  )
+                ).map((r) =>
+                  credit({
+                    source: String(r.source),
+                    dataset_id: String(r.dataset_id),
+                  }),
+                );
+          saveBlob(
+            archive({
+              [f.name]: bytes,
+              "source_credits.csv": toCsv(sources),
+              [RELEASE + "-NOTICES.md"]: notes,
+              "sources.json": references,
+              SHA256SUMS: hash + "  " + f.name + "\n",
+            }),
+            RELEASE + "-" + f.name + ".zip",
+          );
+          message.textContent =
+            "Verified "
+            + f.name
+            + ". Keep the notices and source credits with the file.";
+        } catch (e) {
+          message.textContent = (e as Error).message;
+        } finally {
+          button.disabled = false;
+        }
+      });
+    }
+    el("sg-dl-credits").addEventListener("click", () => {
+      if (site) downloadCredits([site]);
+    });
+    for (const lang of ["py", "r"])
+      el("sg-dl-" + lang).addEventListener("click", () => {
+        const code = el("sg-script-" + lang).textContent;
+        if (site && code)
+          saveBlob(
+            new Blob([code + "\n"], { type: "text/plain" }),
+            fileStem(site) + "." + lang,
+          );
+      });
+    credits.addEventListener("click", () =>
+      saveBlob(
+        new Blob([toCsv(allCredits())], { type: "text/csv" }),
+        RELEASE + "-credits.csv",
+      ),
+    );
+    renderSiteList();
+    for (const id of [
+      "sg-step-baseline",
+      "sg-step-seasons",
+      "sg-step-outcomes",
+    ])
+      el(id).hidden = true;
   } catch (error) {
     wait.idle();
     status(`Could not load the data: ${(error as Error).message}`);
@@ -2096,7 +2328,12 @@ async function start() {
       () => site && downloadTable(table, `${fileStem(site)}-${name}.csv`),
     );
   // Not awaited: the site list stays clickable while the first site loads.
-  selectSite(new URLSearchParams(location.search).get("site") ?? DEFAULT);
+  const params = new URLSearchParams(location.search);
+  if (params.has("data") && params.get("data") !== REVISION.slice(0, 7)) {
+    status("Link refers to another revision. Choose a site from this subset.");
+    return;
+  }
+  selectSite(params.get("site") ?? DEFAULT);
 }
 
 start();

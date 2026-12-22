@@ -10,10 +10,10 @@ outcomes:
   - Find and evaluate a dataset in the catalog
   - Read a metadata record with confidence
   - Get data into Python, R, or a desktop GIS
-updated: 2026-07-17
+updated: 2026-12-22
 ---
 
-Start with [ERA–Carob downloads and usage guidance](/wikis/era-carob/) or browse
+Start with [ERA–Carob R7 data and usage guidance](/wikis/era-carob/) or browse
 selected Climate Data Hub records in the [catalogue](/catalog/). ERA–Carob and
 [GAIA metadata](/wikis/dataset-drafts/) remain under formal SFP review. The
 steps below describe validated catalogue records; the linked GLW4 example is a

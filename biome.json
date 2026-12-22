@@ -11,7 +11,9 @@
       "**",
       "!src/content/**/*.svg",
       "!public/google*.html",
-      "!public/data/era-carob"
+      "!public/data/era-carob",
+      "!public/era-carob/routes",
+      "!public/metadata/era-carob-sf001.yaml"
     ]
   },
   "formatter": {

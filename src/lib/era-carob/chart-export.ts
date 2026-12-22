@@ -1,3 +1,5 @@
+import { attributedPng } from "./files";
+
 /**
  * PNG and CSV downloads for the explorer's Observable Plot charts.
  *
@@ -81,6 +83,16 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, width: number) {
       lines.push(line);
       line = word;
     } else line = next;
+    while (line.length > 1 && ctx.measureText(line).width > width) {
+      let n = 1;
+      while (
+        n < line.length
+        && ctx.measureText(line.slice(0, n + 1)).width <= width
+      )
+        n++;
+      lines.push(line.slice(0, n));
+      line = line.slice(n);
+    }
   }
   if (line) lines.push(line);
   return lines;
@@ -90,6 +102,7 @@ export async function savePng(
   figure: HTMLElement,
   e: ChartExport,
   source: string,
+  metadata: unknown,
 ) {
   const box = figure.getBoundingClientRect();
   const svgs = [...figure.querySelectorAll<SVGSVGElement>("svg")].filter(
@@ -192,7 +205,7 @@ export async function savePng(
   const blob = await new Promise<Blob | null>((ok) =>
     canvas.toBlob(ok, "image/png"),
   );
-  if (blob) saveBlob(blob, `${e.file}.png`);
+  if (blob) saveBlob(attributedPng(blob, metadata), `${e.file}.png`);
 }
 
 /**
@@ -200,8 +213,15 @@ export async function savePng(
  * pass the chart's export to enable its buttons, or null to disable them.
  * `source` gives the line printed under each PNG.
  */
-export function chartExports(source: () => string) {
-  const store = new Map<string, ChartExport>();
+export function chartExports(
+  source: () => string,
+  credit: (() => Row) | undefined,
+  metadata: () => unknown,
+) {
+  const store = new Map<
+    string,
+    ChartExport & { caption: string; metadata: unknown; fields?: Row }
+  >();
   document.addEventListener("click", (ev) => {
     const b = (ev.target as Element | null)?.closest<HTMLButtonElement>(
       "[data-export-for] button[data-fmt]",
@@ -211,16 +231,32 @@ export function chartExports(source: () => string) {
     if (!b || !id || !e) return;
     if (b.dataset.fmt === "csv")
       saveBlob(
-        new Blob([toCsv(e.rows, e.columns)], { type: "text/csv" }),
+        new Blob(
+          [
+            toCsv(
+              e.fields ? e.rows.map((r) => ({ ...r, ...e.fields })) : e.rows,
+              e.fields && e.columns
+                ? [...e.columns, ...Object.keys(e.fields)]
+                : e.columns,
+            ),
+          ],
+          { type: "text/csv" },
+        ),
         `${e.file}.csv`,
       );
     else {
       const fig = document.getElementById(id);
-      if (fig) void savePng(fig, e, source());
+      if (fig) void savePng(fig, e, e.caption, e.metadata);
     }
   });
   return (id: string, e: ChartExport | null) => {
-    if (e) store.set(id, e);
+    if (e)
+      store.set(id, {
+        ...e,
+        caption: source(),
+        metadata: metadata(),
+        fields: credit?.(),
+      });
     else store.delete(id);
     for (const b of document.querySelectorAll<HTMLButtonElement>(
       `[data-export-for="${id}"] button`,

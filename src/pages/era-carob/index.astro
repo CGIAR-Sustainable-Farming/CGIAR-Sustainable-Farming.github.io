@@ -4,6 +4,7 @@ import EraCarobLoading from "@/components/EraCarobLoading.astro";
 import EraCarobTabs from "@/components/EraCarobTabs.astro";
 import PageHead from "@/components/PageHead.astro";
 import Layout from "@/layouts/Layout.astro";
+import { RELEASE } from "@/lib/era-carob/release";
 ---
 
 <Layout
@@ -19,8 +20,8 @@ import Layout from "@/layouts/Layout.astro";
   <div class="container sg">
     <noscript
       ><p>
-        This guide needs JavaScript.
-        <a href="/wikis/era-carob/">Download the data and query it locally.</a>
+        This guide needs JavaScript. Use the matching notebook with the verified
+        subset.
       </p></noscript
     >
     <p aria-live="polite" class="status" id="sg-status" role="status"></p>
@@ -31,8 +32,17 @@ import Layout from "@/layouts/Layout.astro";
       <div>
         <h2 id="sg-h-data">Get the data</h2>
         <p>
-          Everything on this page comes from three published Parquet files on
-          Hugging Face, pinned to data revision
+          <strong
+            >R7 release · Core · 4,641 privacy-protected rows have no site
+            lookup · {RELEASE}</strong
+          >. Centro Internacional de Agricultura Tropical (CIAT) licenses its
+          own ERA contribution and new core work under
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+          Original study, Carob and weather provider terms apply separately.
+          Unversioned CC BY labels remain unversioned. Compilation by Cedric
+          Ngakou, Namita Joshi, Oscar Vicente Bautista-Cespedes, Peter Steward.
+          Credit each study separately. Keep citations, source terms and
+          provider notices with every export. Manifest
           <code id="sg-revision"></code>. Pinning means the same code returns
           the same numbers later, even after the dataset is updated.
         </p>
@@ -43,16 +53,26 @@ import Layout from "@/layouts/Layout.astro";
           tabindex={0}
         ></section>
         <p class="muted">
-          Weather is gridded: CHIRPS v3 rainfall (from 1981) and ERA5-Land
-          temperature (from 1950), read at each site's coordinates. These are
-          estimates for a grid cell, not station records, and rainfall excludes
-          irrigation. The CC4A pipeline uses offset-corrected CHIRTS-ERA5
-          temperature instead of ERA5-Land, so counts above fixed temperatures
-          here will not match CC4A figures (how far ERA5-Land runs warm or cool
-          in sub-Saharan Africa is pending expert review). Source licences
-          differ by study; see the
-          <a href="/wikis/era-carob/">dataset page</a>.
+          Gridded CHIRPS v3 RNL rainfall and CHIRTS–ERA5 daily minimum and
+          maximum temperatures cover 1981–2025 at 7,440 coordinates. Rainfall
+          excludes irrigation. Practice codes B69 and b99 have no verified
+          names. The guide calculates season totals from daily history.
+          Independently extracted totals in the observations can differ
+          slightly. Trial comparisons require an accepted weather window. Other
+          observations retain their weather status in the download. Credit the
+          original study, the ERA or Carob source, and the weather providers.
+          Retain the study citation and source terms in accompanying exports.
+          Each ZIP includes the original Parquet, source credits and provider
+          notices. PNGs include embedded credits. Keep the matching CSV since
+          image editors can remove metadata.
         </p>
+        <p id="sg-file-status" role="status"></p>
+        <button class="btn btn-ghost" disabled id="sg-credits" type="button">
+          Download source credits (CSV)
+        </button>
+        <button class="btn btn-ghost" id="core-notices" type="button">
+          Download provider notices (Markdown)
+        </button>
         <div id="sg-code-data"></div>
       </div>
     </section>
@@ -62,8 +82,8 @@ import Layout from "@/layouts/Layout.astro";
       <div>
         <h2 id="sg-h-site">Choose a study site</h2>
         <p>
-          A site is one study at one grid point. Sites with many years of trial
-          seasons and seasonal weather are listed first.
+          This view lists all study locations with a weather site ID. Sites with
+          many years of trial seasons and seasonal weather are listed first.
         </p>
         <div class="controls">
           <label
@@ -114,17 +134,16 @@ import Layout from "@/layouts/Layout.astro";
         <p class="muted">
           Used for the normals here and for the matched windows in steps 4 and
           5. 1991–2020 is the current WMO standard normal period; 1981–2010 is
-          the previous one. CHIRPS rainfall starts in 1981, so both periods have
-          30 full years of rain.
+          the previous one. Coverage depends on the site and variable.
         </p>
         <p id="sg-baseline-text"></p>
         <div class="pair" id="sg-monthly"></div>
         <ChartExport for="sg-monthly" label="monthly climate" />
         <h3>Year by year</h3>
         <p class="muted">
-          Annual rainfall for the reference period and the trial years (the page
-          loads only those years; the scripts below read every year). Green
-          bars: years when a trial season was planted. Shaded:
+          Annual rainfall for the reference period and all years touched by
+          accepted trials. Green bars: years when a trial season was planted.
+          Shaded:
           <span data-ref-period>1991–2020</span>.
         </p>
         <div class="chart-controls">
@@ -155,10 +174,17 @@ import Layout from "@/layouts/Layout.astro";
       <div>
         <h2 id="sg-h-seasons">What weather did each trial season get?</h2>
         <p class="muted" hidden id="sg-no-seasons">
-          No trial season at this site has exact planting and harvest dates, so
-          its weather cannot be compared with the reference period.
+          No accepted planting-to-harvest window at this site. Check
+          weather_status in the observations download.
         </p>
         <div id="sg-seasons-body">
+          <p class="muted" id="sg-rain-precision">
+            Explorer sums unrounded daily rainfall. The observation table stores
+            seasonal totals calculated after rounding each day to 0.01 mm. Small
+            differences are expected. Use season_precip_total from the
+            observation table to reproduce the notebook’s reported rainfall
+            difference.
+          </p>
           <p>
             Each season is compared with the same calendar window (same planting
             and harvest day) within <span data-ref-period>1991–2020</span>. Pick
@@ -249,7 +275,7 @@ import Layout from "@/layouts/Layout.astro";
       <div>
         <h2 id="sg-h-outcomes">How did yields vary across seasons?</h2>
         <p class="muted" hidden id="sg-no-outcomes">
-          No dated yield observations at this site.
+          No recorded yields with accepted weather windows at this site.
         </p>
         <div id="sg-outcomes-body">
           <p>
@@ -292,19 +318,22 @@ import Layout from "@/layouts/Layout.astro";
           </div>
           <h3>Treatments</h3>
           <p class="muted">
-            Tick the treatments to plot (up to 6) and pick one as the control.
-            Columns show only the management that differs between treatments, as
-            recorded in the data; names are as published, so check the source
-            paper for details the data does not record. "vs control (%)" is the
-            ratio of mean yields over the seasons both were planted, 100 × (mean
-            treatment ÷ mean control − 1); a flag marks fewer than 5 paired
-            seasons or a low mean control yield (cut-off pending expert review).
-            The geometric-mean column, 100 × (exp(mean of ln(treatment ÷
-            control) per season) − 1), weighs every season the same whatever its
-            yield level; it cannot be taken when a season has zero yield. Both
-            are back-transformed log response ratios (Hedges et al. 1999): the
-            first from the mean yields, the second averaged over seasons;
-            pending expert review.
+            Means include recorded zeros and exclude missing yields. A zero
+            alone cannot tell us why no yield was recorded. Check source rows
+            before interpreting crop losses. Tick the treatments to plot (up to
+            6) and pick one as the control. Columns show only the management
+            that differs between treatments, as recorded in the data; names are
+            as published, so check the source paper for details the data does
+            not record. "vs control (%)" is the ratio of mean yields over the
+            seasons both were planted, 100 × (mean treatment ÷ mean control −
+            1); a flag marks fewer than 5 paired seasons or a low mean control
+            yield (cut-off pending expert review). The geometric-mean column,
+            100 × (exp(mean of ln(treatment ÷ control) per season) − 1), weighs
+            every season the same whatever its yield level. A zero in either arm
+            makes that season’s log ratio undefined, so we withhold the
+            geometric mean for the comparison. Percent change needs a positive
+            control denominator. A zero treatment against a positive control
+            gives −100%. These descriptive comparisons await expert review.
           </p>
           <section
             aria-label="Treatments"
@@ -334,6 +363,15 @@ import Layout from "@/layouts/Layout.astro";
           one script that rebuilds all of them.
         </p>
         <div class="actions">
+          <button class="btn btn-ghost" id="sg-dl-credits" type="button">
+            Study licence and citation (CSV)
+          </button>
+          <button class="btn btn-ghost" id="sg-dl-py" type="button">
+            Python script
+          </button>
+          <button class="btn btn-ghost" id="sg-dl-r" type="button">
+            R script
+          </button>
           <button class="btn btn-primary" id="sg-dl-rows" type="button">
             Observations at this site
           </button>
@@ -356,10 +394,12 @@ import Layout from "@/layouts/Layout.astro";
           <pre><code id="sg-script-r"></code></pre>
         </details>
         <p class="muted">
-          The scripts read the files remotely with DuckDB, so only this site's
-          parts of the 843 MB history file are fetched. Change the site lines in
-          <code>site_rows</code>
-          and <code>daily</code> to run another site.
+          Run the script in a private working directory beside
+          era-carob-climate.parquet and the selected
+          history-128/part-NNN.parquet file listed in the script. Keep the
+          original filenames and folder structure. The script verifies both
+          checksums before using the data. Use separate output folders for
+          different selections.
         </p>
       </div>
     </section>

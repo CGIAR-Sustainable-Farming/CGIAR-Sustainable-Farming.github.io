@@ -29,14 +29,14 @@ SELECT
   planting_date,
   harvest_date,
   season,
-  concat_ws('|', source, dataset_id, coalesce(country::VARCHAR, '∅'),
+  concat_ws('|', source, dataset_id, site_id, coalesce(country::VARCHAR, '∅'),
     coalesce(location::VARCHAR, '∅'), coalesce(site::VARCHAR, '∅'),
     coalesce(round(latitude, 4)::VARCHAR, '∅'),
     coalesce(round(longitude, 4)::VARCHAR, '∅'), coalesce(crop::VARCHAR, '∅'),
     coalesce(yield_part::VARCHAR, '∅'), coalesce(planting_date::VARCHAR, '∅'),
     coalesce(harvest_date::VARCHAR, '∅'), coalesce(season::VARCHAR, '∅'),
     coalesce(era_season_raw::VARCHAR, '∅')) AS ss_key,
-  concat_ws('|', dataset_id, coalesce(round(latitude, 4)::VARCHAR, '∅'),
+  concat_ws('|', source, dataset_id, site_id, coalesce(round(latitude, 4)::VARCHAR, '∅'),
     coalesce(round(longitude, 4)::VARCHAR, '∅'), coalesce(location::VARCHAR, '∅'),
     coalesce(site::VARCHAR, '∅')) AS site_key,
   coalesce(N_fertilizer::VARCHAR, '∅') AS x_N,
@@ -64,7 +64,7 @@ SELECT
   season_heat_days_NTx40,
   preplanting_precip_total_30d
 FROM read_parquet('{{SOURCE}}')
-WHERE "yield" > 0;
+WHERE "yield" > 0 AND weather_status = 'computed';
 
 -- One row per observation and practice it can be classed on.
 CREATE OR REPLACE TABLE pc_levels AS

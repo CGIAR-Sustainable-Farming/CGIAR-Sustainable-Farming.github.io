@@ -31,8 +31,6 @@ export type VarDef = {
   agg: Agg;
   /** SQL for one day, over the `daily` row `d`. */
   day: (t: number) => string;
-  /** Column whose missing days make a window incomplete. */
-  needs: "rain_mm" | "tmax_c";
   threshold?: Threshold;
   /** Show differences from normal as % (rain totals). */
   pct?: boolean;
@@ -80,7 +78,6 @@ export const VARIABLES: VarDef[] = [
     unit: "mm",
     agg: "sum",
     day: () => "d.rain_mm",
-    needs: "rain_mm",
     pct: true,
     hotDry: false,
   }),
@@ -93,7 +90,6 @@ export const VARIABLES: VarDef[] = [
     unit: "days",
     agg: "sum",
     day: (t) => `(d.rain_mm >= ${t})::INT`,
-    needs: "rain_mm",
     threshold: { value: 1, min: 0.1, max: 50, step: 0.1, unit: "mm" },
     hotDry: false,
   }),
@@ -108,7 +104,6 @@ export const VARIABLES: VarDef[] = [
     unit: "days",
     agg: "sum",
     day: (t) => `(d.rain_mm >= ${t})::INT`,
-    needs: "rain_mm",
     threshold: { value: 20, min: 5, max: 150, step: 5, unit: "mm" },
     hotDry: false,
   }),
@@ -121,7 +116,6 @@ export const VARIABLES: VarDef[] = [
     unit: "days",
     agg: "sum",
     day: (t) => `(d.rain_mm < ${t})::INT`,
-    needs: "rain_mm",
     threshold: { value: 1, min: 0.1, max: 10, step: 0.1, unit: "mm" },
     hotDry: true,
   }),
@@ -133,7 +127,6 @@ export const VARIABLES: VarDef[] = [
     unit: "°C",
     agg: "avg",
     day: () => "d.tmax_c",
-    needs: "tmax_c",
     hotDry: true,
   }),
   v({
@@ -144,7 +137,6 @@ export const VARIABLES: VarDef[] = [
     unit: "°C",
     agg: "avg",
     day: () => "(d.tmax_c + d.tmin_c) / 2",
-    needs: "tmax_c",
     hotDry: true,
   }),
   v({
@@ -155,7 +147,6 @@ export const VARIABLES: VarDef[] = [
     unit: "°C",
     agg: "avg",
     day: () => "d.tmin_c",
-    needs: "tmax_c",
     hotDry: true,
   }),
   v({
@@ -166,7 +157,6 @@ export const VARIABLES: VarDef[] = [
     unit: "°C",
     agg: "avg",
     day: () => "d.tmax_c - d.tmin_c",
-    needs: "tmax_c",
     hotDry: true,
   }),
   v({
@@ -177,7 +167,6 @@ export const VARIABLES: VarDef[] = [
     unit: "°C",
     agg: "max",
     day: () => "d.tmax_c",
-    needs: "tmax_c",
     hotDry: true,
   }),
   v({
@@ -189,7 +178,6 @@ export const VARIABLES: VarDef[] = [
     unit: "days",
     agg: "sum",
     day: (t) => `(d.tmax_c >= ${t})::INT`,
-    needs: "tmax_c",
     threshold: { value: 35, min: 20, max: 45, step: 0.5, unit: "°C" },
     hotDry: true,
   }),
@@ -203,7 +191,6 @@ export const VARIABLES: VarDef[] = [
     unit: "days",
     agg: "sum",
     day: (t) => `(d.tmin_c > ${t})::INT`,
-    needs: "tmax_c",
     threshold: { value: 20, min: 5, max: 30, step: 1, unit: "°C" },
     hotDry: true,
   }),
@@ -217,7 +204,6 @@ export const VARIABLES: VarDef[] = [
     unit: "°C·days",
     agg: "sum",
     day: (t) => sineDegreeDays(t),
-    needs: "tmax_c",
     threshold: { value: 30, min: 20, max: 45, step: 1, unit: "°C" },
     hotDry: true,
   }),
@@ -231,8 +217,8 @@ export const VARIABLES: VarDef[] = [
     trace: (t) => `Growing degree days (base ${t} °C) since planting`,
     unit: "°C·days",
     agg: "sum",
-    day: (t) => `greatest((d.tmax_c + d.tmin_c) / 2 - ${t}, 0)`,
-    needs: "tmax_c",
+    day: (t) =>
+      `CASE WHEN d.tmin_c IS NOT NULL AND d.tmax_c IS NOT NULL THEN greatest((d.tmax_c + d.tmin_c) / 2 - ${t}, 0) END`,
     threshold: {
       name: "Base temperature",
       value: 10,
@@ -259,7 +245,7 @@ CREATE OR REPLACE TABLE ${table} AS`;
     return `${head}
 WITH x AS (
   SELECT w.planting, w.harvest, w.kind, w.yr, w.w_start, w.w_end, d.date,
-    d.${d.needs} AS have, ${d.day(t)} AS hit
+    ${d.day(t)} AS hit
   FROM windows w
   LEFT JOIN daily d ON d.date BETWEEN w.w_start AND w.w_end
 ), runs AS (
@@ -269,7 +255,7 @@ WITH x AS (
   FROM x
 ), lengths AS (
   SELECT planting, harvest, kind, yr, w_start, w_end, run,
-    sum(hit) AS n, count(have) AS days_present
+    sum(hit) AS n, count(hit) AS days_present
   FROM runs GROUP BY ALL
 )
 SELECT planting, harvest, kind, yr, max(n)::DOUBLE AS value,
@@ -279,7 +265,7 @@ GROUP BY planting, harvest, kind, yr, w_start, w_end;`;
   return `${head}
 SELECT w.planting, w.harvest, w.kind, w.yr,
   ${d.agg}(${d.day(t)})::DOUBLE AS value,
-  count(d.${d.needs}) = datediff('day', w.w_start, w.w_end) + 1 AS complete
+  count(${d.day(t)}) = datediff('day', w.w_start, w.w_end) + 1 AS complete
 FROM windows w
 LEFT JOIN daily d ON d.date BETWEEN w.w_start AND w.w_end
 GROUP BY w.planting, w.harvest, w.kind, w.yr, w.w_start, w.w_end;`;
@@ -295,7 +281,7 @@ CREATE OR REPLACE TABLE ${table} AS
 SELECT t.planting, t.harvest,
   CASE WHEN t.complete THEN t.value END AS value,
   avg(r.value) FILTER (r.complete) AS normal,
-  100 * avg((r.value < t.value)::INT) FILTER (r.complete AND t.complete)
+  100 * avg(CASE WHEN r.value = t.value THEN 0.5 ELSE (r.value < t.value)::INT END) FILTER (r.complete AND t.complete)
     AS percentile,
   count(*) FILTER (r.complete) AS ref_seasons,
   ${R.years} - datediff('year', t.planting, t.harvest) AS ref_expected,

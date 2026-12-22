@@ -36,14 +36,14 @@ export const eraCarob: DatasetSummary = {
   title: record.title,
   description: record.description,
   type: "tabular",
-  license: "Source-specific terms; metadata under review",
-  source: "ERA and Carob; CHIRPS and ERA5-Land",
+  license: "Source-specific terms · includes CC BY-NC-SA 4.0",
+  source: "ERA and Carob · CHIRPS, CHIRTS–ERA5 and ERA5-Land",
   formats: ["parquet"],
-  access: "open",
+  access: record.access === "public" ? "open" : "restricted",
   keywords: [...record.keywords, ...crops],
-  coverage: "7,501 trial locations",
+  coverage: "7,453 site history IDs",
   resolution: "Trial sites and seasonal windows",
-  temporal: "Snapshot 2026-12-11",
+  temporal: "1954–2025 · R7",
   domains: record.cdh.domain,
   commodities,
   commodityGroups: commodities.filter(isCommodityGroup),
@@ -55,4 +55,4 @@ export const eraCarob: DatasetSummary = {
   updated: record.updated,
 };
 export const eraCarobUrl = "/era-carob/";
-export const eraCarobStatus = "Public data · Metadata under review";
+export const eraCarobStatus = "Public R7 · Source-specific terms";

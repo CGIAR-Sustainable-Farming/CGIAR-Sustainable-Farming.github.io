@@ -2,7 +2,7 @@
 title: Architecture and automatic updates
 description: Shared CDH foundations, SFP-owned metadata and tested daily refreshes.
 group: The Hub
-updated: 2026-11-06
+updated: 2026-12-22
 order: 3
 ---
 
@@ -41,7 +41,7 @@ holdings by default. Links to upstream examples retain their CDH provenance.
 
 The site's `/catalog.json` uses Schema.org; it is not STAC. The
 [STAC root](/stac/catalog.json) is currently empty scaffolding. No dynamic STAC
-API is claimed. [ERA–Carob downloads](/wikis/era-carob/) are public on Hugging
-Face; formal SFP metadata remains under review. Populating STAC requires
-approved records, supported mappings and separate validation of extents, links
-and assets.
+API is claimed. [ERA–Carob R7](/wikis/era-carob/) is public on Hugging Face.
+Formal SFP metadata remains under review. Populating STAC requires approved
+records, supported mappings and separate validation of extents, links and
+assets.

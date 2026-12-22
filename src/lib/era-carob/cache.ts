@@ -1,6 +1,9 @@
 /** Best-effort, bounded cache. Storage denial never prevents online queries. */
-export const REVISION = "131821c7db9f474a36194bb24a6392670be2ecbf";
-const NAME = "sfp-era-carob-v1";
+import { REVISION } from "./release";
+
+export { REVISION };
+
+const NAME = "sfp-era-carob-core-v1";
 const LIMIT = 40 * 1024 * 1024;
 let opening: Promise<IDBDatabase | null> | undefined;
 type Entry = { key: string; value: unknown; bytes: number; used: number };

@@ -1,165 +1,127 @@
-/**
- * Reads one site's daily weather from the published history Parquet.
- *
- * The file is ordered by quarter, then latitude, so one site's days sit in
- * about 180 row groups since 1981. DuckDB-WASM fetches those one range
- * request at a time (~0.8 s each from Hugging Face), which takes minutes.
- * Here the footer is fetched once and cached, row groups are chosen from
- * their latitude/longitude/date statistics, and fetched in parallel.
- */
+/** Read one independently verified site projection. A site spans 1981–2025. */
 import { parquetMetadata, parquetReadObjects } from "hyparquet";
 import { compressors } from "hyparquet-compressors";
 import { readCache, writeCache } from "../cache";
 import type { Status } from "../loading";
-import { BASE, FILES } from "./sql";
+import { rangeBytes } from "../range";
+import { BASE } from "../release";
+import indexData from "../routes.json";
 
-export type Day = {
+const { routes, manifest } = indexData;
+
+type Span = [number, number, string];
+type Route = {
+  name: string;
+  size: number;
+  footer: Span;
+  sites: Record<number, [number, ...Span]>;
+};
+type Day = {
   date: Date;
   rain_mm: number | null;
   tmin_c: number | null;
   tmax_c: number | null;
 };
+const columns = [
+  "latitude",
+  "longitude",
+  "date",
+  "site_id",
+  "rain_mm",
+  "tmin_c",
+  "tmax_c",
+];
 
-const URL = `${BASE}/${FILES.history.name}`;
-const SIZE = FILES.history.bytes;
-const PARALLEL = 24;
-
-// Hugging Face redirects every request to a signed CDN URL; following the
-// redirect each time serialises requests. Resolve it once per session.
-let cdn: Promise<string> | undefined;
-const target = () =>
-  (cdn ??= fetch(URL, { credentials: "omit", method: "HEAD" })
-    .then((r) => (r.ok && r.url ? r.url : URL))
-    .catch(() => URL));
-
-async function range(
-  start: number,
-  end: number,
-  retry = true,
-): Promise<ArrayBuffer> {
-  const r = await fetch(await target(), {
-    credentials: "omit",
-    headers: { Range: `bytes=${start}-${end - 1}` },
-  });
-  if (r.status === 403 && retry) {
-    cdn = undefined; // signed URL expired; resolve again
-    return range(start, end, false);
+async function verified(
+  url: string,
+  hash: string,
+  span?: [number, number, number],
+) {
+  const key = "cloud-v1:" + hash;
+  const cached = await readCache<ArrayBuffer>(key);
+  async function matches(bytes: ArrayBuffer) {
+    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    return (
+      Array.from(new Uint8Array(digest), (b) =>
+        b.toString(16).padStart(2, "0"),
+      ).join("") === hash
+    );
   }
-  if (r.status !== 206) throw new Error(`History read failed (${r.status}).`);
-  return r.arrayBuffer();
-}
-
-let meta: ReturnType<typeof parquetMetadata> | undefined;
-async function metadata(status: Status) {
-  if (meta) return meta;
-  let tail = await readCache<ArrayBuffer>("history-footer");
-  if (!tail) {
-    status("Fetching the history file's index once (5.6 MB)…");
-    const last = await range(SIZE - 8, SIZE);
-    const n = new DataView(last).getUint32(0, true);
-    tail = await range(SIZE - 8 - n, SIZE);
-    await writeCache("history-footer", tail, tail.byteLength);
+  if (cached instanceof ArrayBuffer && (await matches(cached))) return cached;
+  async function route() {
+    const response = await fetch(url, {
+      credentials: "omit",
+      signal: AbortSignal.timeout(30000),
+    });
+    if (response.status !== 200) throw new Error("Route unavailable");
+    return response.arrayBuffer();
   }
-  meta = parquetMetadata(tail);
-  return meta;
+  const bytes = span ? await rangeBytes(url, ...span) : await route();
+  if (!(await matches(bytes))) throw new Error("History checksum mismatch");
+  await writeCache(key, bytes, bytes.byteLength);
+  return bytes;
 }
-
-const file = {
-  byteLength: SIZE,
-  slice: (a: number, b?: number) => range(a, b ?? SIZE),
-};
 
 export async function siteHistory(
+  siteId: number,
   latitude: number,
   longitude: number,
   status: Status,
   years: number[],
 ): Promise<Day[]> {
-  const key = `history-site:${latitude},${longitude},${years.join(",")}`;
-  const wanted = new Set(years);
-  const cached =
-    await readCache<[number, number | null, number | null, number | null][]>(
-      key,
-    );
-  if (cached)
-    return cached.map(([d, rain_mm, tmin_c, tmax_c]) => ({
-      date: new Date(d),
-      rain_mm,
-      tmin_c,
-      tmax_c,
-    }));
-
-  const md = await metadata(status);
-  const groups: [number, number, number, number][] = [];
-  let start = 0;
-  for (const rg of md.row_groups) {
-    // Byte span of the whole row group, fetched in one request below.
-    const spans = rg.columns.map((c) => {
-      const m = c.meta_data;
-      const a = Number(m?.dictionary_page_offset ?? m?.data_page_offset ?? 0);
-      return [a, a + Number(m?.total_compressed_size ?? 0)];
-    });
-    const lo = Math.min(...spans.map((s) => s[0]));
-    const hi = Math.max(...spans.map((s) => s[1]));
-    const n = Number(rg.num_rows);
-    const [lat, lon, date] = rg.columns.map((c) => c.meta_data?.statistics);
-    const within = (s: typeof lat, v: number | Date) =>
-      s?.min_value != null
-      && s?.max_value != null
-      && s.min_value <= v
-      && v <= s.max_value;
-    if (
-      within(lat, latitude)
-      && within(lon, longitude)
-      && (wanted.has((date?.min_value as Date)?.getUTCFullYear())
-        || wanted.has((date?.max_value as Date)?.getUTCFullYear()))
-    )
-      groups.push([start, start + n, lo, hi]);
-    start += n;
-  }
-  const total = groups.reduce((s, g) => s + g[3] - g[2], 0) / 1e6;
-  const message = `First visit to this site: reading its daily weather (${total.toFixed(0)} MB in ${groups.length} blocks). It is saved in this browser, so next time is instant.`;
-  status(message, 0);
-  const out: Day[] = [];
-  let done = 0;
-  const queue = [...groups];
-  const worker = async () => {
-    for (let g = queue.shift(); g; g = queue.shift()) {
-      const bytes = await range(g[2], g[3]);
-      const local = {
-        byteLength: SIZE,
-        slice: (a: number, b?: number) =>
-          a >= g[2] && (b ?? SIZE) <= g[3]
-            ? Promise.resolve(bytes.slice(a - g[2], (b ?? SIZE) - g[2]))
-            : file.slice(a, b),
-      };
-      const rows = (await parquetReadObjects({
-        file: local,
-        metadata: md,
-        compressors,
-        rowStart: g[0],
-        rowEnd: g[1],
-      })) as (Day & { latitude: number; longitude: number })[];
-      for (const r of rows)
-        if (r.latitude === latitude && r.longitude === longitude)
-          out.push({
-            date: r.date,
-            rain_mm: r.rain_mm,
-            tmin_c: r.tmin_c,
-            tmax_c: r.tmax_c,
-          });
-      done++;
-      status(message, done / groups.length);
-    }
-  };
-  await Promise.all(Array.from({ length: PARALLEL }, worker));
-  out.sort((a, b) => a.date.getTime() - b.date.getTime());
-  const packed = out.map((d) => [
-    d.date.getTime(),
-    d.rain_mm,
-    d.tmin_c,
-    d.tmax_c,
+  if (!Number.isSafeInteger(siteId) || siteId < 0)
+    throw new Error("Missing history site identifier");
+  const part = siteId % routes.length;
+  status("Locating site weather…");
+  const index = await verified(
+    `/era-carob/routes/${manifest}/${part}.json`,
+    routes[part],
+  );
+  const route: Route = JSON.parse(new TextDecoder().decode(index));
+  if (!route.sites[siteId]) throw new Error("Site missing from this version");
+  const [group, start, stop, digest] = route.sites[siteId];
+  const [lo, hi, footerHash] = route.footer;
+  const url = BASE + "/" + route.name;
+  status(
+    "Reading site weather ("
+      + Math.ceil((stop - start + hi - lo) / 1000)
+      + " kB)…",
+  );
+  const [tail, block] = await Promise.all([
+    verified(url, footerHash, [lo, hi, route.size]),
+    verified(url, digest, [start, stop, route.size]),
   ]);
-  await writeCache(key, packed, packed.length * 40);
-  return out;
+  const metadata = parquetMetadata(tail);
+  const offset = metadata.row_groups
+    .slice(0, group)
+    .reduce((n, g) => n + Number(g.num_rows), 0);
+  const length = Number(metadata.row_groups[group].num_rows);
+  const rows = (await parquetReadObjects({
+    file: {
+      byteLength: route.size,
+      async slice(a: number, b = route.size) {
+        if (a < start || b > stop) throw new Error("Unexpected column range");
+        return block.slice(a - start, b - start);
+      },
+    },
+    metadata,
+    compressors,
+    columns,
+    rowStart: offset,
+    rowEnd: offset + length,
+  })) as (Day & { site_id: bigint; latitude: number; longitude: number })[];
+  const wanted = new Set(years);
+  const first = Date.UTC(1981, 0, 1);
+  if (
+    rows.length !== 16436
+    || rows.some(
+      (r, i) =>
+        Number(r.site_id) !== siteId
+        || r.latitude !== latitude
+        || r.longitude !== longitude
+        || +r.date !== first + 86400000 * i,
+    )
+  )
+    throw new Error("Wrong site or incomplete history calendar");
+  return rows.filter((r) => wanted.has(r.date.getUTCFullYear()));
 }

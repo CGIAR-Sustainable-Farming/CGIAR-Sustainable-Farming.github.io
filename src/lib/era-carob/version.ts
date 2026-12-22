@@ -11,4 +11,4 @@
  *   says which numbers move).
  * - PATCH: fixes and wording that leave results unchanged.
  */
-export const EXPLORER_VERSION = "1.0.1";
+export const EXPLORER_VERSION = "1.6.0";

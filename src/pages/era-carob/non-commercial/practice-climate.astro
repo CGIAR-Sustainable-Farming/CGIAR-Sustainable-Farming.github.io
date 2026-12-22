@@ -1,0 +1,509 @@
+---
+import ChartExport from "@/components/ChartExport.astro";
+import EraCarobLoading from "@/components/EraCarobLoading.astro";
+import EraCarobTabs from "@/components/EraCarobTabs.astro";
+import PageHead from "@/components/PageHead.astro";
+import Layout from "@/layouts/Layout.astro";
+import { RELEASE } from "@/lib/era-carob-nc/release";
+---
+
+<Layout
+  description="Does a farming practice raise yields more in wet or dry, hot or cool seasons? Explore paired ERA–Carob comparisons against seasonal weather."
+  title="Practice × climate — Non-commercial · ERA–Carob — Sustainable Farming Data Hub"
+>
+  <PageHead
+    kicker="Non-commercial use only · CC BY-NC-SA 4.0"
+    sub="Does a practice raise yields more in some seasons than others? Each point compares yields with and without the practice in the same site and season, plotted against that season's weather."
+    title="Practice × climate"
+  />
+  <EraCarobTabs current="practice" nonCommercial />
+  <div aria-busy="true" class="container pc" id="pc-main">
+    <p class="intro">
+      <strong>R7 release · Non-commercial supplement · {RELEASE}</strong>.
+      Centro Internacional de Agricultura Tropical (CIAT) licenses its own
+      supplement adaptations under
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+        >CC BY-NC-SA 4.0</a
+      >. Use this component for non-commercial purposes only. Original study,
+      Carob and weather provider terms apply separately. Peter Steward selected
+      and compiled this component. Credit each study separately. Keep citations,
+      source terms and provider notices with every export. Keep the comparison
+      CSV with each chart for study citations, source labels and weather
+      credits.
+    </p>
+    <button class="btn btn-ghost" id="core-notices" type="button">
+      Download provider notices (Markdown)
+    </button><noscript
+      ><p>
+        This explorer needs JavaScript. Use the matching verified subset for
+        local analysis.
+      </p></noscript
+    >
+
+    <section
+      aria-labelledby="pc-question-title"
+      class="question"
+      id="pc-question"
+    >
+      <h2 class="visually-hidden" id="pc-question-title">Your question</h2>
+      <p class="sentence">
+        <span>Effect of</span>
+        <label class="inline"
+          ><span class="visually-hidden">Practice</span
+          ><select id="pc-practice"></select></label
+        >
+        <span>on yield of</span>
+        <label class="inline"
+          ><span class="visually-hidden">Crop</span
+          ><select id="pc-crop"></select></label
+        >
+        <label class="inline"
+          ><span class="visually-hidden">Yield part</span
+          ><select id="pc-part"></select></label
+        >
+        <span>as</span>
+        <label class="inline"
+          ><span class="visually-hidden">Climate indicator</span
+          ><select id="pc-indicator"></select></label
+        >
+        <span>varies</span>
+      </p>
+      <div class="options">
+        <label class="inline"
+          >Comparisons<select id="pc-pairing">
+            <option value="loose">
+              Same site and season (other inputs may differ)
+            </option>
+            <option value="strict">
+              Strict: also same P, K, organic matter, mulch, irrigation, variety
+            </option>
+          </select></label
+        >
+        <label class="check"
+          ><input id="pc-clean" type="checkbox">
+          Hide comparisons where other inputs also differ</label
+        >
+      </div>
+      <div class="evidence">
+        <strong id="pc-evidence">Loading…</strong>
+        <button class="btn btn-ghost" id="pc-share" type="button">
+          Copy link to this view
+        </button>
+      </div>
+      <p class="warn" hidden id="pc-warning"></p>
+      <p aria-live="polite" class="muted" id="pc-status" role="status"></p>
+      <EraCarobLoading id="pc-loading" />
+    </section>
+
+    <section aria-labelledby="pc-chart-title" class="panel">
+      <h2 id="pc-chart-title">Yield change against seasonal weather</h2>
+      <p class="muted">
+        This analysis requires positive yields for log ratios. Of 1,952 rows
+        with accepted weather windows, 1,935 have positive yields before
+        practice matching. It excludes 12 recorded zeros and 5 missing yields.
+        This can hide crop failures. The site guide retains zeros. Repeated
+        observations can share controls. These comparisons do not establish
+        causality. Each point is one comparison: the mean yield with the
+        practice divided by the mean yield without it, in the same site and
+        season. Above the line, yield was higher in the group using the
+        practice. Hover for details; click to see source rows.
+      </p>
+      <fieldset class="legend" id="pc-legend">
+        <legend class="visually-hidden">Studies in the chart</legend>
+        <div class="legend-items" id="pc-legend-items"></div>
+      </fieldset>
+      <figure class="chart" id="pc-chart"></figure>
+      <ChartExport csv={false} for="pc-chart" label="yield change" />
+      <p class="muted" id="pc-summary"></p>
+      <aside aria-live="polite" class="detail" hidden id="pc-detail"></aside>
+      <ul class="guardrails">
+        <li>
+          Points from different sites also differ in soil, design and
+          management, not only weather. A pattern across sites is a lead to
+          check, not evidence that weather caused it.
+        </li>
+        <li>
+          All treatments in one site and season share one gridded weather value,
+          from CHIRPS v3 RNL rainfall and CHIRTS–ERA5 temperature. Comparisons
+          use recorded inputs. Practice codes B69 and b99 remain unresolved.
+        </li>
+        <li>
+          Summary lines count each study once (median of study medians), so a
+          large study cannot dominate them. No significance tests or pooled
+          meta-analysis are shown.
+        </li>
+        <li>
+          Hollow points: the two arms also differ in another input (listed on
+          hover). Switch to strict comparisons to remove them.
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="pc-scan-title" class="panel">
+      <h2 id="pc-scan-title">All 11 weather indicators</h2>
+      <p class="muted">
+        Same comparisons against each indicator. Pick one to make it the main
+        chart. Greyed panels have fewer than 3 studies.
+      </p>
+      <div class="scan" id="pc-scan"></div>
+    </section>
+
+    <section aria-labelledby="pc-studies-title" class="panel">
+      <p aria-live="polite" id="pc-terms"></p>
+      <h2 id="pc-studies-title">Studies behind this view</h2>
+      <div class="actions">
+        <button class="btn btn-ghost" disabled id="pc-credits" type="button">
+          Selected study licences and citations (CSV)
+        </button>
+        <button class="btn btn-primary" id="pc-download" type="button">
+          Download these comparisons (CSV)
+        </button>
+      </div>
+      <section
+        aria-label="Studies"
+        class="table-scroll"
+        id="pc-studies"
+        tabindex={0}
+      ></section>
+      <details>
+        <summary>How comparisons are built (SQL used)</summary>
+        <p class="muted">
+          Everything is derived in your browser from the verified subset
+          non-commercial/observations.parquet. A site-season is one dataset,
+          place, crop, yield part and planting–harvest window. Nitrogen uses N
+          applied (kg/ha) &gt; 0 vs = 0; organic matter uses the amount, or the
+          yes/no flag when no amount is given. Rows are identified by source +
+          source_row.
+        </p>
+        <pre id="pc-sql"></pre>
+      </details>
+    </section>
+  </div>
+</Layout>
+<script>
+import "@/lib/era-carob-nc/practice/app";
+</script>
+<style>
+.pc {
+  padding-bottom: var(--space-8);
+}
+.intro {
+  margin-bottom: var(--space-5);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+.question {
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 5;
+  padding: var(--space-5) var(--space-6);
+  margin-bottom: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-menu);
+}
+.sentence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--font-size-8);
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  align-items: center;
+  margin-top: var(--space-4);
+  font-size: var(--font-size-5);
+}
+.inline {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+.check {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+select {
+  max-width: 100%;
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--sans);
+  font-size: var(--font-size-5);
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+.evidence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-3);
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+.warn {
+  padding: var(--space-2) var(--space-3);
+  margin: var(--space-3) 0 0;
+  color: var(--warn-text);
+  background: var(--warn-bg);
+  border-radius: var(--radius-sm);
+}
+.panel {
+  min-width: 0;
+  padding: var(--space-6);
+  margin-bottom: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: opacity 0.2s;
+}
+.pc[aria-busy="true"] {
+  cursor: progress;
+}
+.pc[aria-busy="true"] .panel {
+  opacity: 0.5;
+}
+h2 {
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-9);
+}
+.muted {
+  color: var(--text-soft);
+}
+.legend {
+  min-width: 0;
+  padding: 0;
+  margin: var(--space-4) 0;
+  border: 0;
+}
+.legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--font-size-4);
+}
+.legend :global(button),
+.legend :global(.other) {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  font: inherit;
+  color: var(--text);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+}
+.legend :global(button) {
+  cursor: pointer;
+}
+.legend :global(button:hover),
+.legend :global(button.on) {
+  border-color: var(--border-strong);
+}
+.legend :global(span span),
+.legend :global(button span),
+.table-scroll :global(.swatch) {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.legend :global(.hollow) {
+  background: none;
+  border: 1.5px solid var(--grey-5);
+}
+.chart {
+  margin: 0;
+  overflow: visible;
+}
+.chart :global(svg) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.detail {
+  padding: var(--space-4) var(--space-5);
+  margin-top: var(--space-4);
+  background: var(--cdh-blue-50);
+  border-radius: var(--radius-md);
+}
+.detail :global(.detail-head) {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+.detail :global(h3) {
+  margin: 0;
+  font-size: var(--font-size-7);
+}
+.detail :global(dl) {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-3) 0 0;
+  font-size: var(--font-size-5);
+}
+.detail :global(dt) {
+  font-weight: 600;
+}
+.detail :global(dd) {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.guardrails {
+  padding-left: var(--space-5);
+  margin-top: var(--space-5);
+  font-size: var(--font-size-5);
+  color: var(--text-soft);
+}
+.guardrails li + li {
+  margin-top: var(--space-2);
+}
+.scan {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+.scan :global(.scan-card) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.scan :global(.scan-card:hover) {
+  border-color: var(--border-strong);
+}
+.scan :global(.scan-card.current) {
+  border-color: var(--cdh-blue-700);
+  box-shadow: 0 0 0 1px var(--cdh-blue-700);
+}
+.scan :global(.scan-card.thin) {
+  opacity: 0.45;
+}
+.scan :global(.scan-head) {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--font-size-4);
+}
+.scan :global(.scan-head span) {
+  color: var(--text-soft);
+}
+.scan :global(svg) {
+  max-width: 100%;
+  height: auto;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.table-scroll {
+  margin-top: var(--space-4);
+  overflow-x: auto;
+}
+.table-scroll :global(table) {
+  width: 100%;
+  font-size: var(--font-size-4);
+  border-collapse: collapse;
+}
+.table-scroll :global(th),
+.table-scroll :global(td) {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+.table-scroll :global(.n) {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.table-scroll :global(tr.on) {
+  background: var(--cdh-blue-50);
+}
+.table-scroll :global(.swatch) {
+  margin-right: var(--space-2);
+}
+.table-scroll :global(button.link) {
+  padding: 0;
+  font: inherit;
+  color: var(--link);
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+details {
+  margin-top: var(--space-5);
+}
+summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+pre {
+  max-height: 420px;
+  padding: var(--space-4);
+  overflow: auto;
+  font-size: var(--font-size-3);
+  background: var(--bg);
+}
+button:disabled,
+select:disabled,
+input:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+@media (width < 1100px), (height < 800px) {
+  .question {
+    position: static;
+  }
+}
+@media (width < 720px) {
+  .question {
+    padding: var(--space-4);
+  }
+  .sentence {
+    font-size: var(--font-size-7);
+  }
+  .options .inline {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .options select {
+    width: 100%;
+  }
+  .panel {
+    padding: var(--space-4);
+  }
+  .detail :global(dl) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+</style>

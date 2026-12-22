@@ -28,11 +28,11 @@ const sources = {
     repo: "CGIAR-Sustainable-Farming/era-carob",
     ref: "5c46120efea71012e6e5130be56a1a55498e75c2",
   },
-  // Pin the HF checker and the two reviewed discovery drafts together.
+  // Pin the HF checker and the three reviewed discovery drafts together.
   // Approved records continue to come from catalog/main.
   isric: {
     repo: "CGIAR-Sustainable-Farming/catalog",
-    ref: "e13d281e9c7f30cee8dfbf6f66eb50e6ac6bafa3",
+    ref: "f7487847a27c61ea8f8f0a2feb165c18d4ee1868",
   },
   standard: {
     repo: "CGIAR-Climate-Data-Hub/cdh-metadata-standard",

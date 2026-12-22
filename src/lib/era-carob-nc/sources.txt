@@ -1,0 +1,101 @@
+{
+  "drivers": "Modified Copernicus Climate Change Service ERA5-Land hourly data, doi:10.24381/cds.e2161bac",
+  "elevation": {
+    "bands": [
+      "mea"
+    ],
+    "projection": {
+      "crs": "EPSG:4326",
+      "transform": [
+        0.0020833333333333333,
+        0,
+        -180.0001388888889,
+        0,
+        -0.0020833333333333333,
+        89.99986111111112
+      ],
+      "type": "Projection"
+    },
+    "source": "USGS/GMTED2010_FULL"
+  },
+  "gdd": {
+    "base_c": 10,
+    "crop": "maize",
+    "formula": "sum(max(0, (max(Tmin,10)+min(Tmax,30))/2-10))",
+    "source": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/cdus/degree_days/gdd.shtml",
+    "stage": "planting through harvest",
+    "upper_c": 30
+  },
+  "gdd_extensions": {
+    "AquaCrop_method_3": {
+      "formula": "sum(max(0,(clip(Tmax,base,upper)+min(Tmin,upper))/2-base))",
+      "implementation": "https://raw.githubusercontent.com/aquacropos/aquacrop/a1a616f97c8ea6911a9f13bdad838775a5b5841c/aquacrop/solution/growing_degree_day.py",
+      "implementation_sha256": "ee85a2d45aa3dccca3db58faf988f9b7692e4495f1e5ece56e4d203d0d226f04",
+      "method_reference": "https://www.fao.org/fileadmin/user_upload/faowater/docs/AquaCropV40Chapter3.pdf#page=19",
+      "parameters": "https://raw.githubusercontent.com/aquacropos/aquacrop/a1a616f97c8ea6911a9f13bdad838775a5b5841c/aquacrop/entities/crops/crop_params.py",
+      "parameters_by_crop": [
+        {
+          "base_c": 0,
+          "crop": "wheat",
+          "entry": "WheatGDD",
+          "upper_c": 26
+        },
+        {
+          "base_c": 5,
+          "crop": "soybean",
+          "entry": "SoybeanGDD",
+          "upper_c": 30
+        },
+        {
+          "base_c": 8,
+          "crop": "sorghum",
+          "entry": "SorghumGDD",
+          "upper_c": 30
+        },
+        {
+          "base_c": 12,
+          "crop": "cotton",
+          "entry": "CottonGDD",
+          "upper_c": 35
+        },
+        {
+          "base_c": 4,
+          "crop": "sunflower",
+          "entry": "SunflowerGDD",
+          "upper_c": 30
+        },
+        {
+          "base_c": 0,
+          "crop": "barley",
+          "entry": "BarleyGDD",
+          "upper_c": 15
+        },
+        {
+          "base_c": 2,
+          "crop": "potato",
+          "entry": "PotatoGDD",
+          "upper_c": 26
+        },
+        {
+          "base_c": 7,
+          "crop": "tomato",
+          "entry": "TomatoGDD",
+          "upper_c": 28
+        },
+        {
+          "base_c": 5,
+          "crop": "sugar beet",
+          "entry": "SugarBeetGDD",
+          "upper_c": 30
+        }
+      ],
+      "sha256": "b98fe009af4f42f72486e7084096530046fe7aab1d0f59532c4575651e84fd4a"
+    },
+    "scope": "Planting to harvest inclusive. Degree Celsius days. Model defaults for thermal exposure only. No cultivar, local calibration or crop stage inference. Require both extrema on every day. CPC rule retained for maize. Unmatched crops stay null."
+  },
+  "licence": "Non-commercial supplement only. Preserve attribution and ShareAlike.",
+  "master_manifest_sha256": "553eeac6376eabdf75de0d3432edbd1f2b175d01fed28acae412782319c3f1cb",
+  "rain": "CHIRPS v3 RNL, doi:10.15780/G2JQ0P",
+  "temperature": "Climate Hazards Center, UC Santa Barbara, doi:10.15780/G2F08J. CGIAR-CDH CC BY 4.0.",
+  "version": "2026-12-21-nc-r7"
+}

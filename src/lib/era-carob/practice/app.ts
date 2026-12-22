@@ -4,10 +4,23 @@
  * browser with pairs.sql, the same SQL tested by
  * scripts/era-carob/test_practice_pairs.py.
  */
+
 import * as Plot from "@observablehq/plot";
-import { REVISION } from "../cache";
 import { chartExports } from "../chart-export";
+import {
+  bindNotices,
+  caution,
+  citation,
+  credit,
+  downloadCredits,
+  hasStudy,
+  notes,
+  selected,
+  terms,
+  weather,
+} from "../credits";
 import { loader } from "../loading";
+import { RELEASE, REVISION } from "../release";
 import { EXPLORER_VERSION } from "../version";
 import pairsSql from "./pairs.sql?raw";
 
@@ -97,13 +110,30 @@ const ui = {
 
 const wait = loader("pc-loading");
 // PNG button under the chart (the comparisons CSV below holds its data).
-const setExport = chartExports(() =>
-  [
-    `ERA–Carob practice × climate, explorer v${EXPLORER_VERSION}`,
-    "CHIRPS rainfall, ERA5-Land temperature",
-    `data revision ${REVISION.slice(0, 7)}`,
-    location.href,
-  ].join(" · "),
+const setExport = chartExports(
+  () =>
+    [
+      `ERA–Carob practice × climate, explorer v${EXPLORER_VERSION}`,
+      weather,
+      RELEASE,
+      "Source-specific terms apply. Keep the comparison CSV with source credits.",
+      `data revision ${REVISION.slice(0, 7)}`,
+      terms(shown),
+      caution,
+      ...selected(shown)
+        .filter((c) => c.adaptation_notice)
+        .map((c) =>
+          [c.provider_citation || c.citation, c.adaptation_notice].join(" "),
+        ),
+      ...new Set(
+        selected(shown)
+          .map((c) => c.field_caution)
+          .filter(Boolean),
+      ),
+      "Selected trial contrasts calculated from harmonized records. Check original terms. Source citations and notices embedded in PNG metadata.",
+    ].join(" · "),
+  undefined,
+  () => ({ credits: selected(shown), notices: notes }),
 );
 
 // ---------- small helpers ----------
@@ -146,13 +176,14 @@ const placeLabel = (p: Pair) =>
   ]
     .filter(Boolean)
     .join(" · ") || "location not reported";
-const studyLink = (p: Pair) =>
-  p.uri?.startsWith("http")
-    ? p.uri
-    : p.dataset_id.startsWith("doi_")
-      ? // Carob ids write "/" as "_" (doi_10.7910_DVN_ZXH0R8 → 10.7910/DVN/ZXH0R8)
-        `https://doi.org/${p.dataset_id.slice(4).replaceAll("_", "/")}`
-      : "";
+const studyLink = (p: Pair) => {
+  const id = credit(p).locator;
+  if (/^doi:10[.]/i.test(id)) return "https://doi.org/" + id.slice(4);
+  if (/^10[.]/.test(id)) return "https://doi.org/" + id;
+  if (/^hdl:/i.test(id)) return "https://hdl.handle.net/" + id.slice(4);
+  return "";
+};
+
 const seasonLabel = (p: Pair) =>
   p.planting_date
     ? `${p.planting_date}${p.harvest_date ? ` → ${p.harvest_date}` : ""}`
@@ -234,7 +265,6 @@ async function loadPairs() {
       study: `${r.source}:${r.dataset_id}`,
     } as Pair;
   });
-  ui.sql.textContent = `${pairsSql.trim()}\n\n-- Rows behind this view\n${SELECT.replace("?", `'${state.practice}'`).replace("?", `'${state.pairing}'`)};`;
 }
 
 async function loadPracticeCounts() {
@@ -392,6 +422,26 @@ function render() {
   );
   shown = base.filter((p) => Number.isFinite(p[key] as number));
   const studies = studyStats(shown);
+  el("pc-terms").textContent =
+    terms(shown)
+    + " · Source-specific terms apply. Check each study before reuse. "
+    + weather
+    + " · "
+    + caution;
+  el<HTMLButtonElement>("pc-credits").disabled = !shown.length;
+  ui.download.disabled = !shown.length;
+  const notices = [
+    RELEASE
+      + " · Source-specific terms apply · Credits for displayed studies. SQL builds the wider pool before the interactive filters.",
+    weather,
+    ...studies.map((s) => citation(s.first)),
+  ]
+    .map((v) => "-- " + v.replace(/[\r\n]/g, " "))
+    .join("\n");
+  ui.sql.textContent =
+    notices
+    + "\n"
+    + `${pairsSql.trim()}\n\n-- Rows behind this view\n${SELECT.replace("?", `'${state.practice}'`).replace("?", `'${state.pairing}'`)};`;
   const colors = palette();
   colorOf = new Map(studies.slice(0, 6).map((s, i) => [s.id, colors[i]]));
   const other = css("--chart-other");
@@ -514,7 +564,7 @@ function render() {
     shown.length
       ? {
           title: `${what} (${vs}): yield change against ${label.toLowerCase()}${state.crop ? `, ${state.crop}` : ""}`,
-          file: `era-carob-${state.practice}-${state.pairing}-${key}`,
+          file: `era-carob-${RELEASE}-${state.practice}-${state.pairing}-${key}`,
           legend: el("pc-legend-items"),
           rows: [],
         }
@@ -616,7 +666,7 @@ function renderStudies(studies: ReturnType<typeof studyStats>) {
       const name = esc(studyLabel(p));
       return `<tr class="${state.study === s.id ? "on" : ""}" data-study="${esc(s.id)}">
         <td><span class="swatch" style="background:${colorOf.get(s.id) ?? css("--chart-other")}"></span>${link ? `<a href="${esc(link)}" rel="noopener" target="_blank">${name}</a>` : name}</td>
-        <td>${esc(p.source.toUpperCase())}</td>
+        <td><details><summary>${esc(p.source.toUpperCase())} · ${esc(credit(p).source_terms)} · citation</summary>${esc(citation(p))}</details></td>
         <td>${esc([...s.crops].join(", "))}</td>
         <td>${esc(p.country ?? "")}</td>
         <td class="n">${s.sites.size}</td>
@@ -646,7 +696,7 @@ function showDetail(p: Pair) {
     <dt>Also differs</dt><dd>${p.co_varying.length ? esc(p.co_varying.join(", ")) : "nothing: strict pair"}</dd>
     <dt>${esc(label)}</dt><dd>${num(p[state.ind])} ${unit} (shared by every row in this site-season)</dd>
     <dt>Source rows</dt><dd><code>source = '${esc(p.source)}'</code>, with practice: <code>${p.source_rows_t.join(", ")}</code>; without: <code>${p.source_rows_c.join(", ")}</code></dd>
-    <dt>Reference</dt><dd>${esc(p.reference ?? "")} ${studyLink(p) ? `<a href="${esc(studyLink(p))}" rel="noopener" target="_blank">${esc(studyLink(p))}</a>` : p.reference ? "" : "not reported"}</dd>
+    <dt>Reference</dt><dd>${esc(citation(p))} ${studyLink(p) ? `<a href="${esc(studyLink(p))}" rel="noopener" target="_blank">${esc(studyLink(p))}</a>` : ""}</dd>
   </dl>`;
   el("pc-detail-close").addEventListener("click", () => {
     ui.detail.hidden = true;
@@ -688,16 +738,20 @@ function downloadCsv() {
     const s = Array.isArray(v) ? v.join(" ") : v == null ? "" : String(v);
     return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
-  const head = `# ERA–Carob practice × climate comparisons; explorer v${EXPLORER_VERSION}; data revision ${REVISION}; view ${location.href}`;
-  const body = shown.map((p) =>
-    cols.map((c) => cell(p[c as keyof Pair])).join(","),
+  const metadata = shown.map((p) => credit(p));
+  const head = [...cols, ...Object.keys(metadata[0] ?? {})].join(",");
+  const body = shown.map((p, i) =>
+    [
+      ...cols.map((c) => cell(p[c as keyof Pair])),
+      ...Object.keys(metadata[0]).map((key) => cell(metadata[i][key])),
+    ].join(","),
   );
-  const blob = new Blob([[head, cols.join(","), ...body].join("\n")], {
+  const blob = new Blob([[head, ...body].join("\n")], {
     type: "text/csv",
   });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `era-carob-${state.practice}-${state.pairing}-comparisons.csv`;
+  a.download = `era-carob-${RELEASE}-${state.practice}-${state.pairing}-comparisons.csv`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
@@ -715,7 +769,8 @@ function setBusy(on: boolean) {
     ui.download,
     ui.share,
   ])
-    c.disabled = on;
+    c.disabled = on || (c === ui.download && !shown.length);
+  el<HTMLButtonElement>("pc-credits").disabled = on || !shown.length;
 }
 
 async function reload() {
@@ -729,6 +784,7 @@ async function reload() {
 }
 
 async function start() {
+  bindNotices();
   ui.indicator.replaceChildren(
     ...INDICATORS.map(([k, l, u]) => new Option(`${l} (${u})`, k)),
   );
@@ -736,6 +792,16 @@ async function start() {
   ui.pairing.value = state.pairing;
   ui.clean.checked = state.clean;
   setBusy(true);
+  const requested = new URLSearchParams(location.search).get("data");
+  if (
+    (requested !== null && requested !== REVISION.slice(0, 7))
+    || (state.study && !hasStudy(state.study))
+  ) {
+    ui.status.textContent =
+      "Study or revision unavailable in this subset. Open the practice tab to start again.";
+    ui.main.removeAttribute("aria-busy");
+    return;
+  }
   try {
     const { engine } = await import("../engine");
     conn = await engine(wait.busy);
@@ -805,6 +871,7 @@ async function start() {
   };
   ui.studies.addEventListener("click", toggleStudy);
   el("pc-legend").addEventListener("click", toggleStudy);
+  el("pc-credits").addEventListener("click", () => downloadCredits(shown));
   ui.download.addEventListener("click", downloadCsv);
   ui.share.addEventListener("click", async () => {
     try {

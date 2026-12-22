@@ -1,480 +1,2981 @@
-# SFP DESCRIPTIVE METADATA DRAFT: public asset access does not imply catalogue approval.
-# Published description commit: 5b89bb016966edd7dedd90ed82b7e078aa3e90e1
-# Original-file data commit: 131821c7db9f474a36194bb24a6392670be2ecbf
-# Remaining formal fields: licence, licensor, citation or DOI.
-# yaml-language-server: $schema=https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/schemas/profiles/cdh.schema.json
 cdh_schema_version: v0.5.0
 extensions:
-  - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
+- https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
 id: era-carob-sf001
-title: ERA–Carob agronomy and seasonal weather (SF-001)
-version: 2026-12-11-float32
-created: "2026-11-13"
-updated: "2026-12-12"
+title: ERA–Carob agronomy and daily site weather (SF-001)
+version: 2026-12-21-r7
+created: '2026-12-21'
+updated: '2026-12-22'
 resource_type: dataset
-description:
-  Harmonised Evidence for Resilient Agriculture (ERA) and Carob agronomic observations with
-  seasonal weather estimates, their long climate linkage input, and a daily weather companion. The observation
-  table retains source-specific row grain and original identifiers for study-level comparisons. CHIRPS
-  v3 rainfall and ERA5-Land temperature estimates describe shared trial windows; they are not field measurements
-  or independent treatment-level weather histories. A separate daily history file supports matching-calendar
-  baseline calculations across all 7,501 distinct valid observation coordinate pairs.
+description: ERA–Carob links agronomic field observations to daily weather estimates. It combines 110,277 observations
+  from Evidence for Resilient Agriculture (ERA) and 232,837 from Carob. Of the 343,114 observations, 94,748
+  have seasonal weather estimates. The dataset contains two components so users can select records according
+  to their source terms. The core contains 332,241 observations with 92,796 seasonal links. The non-commercial
+  component contains 10,873 observations with 1,952 seasonal links. Both components belong to this dataset.
+  Cite the compilation once and retain original study and provider credits. Peter Steward selected and compiled
+  the non-commercial component.
 keywords:
-  - agronomy
-  - crop yield
-  - field trials
-  - agricultural management
-  - irrigation
-  - soil organic carbon
-  - treatment comparisons
-  - meta-analysis
-  - ERA
-  - Carob
+- agronomy
+- crop yield
+- field trials
+- agricultural management
+- irrigation
+- soil organic carbon
+- treatment comparisons
+- meta-analysis
+- ERA
+- Carob
+- CHIRTS–ERA5
+- CHIRPS v3
+- growing degree days
+- reference evapotranspiration
+- vapour pressure deficit
 access: public
-access_note:
-  Public Hugging Face distribution. The four original downloads are pinned to the data commit.
-  The snapshot label identifies these bytes. Harvard Dataverse archival version and DOI are pending.
-attribution:
-  Retain original ERA and Carob study references, source identifiers and source-specific licence
-  terms. Join Carob dataset_id to the accompanying per-dataset citation/terms lookup for source == carob.
-  Credit CHIRPS v3 RNL rainfall and ECMWF ERA5-Land temperature according to the provider notices included
-  with the dataset card. Dataset and software DOIs are pending; cite snapshot 2026-12-11-float32 and
-  data revision 131821c7db9f474a36194bb24a6392670be2ecbf. The proposed Dataverse dataset DOI and exact version will identify the archival
-  dataset; the Zenodo software version DOI will be a related identifier.
+access_note: Public download. Use huggingface_hub.hf_hub_download with repo_type="dataset", the revision after
+  /resolve/ and the full component-relative filename. Never share credentials or temporary download links. The
+  accompanying LICENSING.md and LICENCE-INDEX.csv map source terms to records. CIAT licenses its corrected ERA
+  contribution and original core compilation work under CC BY 4.0. Underlying sources retain their own terms,
+  including CC0 and CC BY. The ten non-commercial studies and CIAT’s covered adaptations of them use CC BY-NC-SA
+  4.0. Keep attribution, changes, provider notices and restrictions with extracts. Weather products have independent
+  terms. No single licence covers all material. For 12,353 observations from 25 IFPRI datasets, report aggregates
+  only, retain required citations and adaptation statements and respect exceptions. Row-level redistribution
+  remains unconfirmed. The IITA bean study (27,368 observations) lists both CC BY 4.0 and an embargo ending
+  30 July 2027. The compilers treat CC BY 4.0 as provisional for those cases. Retain privacy protections on
+  4,641 observations in eight studies. Do not attempt re-identification.
+attribution: Compilation by Cedric Ngakou, Namita Joshi, Oscar Vicente Bautista-Cespedes, Peter Steward. The
+  core contains 332,241 observations with 92,796 seasonal links. The non-commercial component contains 10,873
+  observations with 1,952 seasonal links. Both components belong to this dataset. Cite the compilation once
+  and retain original study and provider credits. Peter Steward selected and compiled the non-commercial component.
+  The accompanying LICENSING.md and LICENCE-INDEX.csv map source terms to records. CIAT licenses its corrected
+  ERA contribution and original core compilation work under CC BY 4.0. Underlying sources retain their own terms,
+  including CC0 and CC BY. The ten non-commercial studies and CIAT’s covered adaptations of them use CC BY-NC-SA
+  4.0. Keep attribution, changes, provider notices and restrictions with extracts. Weather products have independent
+  terms. No single licence covers all material.
 contact:
-  - name: Peter Steward
-    organization: Alliance of Bioversity International and CIAT
-    email: P.Steward@cgiar.org
-    roles:
-      - point-of-contact
-      - maintainer
-  - name: Brayden Youngberg
-    organization: Alliance of Bioversity International and CIAT
-    email: b.youngberg@cgiar.org
-    roles:
-      - maintainer
-  - name: Andres Aguilar Ariza
-    organization: Alliance of Bioversity International and CIAT
-    email: Andres.Aguilar@cgiar.org
-    roles:
-      - maintainer
-  - name: Namita Joshi
-    organization: Alliance of Bioversity International and CIAT
-    email: N.Joshi@cgiar.org
-    roles:
-      - maintainer
-  - name: Oscar Vicente Bautista-Cespedes
-    organization: International Institute of Tropical Agriculture
-    email: O.Bautista@cgiar.org
-    roles:
-      - maintainer
+- name: Peter Steward
+  organization: Alliance of Bioversity International and CIAT
+  email: P.Steward@cgiar.org
+  roles:
+  - point-of-contact
+  - maintainer
+- organization: Centro Internacional de Agricultura Tropical (CIAT)
+  roles:
+  - licensor
 cdh:
   domain:
-    - agricultural-production
-    - land
-    - climate
+  - agricultural-production
+  - land
+  - climate
   usage:
     intended_uses:
-      - Discover agronomic studies by country, crop and reported outcome.
-      - Screen within-study treatment comparisons using raw outcomes, units and error types.
-      - Compare seasonal weather exposure for observations with accepted dates and coordinates, retaining
-        shared site-season grouping.
-      - Calculate matching-calendar weather baselines from the daily history, requiring complete reference-window
-        values per variable.
+    - Choose the appropriate component using LICENSING.md. Match source and dataset_id within that component.
+    - Core · For the Nigerian trial in the core-observations asset, select source=era and source_row=6964. Check
+      weather_status and season_precip_total_ref_n. Subtract season_precip_total_normal (1991–2020) from season_precip_total
+      in millimetres. A positive result means a wetter season. Rainfall is a gridded estimate. For a daily check
+      use core-trial-days for that site and the inclusive planting-to-harvest window.
+    - Core · Read one site history by selecting the file numbered site_id modulo 128, padded to three digits.
+      Filter by site_id and date. Check each weather field for missing days.
+    - Core · Group outcomes by source and dataset_id before examining practice contrasts. Keep source-reported
+      units and review possible duplicated publications.
+    - Non-commercial · Review study-specific terms and source versions for non-commercial research.
+    - Non-commercial · In nc-observations, select source=carob and source_row=6955 in Mali. The observation
+      date is missing. Keep it missing. Filter nc-trial-days by site_id and daily dates from planting_date through
+      harvest_date inclusive. Check weather_status and retain source credits from non-commercial/source-licences.csv.
+      Do not infer dates where missing.
     not_recommended_for:
-      - use: Treating each row as an independent experiment
-        reason:
-          Repeated outcomes, shared publications and common weather exposure require study-level grouping
-          and overlap review.
-      - use: Assuming weather coverage for every agronomic observation
-        reason:
-          At least one feature is linked to 94,844 of 357,270 observations (10,978 ERA and 83,866
-          Carob rows), across 9,096 site-seasons. Unlinked rows remain with missing weather. Corrected ERA
-          dates are screened; unresolved source-date holds are retained.
-      - use: Treating the daily companion as continuous station observations
-        reason:
-          Provider estimates cover the union of linked windows, from 30 days before planting through
-          harvest. Gaps between trials may be absent. Daily minimum and maximum temperature each have 1,190
-          missing values; rainfall has none.
-      - use: Treating this package as complete crop-model inputs
-        reason:
-          Daily solar radiation and validated soil profiles by depth are absent. Rainfall alone does
-          not establish crop water stress.
-      - use: Assuming all historical baselines are complete or filling provider gaps with zero
-        reason:
-          History retains null weather estimates, including rainfall before 1981. Require complete
-          days for the chosen baseline and variable; coordinates and calendar rows alone do not establish
-          weather completeness.
+    - use: Treating each row as an independent experiment (core component)
+      reason: Repeated outcomes, shared publications and common weather exposure require study-level grouping
+        and overlap review.
+      use_instead: Group by study and examine trial design before pooling.
+    - use: Assuming weather exists for every study (core component)
+      reason: Only observations with supported coordinates and dates receive trial weather. Inspect weather_status
+        and daily quality fields.
+      use_instead: Restrict seasonal calculations to accepted windows and report exclusions.
+    - use: Interpreting WRSI exclusions as crop water stress (core component)
+      reason: Required irrigation evidence or water balance inputs are missing.
+      use_instead: Use measured water stress or a validated water balance with sufficient soil and crop inputs.
+    - use: Treating each row as an independent experiment (non-commercial component)
+      reason: Repeated outcomes, shared publications and common weather exposure require study-level grouping
+        and overlap review.
+      use_instead: Group by study and examine trial design before pooling.
+    - use: Assuming weather exists for every study (non-commercial component)
+      reason: Only observations with supported coordinates and dates receive trial weather. Inspect weather_status
+        and daily quality fields.
+      use_instead: Restrict seasonal calculations to accepted windows and report exclusions.
+    - use: Interpreting WRSI exclusions as crop water stress (non-commercial component)
+      reason: Required irrigation evidence or water balance inputs are missing.
+      use_instead: Use measured water stress or a validated water balance with sufficient soil and crop inputs.
 processing:
-  - id: source
-    description:
-      "Corrected ERA archive 2026-11-23-issue94 replaces the older 12 May 2025 date build. It
-      preserves non-date values and source row ordinals. ERA SHA-256: c8cd1eac0f2fa3686519b5cc4f26b7ab72d4bdcc7945caad4944eb9eb376d717.
-      Carob archive SHA-256: fefb0cf74bcf22d82e2e2de7df59a805aa4bc9a2d7b480c7f6b86403bd524f89. Carob ZIP
-      member dates are not verified publication dates."
-    derived_from:
-      - title: Corrected ERA agronomy input bundle
-        url: https://digital-atlas.s3.amazonaws.com/era/data/packaged/era_agronomy_bundle_2026-11-23-issue94.tar.gz
-        version: 2026-11-23-issue94
-      - title: Pinned Carob agronomy CC archive
-        url: https://geodata.ucdavis.edu/carob/carob_agronomy-cc.zip
-  - id: harmonise-and-link
-    description:
-      Retain 110,277 ERA outcomes from 1,622 study IDs and 246,993 Carob rows from 201 datasets.
-      Harmonise supported units and crop identities while retaining unresolved mappings and raw values.
-      Join 1,042,344 long climate feature rows to observations by source and source_row, producing 357,270
-      rows and 362 columns. All 900 source-date hold entries remain in the embedded era_carob provenance.
-      Toolkit 0.1.0 supplies generic weather statistics, not crop-specific stress ratings or water-balance
-      estimates.
-    code:
-      url: https://github.com/CGIAR-AgWise/era-carob/tree/ebe1621c111f2664f48260f2a736b83ac95bf3a1
-      version: ebe1621c111f2664f48260f2a736b83ac95bf3a1
-  - id: daily-companion
-    description:
-      Sample UCSB-CHC/CHIRPS/V3/DAILY_RNL rainfall and ECMWF/ERA5_LAND/DAILY_AGGR temperatures
-      at trial coordinates using native provider grids. The companion has 695,282 unique site-days at 2,097
-      coordinate pairs, from 1981-01-30 to 2025-01-24, within linked trial windows only. Its embedded dataset_sha256
-      identifies the paired observation file. Daily provider estimates may differ from independently archived
-      seasonal extraction values.
-    code:
-      url: https://github.com/CGIAR-AgWise/era-carob/tree/ebe1621c111f2664f48260f2a736b83ac95bf3a1
-      version: ebe1621c111f2664f48260f2a736b83ac95bf3a1
-  - id: daily-history
-    description:
-      The supplied history producer climate/history_parquet.py has SHA-256 89a1f483830e6b9aa5cc8c440c1e87a7dfa59540d421000b10101565b9ac4892.
-      Its software release is pending; the earlier dataset-build commit is not asserted to identify this
-      new producer. History retains float64 coordinates and date32 days, with float32 rainfall and Celsius
-      temperatures, byte-stream split and Zstandard level 9 as documented by the producer. The selected
-      file has 208,212,758 rows and six columns; embedded dataset_sha256 links to the unchanged observations.
-      Upstream verification against the prior float64 file reports zero rainfall error, maximum absolute
-      temperature error 1.5258789289873675e-06 degC, and no changes at rainfall >=1 mm/day or Tmax >=35
-      or >=40 degC. Those precision comparisons are supplied evidence, not newly repeated at SFP intake.
+- id: source
+  description: 'Core. Corrected ERA archive 2026-11-23-issue94 replaces the older 12 May 2025 date build. It
+    preserves non-date values and source row ordinals. ERA SHA-256: c8cd1eac0f2fa3686519b5cc4f26b7ab72d4bdcc7945caad4944eb9eb376d717.
+    Carob archive SHA-256: fefb0cf74bcf22d82e2e2de7df59a805aa4bc9a2d7b480c7f6b86403bd524f89. Carob ZIP member
+    dates are not verified publication dates. Version 2026-12-21-core-r7 removes 14 NC-labelled groups and 50
+    additional IRRI groups with unresolved version terms. Retain 137 Carob groups plus ERA. Protected records
+    omit source rows and site identifiers. Forty history sites were removed. See PRIVACY.md. Non-commercial
+    component. Selected ten CC BY-NC-SA 4.0 labelled Carob groups from the parent compilation. Retained original
+    row keys and restricted daily coverage to their sites. No licence is inferred for weather from the study
+    labels.'
+  derived_from:
+  - title: Corrected ERA agronomy input bundle
+    url: https://digital-atlas.s3.amazonaws.com/era/data/packaged/era_agronomy_bundle_2026-11-23-issue94.tar.gz
+    version: 2026-11-23-issue94
+  - title: Pinned Carob agronomy CC archive
+    url: https://geodata.ucdavis.edu/carob/carob_agronomy-cc.zip
+    version: sha256-fefb0cf74bcf22d82e2e2de7df59a805aa4bc9a2d7b480c7f6b86403bd524f89
+- id: link
+  description: Core. Preserve source identifiers and date holds. Match crop windows to CHIRPS v3 Daily RNL rainfall
+    and CHIRTS–ERA5 daily temperature extrema. ERA5-Land hourly fields supply humidity, vapour pressure, wind,
+    pressure and solar inputs. Derived daily reference evapotranspiration follows FAO-56. Require complete daily
+    inputs for each seasonal statistic. Exclude flagged humidity for RH and VPD. CHIRTS–ERA5 is pinned at ce9fbfbeb3fb45e61ba9f2e60fa284b39b4266e8.
+    The mf42f Carob yield correction converts original tonnes per hectare to kg per hectare. Non-commercial
+    component. Preserve source identifiers and date holds. Match crop windows to CHIRPS v3 Daily RNL rainfall
+    and CHIRTS–ERA5 daily temperature extrema. ERA5-Land hourly fields supply humidity, vapour pressure, wind,
+    pressure and solar inputs. Derived daily reference evapotranspiration follows FAO-56. Require complete daily
+    inputs for each seasonal statistic. Exclude flagged humidity for RH and VPD. CHIRTS–ERA5 is pinned at ce9fbfbeb3fb45e61ba9f2e60fa284b39b4266e8.
+- id: reference
+  description: Core. Match planting and harvest dates within each reference period. Check preplant counts independently.
+    Use unsuffixed reference fields for 1991–2020 and _1981_2010 for 1981–2010. Retain count, mean and percentile
+    for each indicator. Retain complete calendar windows, with up to 30, 29 or 28 matches depending on year
+    boundaries. A percentile is 100 times the fraction below plus half the tied fraction, not percent change.
+    Non-commercial component. Match planting and harvest dates within each reference period. Check preplant
+    counts independently. Use unsuffixed reference fields for 1991–2020 and _1981_2010 for 1981–2010. Retain
+    count, mean and percentile for each indicator. Retain complete calendar windows, with up to 30, 29 or 28
+    matches depending on year boundaries. A percentile is 100 times the fraction below plus half the tied fraction,
+    not percent change.
 additional_links:
-  - rel: about
-    title: "SFP interactive explorer: study site guide and practice × climate, computed in the browser from the published Parquet files"
-    url: https://cgiar-sustainable-farming.github.io/era-carob/
-  - rel: describedby
-    title: Rendered consumer linkage guide
-    url: https://cgiar-agwise.github.io/era-carob/climate/docs/linkage-guide.html
-  - rel: describedby
-    title: Parquet audit and software review (PR 15; release approval pending)
-    url: https://github.com/CGIAR-AgWise/era-carob/pull/15
-  - rel: describedby
-    title: Pinned linkage guide source
-    url: https://github.com/CGIAR-AgWise/era-carob/blob/ebe1621c111f2664f48260f2a736b83ac95bf3a1/climate/docs/linkage-guide.md
-  - rel: describedby
-    title: "Agronomic dictionary: 351 fields; coverage counts are historical"
-    url: https://github.com/CGIAR-AgWise/era-carob/blob/ebe1621c111f2664f48260f2a736b83ac95bf3a1/report/field_dictionary.csv
-  - rel: describedby
-    title: Seasonal feature units, provider versions and windows
-    url: https://github.com/CGIAR-AgWise/era-carob/blob/ebe1621c111f2664f48260f2a736b83ac95bf3a1/climate/feature_windows.csv
-  - rel: describedby
-    title: Exact input archive URLs and SHA-256 pins
-    url: https://github.com/CGIAR-AgWise/era-carob/blob/ebe1621c111f2664f48260f2a736b83ac95bf3a1/audit/inputs.json
-  - rel: describedby
-    title: Candidate cross-source publication links for overlap screening
-    url: https://github.com/CGIAR-AgWise/era-carob/blob/ebe1621c111f2664f48260f2a736b83ac95bf3a1/report/audit/publication_links.csv
-  - rel: describedby
-    title: SF-003 schema documentation and source-date holds
-    url: https://github.com/CGIAR-AgWise/era-carob/blob/ebe1621c111f2664f48260f2a736b83ac95bf3a1/docs/SF-003.md
-  - rel: about
-    title: ERA–Carob public dataset repository and card
-    url: https://huggingface.co/datasets/CGIAR-SFP/era-carob
-  - rel: describedby
-    title: Pinned public dataset card, attribution and provider notices
-    url: https://huggingface.co/datasets/CGIAR-SFP/era-carob/blob/9686a29db2dbec4961e9e94064a014f0507c0781/README.md
-  - rel: describedby
-    title: Per-dataset Carob citations and source licence lookup (join on dataset_id)
-    url: https://huggingface.co/datasets/CGIAR-SFP/era-carob/resolve/5b89bb016966edd7dedd90ed82b7e078aa3e90e1/carob-source-terms.json
-  - rel: describedby
-    title: Pinned technical manifest with original-file coverage and provenance
-    url: https://huggingface.co/datasets/CGIAR-SFP/era-carob/resolve/5b89bb016966edd7dedd90ed82b7e078aa3e90e1/metadata.json
-  - rel: describedby
-    title: SHA-256 checksums for the original public files
-    url: https://huggingface.co/datasets/CGIAR-SFP/era-carob/resolve/131821c7db9f474a36194bb24a6392670be2ecbf/SHA256SUMS
+- title: Dataset licensing and reuse guide
+  rel: license
+  url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/LICENSING.md
+- rel: about
+  title: Evidence for Resilient Agriculture
+  url: https://github.com/ERAgriculture/ERA_Agronomy
+- rel: about
+  title: ERA data guide
+  url: https://eragriculture.github.io/ERA_Agronomy/ERA-User-Guide.html
+- rel: about
+  title: Carob project
+  url: https://carob-data.org/
+- rel: about
+  title: Carob datasets
+  url: https://carob-data.org/data/index.html
+- rel: about
+  title: Carob citation and reuse
+  url: https://carob-data.org/data/using.html
+- rel: about
+  title: CHIRPS v3 Daily RNL
+  url: https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHC_CHIRPS_V3_DAILY_RNL
+- rel: about
+  title: ERA5-Land hourly
+  url: https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_HOURLY
+- rel: about
+  title: CHIRTS–ERA5 daily input
+  url: https://huggingface.co/datasets/CGIAR-CDH/chirts-era5-daily/tree/ce9fbfbeb3fb45e61ba9f2e60fa284b39b4266e8
+- rel: license
+  url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/REUSE.md
+  title: Core · Allocation of source and CIAT terms for this package
+  description: Centro Internacional de Agricultura Tropical (CIAT) is the licensor solely for CIAT’s corrected
+    ERA contribution (issue 94) and original work on the core compilation and documentation under CC BY 4.0.
+    Other rights remain with their respective holders.
+- rel: about
+  url: https://creativecommons.org/licenses/by/4.0/
+  title: CC BY 4.0 for CIAT contributions to the core
+- rel: about
+  title: Core · Versioned source files and credits
+  url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/tree/e7d103446e32062ebf750e43d5fc7d4687a4b259/core
+- rel: about
+  title: Processing software and schema documentation
+  url: https://doi.org/10.5281/zenodo.25372505
+- rel: license
+  url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/non-commercial/REUSE.md
+  title: Non-commercial · Allocation of source and CIAT terms for this package
+  description: Centro Internacional de Agricultura Tropical (CIAT) is the licensor solely for CIAT’s covered
+    adaptations in the supplement under CC BY-NC-SA 4.0. Other rights remain with their respective holders.
+- rel: about
+  url: https://creativecommons.org/licenses/by-nc-sa/4.0/
+  title: CC BY-NC-SA 4.0 for covered CIAT adaptations in the non-commercial component
+- rel: about
+  title: Non-commercial · Versioned source files and credits
+  url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/tree/e7d103446e32062ebf750e43d5fc7d4687a4b259/non-commercial
 structures:
-  - name: observations
-    variables:
-      - name: source
-        data_type: string
-        description: Source archive, either era or carob.
-      - name: source_row
-        data_type: int32
-        description:
-          One-based row in pinned ERA Data.Out or Carob wide table. Pair with source to identify
-          a row within this build.
-      - name: dataset_id
-        data_type: string
-        description:
-          Source-scoped ERA study ID or Carob dataset ID. Use Carob ID to retrieve citation and
-          rights metadata.
-      - name: trial_id
-        data_type: string
-        description: Carob trial identifier within dataset. Missing throughout ERA.
-      - name: country
-        data_type: string
-        description: Reported country label for the observation.
-      - name: crop_raw
-        data_type: string
-        description: Original product label, including mixtures.
-      - name: crop
-        data_type: string
-        description: Resolved product identity. Missing when mapping remains ambiguous.
-      - name: yield
-        data_type: float64
-        unit: kg ha-1
-        description:
-          Harvestable yield per hectare. Check harvest part, moisture basis and source unit before
-          pooling.
-      - name: yield_part
-        data_type: string
-        description: Harvested plant part where identified.
-      - name: soil_SOC
-        data_type: float64
-        unit: "%"
-        description: Soil organic carbon mass concentration.
-      - name: era_soc_stock_mg_ha
-        data_type: float64
-        unit: Mg ha-1
-        description: ERA soil organic carbon stock per hectare.
-      - name: era_value_raw
-        data_type: string
-        description: Original ERA outcome value. Interpret with era_outcome_raw and era_unit_raw.
-      - name: era_outcome_raw
-        data_type: string
-        description: ERA outcome label before harmonisation.
-      - name: era_unit_raw
-        data_type: string
-        description: Original case-sensitive ERA outcome unit.
-      - name: era_control_raw
-        data_type: string
-        description: Source control designation for within-study treatment comparisons.
-      - name: planting_date_raw
-        data_type: string
-        description:
-          Pre-screen planting text decoded from the corrected ERA archive; original tokens and
-          correction statuses remain in the source date audit.
-      - name: season_precip_total
-        data_type: float64
-        description: Sum of rainfall from planting through harvest, inclusive.
-        unit: mm
-      - name: season_rainy_days
-        data_type: float64
-        description: Count of season days with rainfall at least 1 mm.
-        unit: days
-      - name: season_dry_days_NDD
-        data_type: float64
-        description: Count of season days with rainfall below 1 mm, consecutive or isolated.
-        unit: days
-      - name: season_max_dry_spell
-        data_type: float64
-        description:
-          Length of longest detected spell of at least seven consecutive days below 1 mm rainfall
-          per day; zero when none qualifies.
-        unit: days
-      - name: season_tavg_mean
-        data_type: float64
-        description: Season mean of the midpoint of daily maximum and minimum temperature.
-        unit: degC
-      - name: season_tmax_mean
-        data_type: float64
-        description: Season mean of daily maximum temperature.
-        unit: degC
-      - name: season_tmin_mean
-        data_type: float64
-        description: Season mean of daily minimum temperature.
-        unit: degC
-      - name: season_tmax_max
-        data_type: float64
-        description: Highest daily maximum temperature during the season.
-        unit: degC
-      - name: season_heat_days_NTx35
-        data_type: float64
-        description: Count of season days with maximum temperature at or above 35 degC.
-        unit: days
-      - name: season_heat_days_NTx40
-        data_type: float64
-        description: Count of season days with maximum temperature at or above 40 degC; included in NTx35.
-        unit: days
-      - name: preplanting_precip_total_30d
-        data_type: float64
-        description:
-          Rainfall total from planting minus 30 days to planting minus one day; requires 30 returned
-          nonmissing daily rainfall records.
-        unit: mm
-      - name: latitude
-        data_type: float64
-        description: Trial latitude; positive north.
-        unit: degree
-      - name: longitude
-        data_type: float64
-        description: Trial longitude; positive east.
-        unit: degree
-      - name: planting_date
-        data_type: string
-        description: Accepted planting date; ISO day text where available.
-      - name: harvest_date
-        data_type: string
-        description: Accepted harvest date; ISO day text where available.
-  - name: climate-linkage
-    variables:
-      - name: source
-        data_type: string
-        description: ERA or Carob source; first part of observation key.
-      - name: source_row
-        data_type: int32
-        description: One-based row in pinned source table; pair with source.
-      - name: latitude
-        data_type: float64
-        description: Trial latitude in decimal degrees, positive north.
-        unit: degree
-      - name: longitude
-        data_type: float64
-        description: Trial longitude in decimal degrees, positive east.
-        unit: degree
-      - name: planting_date
-        data_type: date
-        description: Accepted planting day anchoring the feature window.
-      - name: window_start
-        data_type: date
-        description: First included day of feature window.
-      - name: window_end
-        data_type: date
-        description: Last included day of feature window.
-      - name: variable
-        data_type: string
-        description: One of the eleven seasonal or preplanting feature names.
-      - name: units
-        data_type: string
-        description: "Per-row unit: mm, days or degC; interpret with variable."
-      - name: value
-        data_type: float64
-        description: Finite summary in the per-row units; missing features have no long row.
-      - name: grid_id
-        data_type: string
-        description: "Builder cell label at provider spacing: 0.05 degrees for CHIRPS or 0.1 degrees for ERA5-Land."
-      - name: provider_version
-        data_type: string
-        description: Weather product, Earth Engine source and toolkit version used.
-      - name: site_season_id
-        data_type: string
-        description:
-          Run-local identifier grouping latitude, longitude, crop, planting and harvest dates;
-          unstable across builds.
-  - name: daily-weather
-    variables:
-      - name: latitude
-        data_type: float64
-        description: Trial latitude, positive north.
-        unit: degree
-      - name: longitude
-        data_type: float64
-        description: Trial longitude, positive east.
-        unit: degree
-      - name: date
-        data_type: date
-        description: Day within the union of linked trial windows.
-      - name: rain_mm
-        data_type: float64
-        description: CHIRPS v3 RNL daily rainfall estimate; no missing values in this snapshot.
-        unit: mm d-1
-      - name: tmin_c
-        data_type: float64
-        description: ERA5-Land daily minimum temperature; 1,190 missing values.
-        unit: degC
-      - name: tmax_c
-        data_type: float64
-        description: ERA5-Land daily maximum temperature; 1,190 missing values.
-        unit: degC
-  - name: daily-history
-    variables:
-      - name: latitude
-        data_type: float64
-        description: Trial latitude, positive north.
-        unit: degree
-      - name: longitude
-        data_type: float64
-        description: Trial longitude, positive east.
-        unit: degree
-      - name: date
-        data_type: date
-        description:
-          Calendar day, 1950-01-02 through 2025-12-31 inclusive; every date exists at each valid
-          site, even where weather is null.
-      - name: rain_mm
-        data_type: float32
-        description:
-          CHIRPS v3 RNL daily rainfall estimate from 1981-01-01; earlier dates and provider/spatial
-          gaps are null. Zero remains a returned zero estimate.
-        unit: mm d-1
-      - name: tmin_c
-        data_type: float32
-        description:
-          ERA5-Land daily minimum temperature from 1950-01-02, subject to provider/spatial gaps;
-          stored as float32 Celsius.
-        unit: degC
-      - name: tmax_c
-        data_type: float32
-        description:
-          ERA5-Land daily maximum temperature from 1950-01-02, subject to provider/spatial gaps;
-          stored as float32 Celsius.
-        unit: degC
+- name: core-observations
+  variables:
+  - name: aridity_class
+    data_type: string
+    description: Aridity classification based on the site index.
+  - name: aridity_index
+    data_type: float64
+    description: Global Aridity Index v3 for 1970–2000.
+  - name: country
+    data_type: string
+    description: Reported country label for the observation.
+  - name: crop
+    data_type: string
+    description: Resolved product identity. Missing when mapping remains ambiguous.
+  - name: crop_raw
+    data_type: string
+    description: Original product label, including mixtures.
+  - name: dataset_id
+    data_type: string
+    description: Source-scoped ERA study ID or Carob dataset ID. Use Carob ID to retrieve citation and rights
+      metadata.
+  - name: date
+    data_type: string
+    description: Source observation date where supplied.
+  - name: era_control_practice_codes
+    data_type: array
+    description: ERA codes on explicit control rows only.
+  - name: era_control_raw
+    data_type: string
+    description: Source control designation for within-study treatment comparisons.
+  - name: era_outcome_raw
+    data_type: string
+    description: ERA outcome label before harmonisation.
+  - name: era_practice_codes
+    data_type: array
+    description: ERA practice codes attached to the source row.
+  - name: era_soc_stock_mg_ha
+    data_type: float64
+    description: ERA soil organic carbon stock per hectare.
+    unit: Mg ha-1
+  - name: era_unit_raw
+    data_type: string
+    description: Original case-sensitive ERA outcome unit.
+  - name: era_value_raw
+    data_type: string
+    description: Original ERA outcome value. Interpret with era_outcome_raw and era_unit_raw.
+  - name: gdd_base_c
+    data_type: float64
+    description: Base temperature for the crop rule.
+    unit: degC
+  - name: gdd_c_days
+    data_type: float64
+    description: Growing degree days from a supported crop rule.
+    unit: degC d
+  - name: gdd_method
+    data_type: string
+    description: Crop-specific thermal time method from sources.json.
+  - name: gdd_upper_c
+    data_type: float64
+    description: Upper temperature for the crop rule.
+    unit: degC
+  - name: harvest_date
+    data_type: string
+    description: Reported harvest date as text. Precision varies by row. Preserve year, month, full date, blank
+      and null values. Never fill missing date components. Check weather_status before using a season.
+  - name: koppen_class
+    data_type: string
+    description: Köppen–Geiger climate subtype for 1991–2020.
+  - name: latitude
+    data_type: float64
+    description: Trial latitude; positive north.
+    unit: degree
+  - name: licence
+    data_type: string
+    description: Source label. ERA stays null in observations. See era_contribution_licence in source-licences.csv
+      for the CC BY 4.0 contribution.
+  - name: longitude
+    data_type: float64
+    description: Trial longitude; positive east.
+    unit: degree
+  - name: planting_date
+    data_type: string
+    description: Reported planting date as text. Precision varies by row. Preserve year, month, full date, blank
+      and null values. Never fill missing date components. Check weather_status before using a season.
+  - name: planting_date_raw
+    data_type: string
+    description: Pre-screen planting text decoded from the corrected ERA archive; original tokens and correction
+      statuses remain in the source date audit.
+  - name: preplanting_precip_total_30d
+    data_type: float64
+    description: Rainfall total from planting minus 30 days to planting minus one day; requires 30 returned
+      nonmissing daily rainfall records.
+    unit: mm
+  - name: preplanting_precip_total_30d_normal
+    data_type: float64
+    description: Mean of matching 1991–2020 windows for preplanting_precip_total_30d.
+    unit: mm
+  - name: preplanting_precip_total_30d_normal_1981_2010
+    data_type: float64
+    description: Mean of matching 1981–2010 windows for preplanting_precip_total_30d.
+    unit: mm
+  - name: preplanting_precip_total_30d_ref_n
+    data_type: uint8
+    description: Count of complete 1991–2020 windows for preplanting_precip_total_30d.
+  - name: preplanting_precip_total_30d_ref_n_1981_2010
+    data_type: uint8
+    description: Count of complete 1981–2010 windows for preplanting_precip_total_30d.
+  - name: preplanting_precip_total_30d_ref_pct
+    data_type: float64
+    description: Midrank percentile of preplanting_precip_total_30d against 1991–2020 windows on a scale of
+      0 to 100.
+  - name: preplanting_precip_total_30d_ref_pct_1981_2010
+    data_type: float64
+    description: Midrank percentile of preplanting_precip_total_30d against 1981–2010 windows on a scale of
+      0 to 100.
+  - name: season_dry_days_NDD
+    data_type: float64
+    description: Count of season days with rainfall below 1 mm, consecutive or isolated.
+    unit: days
+  - name: season_dry_days_NDD_normal
+    data_type: float64
+    description: Mean of matching 1991–2020 windows for season_dry_days_NDD.
+    unit: days
+  - name: season_dry_days_NDD_normal_1981_2010
+    data_type: float64
+    description: Mean of matching 1981–2010 windows for season_dry_days_NDD.
+    unit: days
+  - name: season_dry_days_NDD_ref_n
+    data_type: uint8
+    description: Count of complete 1991–2020 windows for season_dry_days_NDD.
+  - name: season_dry_days_NDD_ref_n_1981_2010
+    data_type: uint8
+    description: Count of complete 1981–2010 windows for season_dry_days_NDD.
+  - name: season_dry_days_NDD_ref_pct
+    data_type: float64
+    description: Midrank percentile of season_dry_days_NDD against 1991–2020 windows on a scale of 0 to 100.
+  - name: season_dry_days_NDD_ref_pct_1981_2010
+    data_type: float64
+    description: Midrank percentile of season_dry_days_NDD against 1981–2010 windows on a scale of 0 to 100.
+  - name: season_ea_kpa_mean
+    data_type: float64
+    description: Season mean of actual vapour pressure.
+    unit: kPa
+  - name: season_et0_mm_sum
+    data_type: float64
+    description: Season total of FAO-56 reference evapotranspiration.
+    unit: mm
+  - name: season_heat_days_NTx35
+    data_type: float64
+    description: Count of season days with maximum temperature at or above 35 degC.
+    unit: days
+  - name: season_heat_days_NTx35_normal
+    data_type: float64
+    description: Mean of matching 1991–2020 windows for season_heat_days_NTx35.
+    unit: days
+  - name: season_heat_days_NTx35_normal_1981_2010
+    data_type: float64
+    description: Mean of matching 1981–2010 windows for season_heat_days_NTx35.
+    unit: days
+  - name: season_heat_days_NTx35_ref_n
+    data_type: uint8
+    description: Count of complete 1991–2020 windows for season_heat_days_NTx35.
+  - name: season_heat_days_NTx35_ref_n_1981_2010
+    data_type: uint8
+    description: Count of complete 1981–2010 windows for season_heat_days_NTx35.
+  - name: season_heat_days_NTx35_ref_pct
+    data_type: float64
+    description: Midrank percentile of season_heat_days_NTx35 against 1991–2020 windows on a scale of 0 to 100.
+  - name: season_heat_days_NTx35_ref_pct_1981_2010
+    data_type: float64
+    description: Midrank percentile of season_heat_days_NTx35 against 1981–2010 windows on a scale of 0 to 100.
+  - name: season_heat_days_NTx40
+    data_type: float64
+    description: Count of season days with maximum temperature at or above 40 degC; included in NTx35.
+    unit: days
+  - name: season_heat_days_NTx40_normal
+    data_type: float64
+    description: Mean of matching 1991–2020 windows for season_heat_days_NTx40.
+    unit: days
+  - name: season_heat_days_NTx40_normal_1981_2010
+    data_type: float64
+    description: Mean of matching 1981–2010 windows for season_heat_days_NTx40.
+    unit: days
+  - name: season_heat_days_NTx40_ref_n
+    data_type: uint8
+    description: Count of complete 1991–2020 windows for season_heat_days_NTx40.
+  - name: season_heat_days_NTx40_ref_n_1981_2010
+    data_type: uint8
+    description: Count of complete 1981–2010 windows for season_heat_days_NTx40.
+  - name: season_heat_days_NTx40_ref_pct
+    data_type: float64
+    description: Midrank percentile of season_heat_days_NTx40 against 1991–2020 windows on a scale of 0 to 100.
+  - name: season_heat_days_NTx40_ref_pct_1981_2010
+    data_type: float64
+    description: Midrank percentile of season_heat_days_NTx40 against 1981–2010 windows on a scale of 0 to 100.
+  - name: season_max_dry_spell
+    data_type: float64
+    description: Length of longest detected spell of at least seven consecutive days below 1 mm rainfall per
+      day; zero when none qualifies.
+    unit: days
+  - name: season_max_dry_spell_normal
+    data_type: float64
+    description: Mean of matching 1991–2020 windows for season_max_dry_spell.
+    unit: days
+  - name: season_max_dry_spell_normal_1981_2010
+    data_type: float64
+    description: Mean of matching 1981–2010 windows for season_max_dry_spell.
+    unit: days
+  - name: season_max_dry_spell_ref_n
+    data_type: uint8
+    description: Count of complete 1991–2020 windows for season_max_dry_spell.
+  - name: season_max_dry_spell_ref_n_1981_2010
+    data_type: uint8
+    description: Count of complete 1981–2010 windows for season_max_dry_spell.
+  - name: season_max_dry_spell_ref_pct
+    data_type: float64
+    description: Midrank percentile of season_max_dry_spell against 1991–2020 windows on a scale of 0 to 100.
+  - name: season_max_dry_spell_ref_pct_1981_2010
+    data_type: float64
+    description: Midrank percentile of season_max_dry_spell against 1981–2010 windows on a scale of 0 to 100.
+  - name: season_precip_total
+    data_type: float64
+    description: Sum of rainfall from planting through harvest, inclusive.
+    unit: mm
+  - name: season_precip_total_normal
+    data_type: float64
+    description: Mean of matching 1991–2020 windows for season_precip_total.
+    unit: mm
+  - name: season_precip_total_normal_1981_2010
+    data_type: float64
+    description: Mean of matching 1981–2010 windows for season_precip_total.
+    unit: mm
+  - name: season_precip_total_ref_n
+    data_type: uint8
+    description: Count of complete 1991–2020 windows for season_precip_total.
+  - name: season_precip_total_ref_n_1981_2010
+    data_type: uint8
+    description: Count of complete 1981–2010 windows for season_precip_total.
+  - name: season_precip_total_ref_pct
+    data_type: float64
+    description: Midrank percentile of season_precip_total against 1991–2020 windows on a scale of 0 to 100.
+  - name: season_precip_total_ref_pct_1981_2010
+    data_type: float64
+    description: Midrank percentile of season_precip_total against 1981–2010 windows on a scale of 0 to 100.
+  - name: season_pressure_kpa_mean
+    data_type: float64
+    description: Season mean of surface pressure.
+    unit: kPa
+  - name: season_rainy_days
+    data_type: float64
+    description: Count of season days with rainfall at least 1 mm.
+    unit: days
+  - name: season_rainy_days_normal
+    data_type: float64
+    description: Mean of matching 1991–2020 windows for season_rainy_days.
+    unit: days
+  - name: season_rainy_days_normal_1981_2010
+    data_type: float64
+    description: Mean of matching 1981–2010 windows for season_rainy_days.
+    unit: days
+  - name: season_rainy_days_ref_n
+    data_type: uint8
+    description: Count of complete 1991–2020 windows for season_rainy_days.
+  - name: season_rainy_days_ref_n_1981_2010
+    data_type: uint8
+    description: Count of complete 1981–2010 windows for season_rainy_days.
+  - name: season_rainy_days_ref_pct
+    data_type: float64
+    description: Midrank percentile of season_rainy_days against 1991–2020 windows on a scale of 0 to 100.
+  - name: season_rainy_days_ref_pct_1981_2010
+    data_type: float64
+    description: Midrank percentile of season_rainy_days against 1981–2010 windows on a scale of 0 to 100.
+  - name: season_rh_pct_mean
+    data_type: float64
+    description: Season mean of relative humidity.
+    unit: '%'
+  - name: season_solar_mj_m2_sum
+    data_type: float64
+    description: Season total of incoming solar radiation.
+    unit: MJ m-2
+  - name: season_tavg_mean
+    data_type: float64
+    description: Season mean of the midpoint of daily maximum and minimum temperature.
+    unit: degC
+  - name: season_tavg_mean_normal
+    data_type: float64
+    description: Mean of matching 1991–2020 windows for season_tavg_mean.
+    unit: degC
+  - name: season_tavg_mean_normal_1981_2010
+    data_type: float64
+    description: Mean of matching 1981–2010 windows for season_tavg_mean.
+    unit: degC
+  - name: season_tavg_mean_ref_n
+    data_type: uint8
+    description: Count of complete 1991–2020 windows for season_tavg_mean.
+  - name: season_tavg_mean_ref_n_1981_2010
+    data_type: uint8
+    description: Count of complete 1981–2010 windows for season_tavg_mean.
+  - name: season_tavg_mean_ref_pct
+    data_type: float64
+    description: Midrank percentile of season_tavg_mean against 1991–2020 windows on a scale of 0 to 100.
+  - name: season_tavg_mean_ref_pct_1981_2010
+    data_type: float64
+    description: Midrank percentile of season_tavg_mean against 1981–2010 windows on a scale of 0 to 100.
+  - name: season_tmax_max
+    data_type: float64
+    description: Highest daily maximum temperature during the season.
+    unit: degC
+  - name: season_tmax_max_normal
+    data_type: float64
+    description: Mean of matching 1991–2020 windows for season_tmax_max.
+    unit: degC
+  - name: season_tmax_max_normal_1981_2010
+    data_type: float64
+    description: Mean of matching 1981–2010 windows for season_tmax_max.
+    unit: degC
+  - name: season_tmax_max_ref_n
+    data_type: uint8
+    description: Count of complete 1991–2020 windows for season_tmax_max.
+  - name: season_tmax_max_ref_n_1981_2010
+    data_type: uint8
+    description: Count of complete 1981–2010 windows for season_tmax_max.
+  - name: season_tmax_max_ref_pct
+    data_type: float64
+    description: Midrank percentile of season_tmax_max against 1991–2020 windows on a scale of 0 to 100.
+  - name: season_tmax_max_ref_pct_1981_2010
+    data_type: float64
+    description: Midrank percentile of season_tmax_max against 1981–2010 windows on a scale of 0 to 100.
+  - name: season_tmax_mean
+    data_type: float64
+    description: Season mean of daily maximum temperature.
+    unit: degC
+  - name: season_tmax_mean_normal
+    data_type: float64
+    description: Mean of matching 1991–2020 windows for season_tmax_mean.
+    unit: degC
+  - name: season_tmax_mean_normal_1981_2010
+    data_type: float64
+    description: Mean of matching 1981–2010 windows for season_tmax_mean.
+    unit: degC
+  - name: season_tmax_mean_ref_n
+    data_type: uint8
+    description: Count of complete 1991–2020 windows for season_tmax_mean.
+  - name: season_tmax_mean_ref_n_1981_2010
+    data_type: uint8
+    description: Count of complete 1981–2010 windows for season_tmax_mean.
+  - name: season_tmax_mean_ref_pct
+    data_type: float64
+    description: Midrank percentile of season_tmax_mean against 1991–2020 windows on a scale of 0 to 100.
+  - name: season_tmax_mean_ref_pct_1981_2010
+    data_type: float64
+    description: Midrank percentile of season_tmax_mean against 1981–2010 windows on a scale of 0 to 100.
+  - name: season_tmin_mean
+    data_type: float64
+    description: Season mean of daily minimum temperature.
+    unit: degC
+  - name: season_tmin_mean_normal
+    data_type: float64
+    description: Mean of matching 1991–2020 windows for season_tmin_mean.
+    unit: degC
+  - name: season_tmin_mean_normal_1981_2010
+    data_type: float64
+    description: Mean of matching 1981–2010 windows for season_tmin_mean.
+    unit: degC
+  - name: season_tmin_mean_ref_n
+    data_type: uint8
+    description: Count of complete 1991–2020 windows for season_tmin_mean.
+  - name: season_tmin_mean_ref_n_1981_2010
+    data_type: uint8
+    description: Count of complete 1981–2010 windows for season_tmin_mean.
+  - name: season_tmin_mean_ref_pct
+    data_type: float64
+    description: Midrank percentile of season_tmin_mean against 1991–2020 windows on a scale of 0 to 100.
+  - name: season_tmin_mean_ref_pct_1981_2010
+    data_type: float64
+    description: Midrank percentile of season_tmin_mean against 1981–2010 windows on a scale of 0 to 100.
+  - name: season_vpd_kpa_mean
+    data_type: float64
+    description: Season mean of vapour pressure deficit.
+    unit: kPa
+  - name: season_wind10_ms_mean
+    data_type: float64
+    description: Season mean of wind speed at 10 m.
+    unit: m s-1
+  - name: season_window_end
+    data_type: date
+    description: Last day of the linked trial window.
+  - name: season_window_start
+    data_type: date
+    description: First day of the linked trial window.
+  - name: site_id
+    data_type: int32
+    description: Zero-based coordinate key for this build. History partition number equals site_id modulo 128.
+  - name: site_season_id
+    data_type: string
+    description: Shared identifier for a site, crop and trial window.
+  - name: soil_SOC
+    data_type: float64
+    description: Soil organic carbon mass concentration.
+    unit: '%'
+  - name: source
+    data_type: string
+    description: Source archive, either era or carob.
+  - name: source_row
+    data_type: int32
+    description: One-based row in the pinned input, paired with source. Withheld for protected records.
+  - name: trial_id
+    data_type: string
+    description: Carob trial identifier within dataset. Missing throughout ERA.
+  - name: variable
+    data_type: string
+    description: Source agronomic variable where supplied.
+  - name: weather_status
+    data_type: string
+    description: Weather linkage result or reason for exclusion.
+  - name: wrsi_status
+    data_type: string
+    description: Reason for exclusion from water requirement satisfaction index calculations.
+  - name: yield
+    data_type: float64
+    description: Harvestable yield per hectare. Check harvest part, moisture basis and source unit before pooling.
+    unit: kg ha-1
+  - name: yield_part
+    data_type: string
+    description: Harvested plant part where identified.
+  - name: era_control_practice_names
+    description: Names aligned with the explicit control codes. Unresolved names remain blank.
+    data_type: array
+  - name: era_practice_codes_raw
+    description: Source practice coding before parsing.
+    data_type: string
+  - name: era_practice_names
+    description: Names aligned with ERA practice codes. B69 and b99 remain unresolved.
+    data_type: array
+  - name: wrsi_pct
+    description: Reserved for the water requirement satisfaction index. All values are missing in R7.
+    data_type: float64
+  - name: yield_raw
+    description: Original yield value where retained for unit conversion.
+    data_type: string
+  - name: yield_unit_raw
+    description: Reported yield unit before conversion. Retained for the Dryad mf42f correction from tonnes
+      to kilograms per hectare.
+    data_type: string
+  - name: uncertainty
+    description: Uncertainty recorded with the source observation.
+    data_type: float64
+  - name: era_irrigation_level_raw
+    description: Recorded ERA irrigation level.
+    data_type: string
+  - name: irrigated
+    description: Irrigation indicator where available.
+    data_type: boolean
+  - name: uri
+    data_type: string
+    description: ERA study DOI or source URL when available. For Carob, use dataset_id with the separate citation
+      lookup.
+  - name: reference
+    data_type: string
+    description: Source reference text. Verify publication identity and metadata before citing.
+  - name: privacy_row_id
+    data_type: string
+    description: Random key for a protected observation in this version only. Missing for other rows.
+- name: core-daily-weather
+  variables:
+  - name: date
+    data_type: date
+    description: Calendar date of the weather estimate.
+  - name: ea_kpa
+    data_type: float32
+    description: Mean actual vapour pressure.
+    unit: kPa
+  - name: et0_mm
+    data_type: float32
+    description: FAO-56 reference evapotranspiration.
+    unit: mm
+  - name: et0_qc
+    data_type: string
+    description: Reference evapotranspiration quality status.
+  - name: humidity_qc
+    data_type: string
+    description: Humidity quality status.
+  - name: latitude
+    data_type: float64
+    description: Trial latitude; positive north.
+    unit: degree
+  - name: longitude
+    data_type: float64
+    description: Trial longitude; positive east.
+    unit: degree
+  - name: pressure_kpa
+    data_type: float32
+    description: Mean surface pressure.
+    unit: kPa
+  - name: rain_mm
+    data_type: float32
+    description: CHIRPS v3 Daily RNL precipitation.
+    unit: mm
+  - name: rh_pct
+    data_type: float32
+    description: Mean relative humidity.
+    unit: '%'
+  - name: site_id
+    data_type: int64
+    description: Zero-based coordinate key for this build. History partition number equals site_id modulo 128.
+  - name: solar_mj_m2
+    data_type: float32
+    description: Daily incoming solar radiation.
+    unit: MJ m-2
+  - name: tmax_c
+    data_type: float32
+    description: Daily maximum air temperature from CHIRTS–ERA5.
+    unit: degC
+  - name: tmin_c
+    data_type: float32
+    description: Daily minimum air temperature from CHIRTS–ERA5.
+    unit: degC
+  - name: vpd_kpa
+    data_type: float32
+    description: Mean vapour pressure deficit.
+    unit: kPa
+  - name: wind10_ms
+    data_type: float32
+    description: Mean wind speed at 10 m.
+    unit: m s-1
+- name: core-daily-history
+  variables:
+  - name: date
+    data_type: date
+    description: Calendar date of the weather estimate.
+  - name: ea_kpa
+    data_type: float32
+    description: Mean actual vapour pressure.
+    unit: kPa
+  - name: et0_mm
+    data_type: float32
+    description: FAO-56 reference evapotranspiration.
+    unit: mm
+  - name: et0_qc
+    data_type: string
+    description: Reference evapotranspiration quality status.
+  - name: humidity_qc
+    data_type: string
+    description: Humidity quality status.
+  - name: latitude
+    data_type: float64
+    description: Trial latitude; positive north.
+    unit: degree
+  - name: longitude
+    data_type: float64
+    description: Trial longitude; positive east.
+    unit: degree
+  - name: pressure_kpa
+    data_type: float32
+    description: Mean surface pressure.
+    unit: kPa
+  - name: rain_mm
+    data_type: float32
+    description: CHIRPS v3 Daily RNL precipitation.
+    unit: mm
+  - name: rh_pct
+    data_type: float32
+    description: Mean relative humidity.
+    unit: '%'
+  - name: site_id
+    data_type: int64
+    description: Zero-based coordinate key for this build. History partition number equals site_id modulo 128.
+  - name: solar_mj_m2
+    data_type: float32
+    description: Daily incoming solar radiation.
+    unit: MJ m-2
+  - name: tmax_c
+    data_type: float32
+    description: Daily maximum air temperature from CHIRTS–ERA5.
+    unit: degC
+  - name: tmin_c
+    data_type: float32
+    description: Daily minimum air temperature from CHIRTS–ERA5.
+    unit: degC
+  - name: vpd_kpa
+    data_type: float32
+    description: Mean vapour pressure deficit.
+    unit: kPa
+  - name: wind10_ms
+    data_type: float32
+    description: Mean wind speed at 10 m.
+    unit: m s-1
+- name: nc-observations
+  variables:
+  - name: aridity_class
+    data_type: string
+    description: Aridity classification based on the site index.
+  - name: aridity_index
+    data_type: float64
+    description: Global Aridity Index v3 for 1970–2000.
+  - name: country
+    data_type: string
+    description: Reported country label for the observation.
+  - name: crop
+    data_type: string
+    description: Resolved product identity. Missing when mapping remains ambiguous.
+  - name: crop_raw
+    data_type: string
+    description: Original product label, including mixtures.
+  - name: dataset_id
+    data_type: string
+    description: Carob study identifier for matching terms.
+  - name: date
+    data_type: string
+    description: Source observation date where supplied.
+  - name: era_control_practice_codes
+    data_type: array
+    description: All values are null in this supplement. Inherited field from the common schema. ERA codes on
+      explicit control rows only.
+  - name: era_control_raw
+    data_type: string
+    description: All values are null in this supplement. Inherited field from the common schema. Source control
+      designation for within-study treatment comparisons.
+  - name: era_outcome_raw
+    data_type: string
+    description: All values are null in this supplement. Inherited field from the common schema. ERA outcome
+      label before harmonisation.
+  - name: era_practice_codes
+    data_type: array
+    description: All values are null in this supplement. Inherited field from the common schema. ERA practice
+      codes attached to the source row.
+  - name: era_soc_stock_mg_ha
+    data_type: float64
+    description: All values are null in this supplement. Inherited field from the common schema. ERA soil organic
+      carbon stock per hectare.
+    unit: Mg ha-1
+  - name: era_unit_raw
+    data_type: string
+    description: All values are null in this supplement. Inherited field from the common schema. Original case-sensitive
+      ERA outcome unit.
+  - name: era_value_raw
+    data_type: string
+    description: All values are null in this supplement. Inherited field from the common schema. Original ERA
+      outcome value. Interpret with era_outcome_raw and era_unit_raw.
+  - name: gdd_base_c
+    data_type: float64
+    description: Base temperature for the crop rule.
+    unit: degC
+  - name: gdd_c_days
+    data_type: float64
+    description: Growing degree days from a supported crop rule.
+    unit: degC d
+  - name: gdd_method
+    data_type: string
+    description: Crop-specific thermal time method from sources.json.
+  - name: gdd_upper_c
+    data_type: float64
+    description: Upper temperature for the crop rule.
+    unit: degC
+  - name: harvest_date
+    data_type: string
+    description: Reported harvest date as text. Precision varies by row. Preserve year, month, full date, blank
+      and null values. Never fill missing date components. Check weather_status before using a season.
+  - name: koppen_class
+    data_type: string
+    description: Köppen–Geiger climate subtype for 1991–2020.
+  - name: latitude
+    data_type: float64
+    description: Trial latitude; positive north.
+    unit: degree
+  - name: licence
+    data_type: string
+    description: Reported Carob study label only. Verify version and redistribution conditions.
+  - name: longitude
+    data_type: float64
+    description: Trial longitude; positive east.
+    unit: degree
+  - name: planting_date
+    data_type: string
+    description: Reported planting date as text. Precision varies by row. Preserve year, month, full date, blank
+      and null values. Never fill missing date components. Check weather_status before using a season.
+  - name: planting_date_raw
+    data_type: string
+    description: All values are null in this supplement. Inherited field from the common schema. Pre-screen
+      planting text decoded from the corrected ERA archive; original tokens and correction statuses remain in
+      the source date audit.
+  - name: preplanting_precip_total_30d
+    data_type: float64
+    description: Rainfall total from planting minus 30 days to planting minus one day; requires 30 returned
+      nonmissing daily rainfall records.
+    unit: mm
+  - name: preplanting_precip_total_30d_normal
+    data_type: float64
+    description: Mean of matching 1991–2020 windows for preplanting_precip_total_30d.
+    unit: mm
+  - name: preplanting_precip_total_30d_normal_1981_2010
+    data_type: float64
+    description: Mean of matching 1981–2010 windows for preplanting_precip_total_30d.
+    unit: mm
+  - name: preplanting_precip_total_30d_ref_n
+    data_type: uint8
+    description: Count of complete 1991–2020 windows for preplanting_precip_total_30d.
+  - name: preplanting_precip_total_30d_ref_n_1981_2010
+    data_type: uint8
+    description: Count of complete 1981–2010 windows for preplanting_precip_total_30d.
+  - name: preplanting_precip_total_30d_ref_pct
+    data_type: float64
+    description: Midrank percentile of preplanting_precip_total_30d against 1991–2020 windows on a scale of
+      0 to 100.
+  - name: preplanting_precip_total_30d_ref_pct_1981_2010
+    data_type: float64
+    description: Midrank percentile of preplanting_precip_total_30d against 1981–2010 windows on a scale of
+      0 to 100.
+  - name: season_dry_days_NDD
+    data_type: float64
+    description: Count of season days with rainfall below 1 mm, consecutive or isolated.
+    unit: days
+  - name: season_dry_days_NDD_normal
+    data_type: float64
+    description: Mean of matching 1991–2020 windows for season_dry_days_NDD.
+    unit: days
+  - name: season_dry_days_NDD_normal_1981_2010
+    data_type: float64
+    description: Mean of matching 1981–2010 windows for season_dry_days_NDD.
+    unit: days
+  - name: season_dry_days_NDD_ref_n
+    data_type: uint8
+    description: Count of complete 1991–2020 windows for season_dry_days_NDD.
+  - name: season_dry_days_NDD_ref_n_1981_2010
+    data_type: uint8
+    description: Count of complete 1981–2010 windows for season_dry_days_NDD.
+  - name: season_dry_days_NDD_ref_pct
+    data_type: float64
+    description: Midrank percentile of season_dry_days_NDD against 1991–2020 windows on a scale of 0 to 100.
+  - name: season_dry_days_NDD_ref_pct_1981_2010
+    data_type: float64
+    description: Midrank percentile of season_dry_days_NDD against 1981–2010 windows on a scale of 0 to 100.
+  - name: season_ea_kpa_mean
+    data_type: float64
+    description: Season mean of actual vapour pressure.
+    unit: kPa
+  - name: season_et0_mm_sum
+    data_type: float64
+    description: Season total of FAO-56 reference evapotranspiration.
+    unit: mm
+  - name: season_heat_days_NTx35
+    data_type: float64
+    description: Count of season days with maximum temperature at or above 35 degC.
+    unit: days
+  - name: season_heat_days_NTx35_normal
+    data_type: float64
+    description: Mean of matching 1991–2020 windows for season_heat_days_NTx35.
+    unit: days
+  - name: season_heat_days_NTx35_normal_1981_2010
+    data_type: float64
+    description: Mean of matching 1981–2010 windows for season_heat_days_NTx35.
+    unit: days
+  - name: season_heat_days_NTx35_ref_n
+    data_type: uint8
+    description: Count of complete 1991–2020 windows for season_heat_days_NTx35.
+  - name: season_heat_days_NTx35_ref_n_1981_2010
+    data_type: uint8
+    description: Count of complete 1981–2010 windows for season_heat_days_NTx35.
+  - name: season_heat_days_NTx35_ref_pct
+    data_type: float64
+    description: Midrank percentile of season_heat_days_NTx35 against 1991–2020 windows on a scale of 0 to 100.
+  - name: season_heat_days_NTx35_ref_pct_1981_2010
+    data_type: float64
+    description: Midrank percentile of season_heat_days_NTx35 against 1981–2010 windows on a scale of 0 to 100.
+  - name: season_heat_days_NTx40
+    data_type: float64
+    description: Count of season days with maximum temperature at or above 40 degC; included in NTx35.
+    unit: days
+  - name: season_heat_days_NTx40_normal
+    data_type: float64
+    description: Mean of matching 1991–2020 windows for season_heat_days_NTx40.
+    unit: days
+  - name: season_heat_days_NTx40_normal_1981_2010
+    data_type: float64
+    description: Mean of matching 1981–2010 windows for season_heat_days_NTx40.
+    unit: days
+  - name: season_heat_days_NTx40_ref_n
+    data_type: uint8
+    description: Count of complete 1991–2020 windows for season_heat_days_NTx40.
+  - name: season_heat_days_NTx40_ref_n_1981_2010
+    data_type: uint8
+    description: Count of complete 1981–2010 windows for season_heat_days_NTx40.
+  - name: season_heat_days_NTx40_ref_pct
+    data_type: float64
+    description: Midrank percentile of season_heat_days_NTx40 against 1991–2020 windows on a scale of 0 to 100.
+  - name: season_heat_days_NTx40_ref_pct_1981_2010
+    data_type: float64
+    description: Midrank percentile of season_heat_days_NTx40 against 1981–2010 windows on a scale of 0 to 100.
+  - name: season_max_dry_spell
+    data_type: float64
+    description: Length of longest detected spell of at least seven consecutive days below 1 mm rainfall per
+      day; zero when none qualifies.
+    unit: days
+  - name: season_max_dry_spell_normal
+    data_type: float64
+    description: Mean of matching 1991–2020 windows for season_max_dry_spell.
+    unit: days
+  - name: season_max_dry_spell_normal_1981_2010
+    data_type: float64
+    description: Mean of matching 1981–2010 windows for season_max_dry_spell.
+    unit: days
+  - name: season_max_dry_spell_ref_n
+    data_type: uint8
+    description: Count of complete 1991–2020 windows for season_max_dry_spell.
+  - name: season_max_dry_spell_ref_n_1981_2010
+    data_type: uint8
+    description: Count of complete 1981–2010 windows for season_max_dry_spell.
+  - name: season_max_dry_spell_ref_pct
+    data_type: float64
+    description: Midrank percentile of season_max_dry_spell against 1991–2020 windows on a scale of 0 to 100.
+  - name: season_max_dry_spell_ref_pct_1981_2010
+    data_type: float64
+    description: Midrank percentile of season_max_dry_spell against 1981–2010 windows on a scale of 0 to 100.
+  - name: season_precip_total
+    data_type: float64
+    description: Sum of rainfall from planting through harvest, inclusive.
+    unit: mm
+  - name: season_precip_total_normal
+    data_type: float64
+    description: Mean of matching 1991–2020 windows for season_precip_total.
+    unit: mm
+  - name: season_precip_total_normal_1981_2010
+    data_type: float64
+    description: Mean of matching 1981–2010 windows for season_precip_total.
+    unit: mm
+  - name: season_precip_total_ref_n
+    data_type: uint8
+    description: Count of complete 1991–2020 windows for season_precip_total.
+  - name: season_precip_total_ref_n_1981_2010
+    data_type: uint8
+    description: Count of complete 1981–2010 windows for season_precip_total.
+  - name: season_precip_total_ref_pct
+    data_type: float64
+    description: Midrank percentile of season_precip_total against 1991–2020 windows on a scale of 0 to 100.
+  - name: season_precip_total_ref_pct_1981_2010
+    data_type: float64
+    description: Midrank percentile of season_precip_total against 1981–2010 windows on a scale of 0 to 100.
+  - name: season_pressure_kpa_mean
+    data_type: float64
+    description: Season mean of surface pressure.
+    unit: kPa
+  - name: season_rainy_days
+    data_type: float64
+    description: Count of season days with rainfall at least 1 mm.
+    unit: days
+  - name: season_rainy_days_normal
+    data_type: float64
+    description: Mean of matching 1991–2020 windows for season_rainy_days.
+    unit: days
+  - name: season_rainy_days_normal_1981_2010
+    data_type: float64
+    description: Mean of matching 1981–2010 windows for season_rainy_days.
+    unit: days
+  - name: season_rainy_days_ref_n
+    data_type: uint8
+    description: Count of complete 1991–2020 windows for season_rainy_days.
+  - name: season_rainy_days_ref_n_1981_2010
+    data_type: uint8
+    description: Count of complete 1981–2010 windows for season_rainy_days.
+  - name: season_rainy_days_ref_pct
+    data_type: float64
+    description: Midrank percentile of season_rainy_days against 1991–2020 windows on a scale of 0 to 100.
+  - name: season_rainy_days_ref_pct_1981_2010
+    data_type: float64
+    description: Midrank percentile of season_rainy_days against 1981–2010 windows on a scale of 0 to 100.
+  - name: season_rh_pct_mean
+    data_type: float64
+    description: Season mean of relative humidity.
+    unit: '%'
+  - name: season_solar_mj_m2_sum
+    data_type: float64
+    description: Season total of incoming solar radiation.
+    unit: MJ m-2
+  - name: season_tavg_mean
+    data_type: float64
+    description: Season mean of the midpoint of daily maximum and minimum temperature.
+    unit: degC
+  - name: season_tavg_mean_normal
+    data_type: float64
+    description: Mean of matching 1991–2020 windows for season_tavg_mean.
+    unit: degC
+  - name: season_tavg_mean_normal_1981_2010
+    data_type: float64
+    description: Mean of matching 1981–2010 windows for season_tavg_mean.
+    unit: degC
+  - name: season_tavg_mean_ref_n
+    data_type: uint8
+    description: Count of complete 1991–2020 windows for season_tavg_mean.
+  - name: season_tavg_mean_ref_n_1981_2010
+    data_type: uint8
+    description: Count of complete 1981–2010 windows for season_tavg_mean.
+  - name: season_tavg_mean_ref_pct
+    data_type: float64
+    description: Midrank percentile of season_tavg_mean against 1991–2020 windows on a scale of 0 to 100.
+  - name: season_tavg_mean_ref_pct_1981_2010
+    data_type: float64
+    description: Midrank percentile of season_tavg_mean against 1981–2010 windows on a scale of 0 to 100.
+  - name: season_tmax_max
+    data_type: float64
+    description: Highest daily maximum temperature during the season.
+    unit: degC
+  - name: season_tmax_max_normal
+    data_type: float64
+    description: Mean of matching 1991–2020 windows for season_tmax_max.
+    unit: degC
+  - name: season_tmax_max_normal_1981_2010
+    data_type: float64
+    description: Mean of matching 1981–2010 windows for season_tmax_max.
+    unit: degC
+  - name: season_tmax_max_ref_n
+    data_type: uint8
+    description: Count of complete 1991–2020 windows for season_tmax_max.
+  - name: season_tmax_max_ref_n_1981_2010
+    data_type: uint8
+    description: Count of complete 1981–2010 windows for season_tmax_max.
+  - name: season_tmax_max_ref_pct
+    data_type: float64
+    description: Midrank percentile of season_tmax_max against 1991–2020 windows on a scale of 0 to 100.
+  - name: season_tmax_max_ref_pct_1981_2010
+    data_type: float64
+    description: Midrank percentile of season_tmax_max against 1981–2010 windows on a scale of 0 to 100.
+  - name: season_tmax_mean
+    data_type: float64
+    description: Season mean of daily maximum temperature.
+    unit: degC
+  - name: season_tmax_mean_normal
+    data_type: float64
+    description: Mean of matching 1991–2020 windows for season_tmax_mean.
+    unit: degC
+  - name: season_tmax_mean_normal_1981_2010
+    data_type: float64
+    description: Mean of matching 1981–2010 windows for season_tmax_mean.
+    unit: degC
+  - name: season_tmax_mean_ref_n
+    data_type: uint8
+    description: Count of complete 1991–2020 windows for season_tmax_mean.
+  - name: season_tmax_mean_ref_n_1981_2010
+    data_type: uint8
+    description: Count of complete 1981–2010 windows for season_tmax_mean.
+  - name: season_tmax_mean_ref_pct
+    data_type: float64
+    description: Midrank percentile of season_tmax_mean against 1991–2020 windows on a scale of 0 to 100.
+  - name: season_tmax_mean_ref_pct_1981_2010
+    data_type: float64
+    description: Midrank percentile of season_tmax_mean against 1981–2010 windows on a scale of 0 to 100.
+  - name: season_tmin_mean
+    data_type: float64
+    description: Season mean of daily minimum temperature.
+    unit: degC
+  - name: season_tmin_mean_normal
+    data_type: float64
+    description: Mean of matching 1991–2020 windows for season_tmin_mean.
+    unit: degC
+  - name: season_tmin_mean_normal_1981_2010
+    data_type: float64
+    description: Mean of matching 1981–2010 windows for season_tmin_mean.
+    unit: degC
+  - name: season_tmin_mean_ref_n
+    data_type: uint8
+    description: Count of complete 1991–2020 windows for season_tmin_mean.
+  - name: season_tmin_mean_ref_n_1981_2010
+    data_type: uint8
+    description: Count of complete 1981–2010 windows for season_tmin_mean.
+  - name: season_tmin_mean_ref_pct
+    data_type: float64
+    description: Midrank percentile of season_tmin_mean against 1991–2020 windows on a scale of 0 to 100.
+  - name: season_tmin_mean_ref_pct_1981_2010
+    data_type: float64
+    description: Midrank percentile of season_tmin_mean against 1981–2010 windows on a scale of 0 to 100.
+  - name: season_vpd_kpa_mean
+    data_type: float64
+    description: Season mean of vapour pressure deficit.
+    unit: kPa
+  - name: season_wind10_ms_mean
+    data_type: float64
+    description: Season mean of wind speed at 10 m.
+    unit: m s-1
+  - name: season_window_end
+    data_type: date
+    description: Last day of the linked trial window.
+  - name: season_window_start
+    data_type: date
+    description: First day of the linked trial window.
+  - name: site_id
+    data_type: int32
+    description: Sparse parent site key. Filter site-history.parquet by this identifier.
+  - name: site_season_id
+    data_type: string
+    description: Shared identifier for a site, crop and trial window.
+  - name: soil_SOC
+    data_type: float64
+    description: Soil organic carbon mass concentration.
+    unit: '%'
+  - name: source
+    data_type: string
+    description: Carob only.
+  - name: source_row
+    data_type: int32
+    description: Original one-based Carob row number.
+  - name: trial_id
+    data_type: string
+    description: Carob trial identifier within dataset.
+  - name: variable
+    data_type: string
+    description: All values are null in this supplement. Inherited field from the common schema. Source agronomic
+      variable where supplied.
+  - name: weather_status
+    data_type: string
+    description: Weather linkage result or reason for exclusion.
+  - name: wrsi_status
+    data_type: string
+    description: Reason for exclusion from water requirement satisfaction index calculations.
+  - name: yield
+    data_type: float64
+    description: Harvestable yield per hectare. Check harvest part, moisture basis and source unit before pooling.
+    unit: kg ha-1
+  - name: yield_part
+    data_type: string
+    description: Harvested plant part where identified.
+  - name: era_control_practice_names
+    description: All values are null in this supplement. Inherited field from the common schema. Names aligned
+      with the explicit control codes. Unresolved names remain blank.
+    data_type: array
+  - name: era_practice_codes_raw
+    description: All values are null in this supplement. Inherited field from the common schema. Source practice
+      coding before parsing.
+    data_type: string
+  - name: era_practice_names
+    description: All values are null in this supplement. Inherited field from the common schema. Names aligned
+      with ERA practice codes.
+    data_type: array
+  - name: wrsi_pct
+    description: All values are null in this supplement. Inherited field from the common schema. Reserved for
+      the water requirement satisfaction index. All values are missing in R7.
+    data_type: float64
+  - name: yield_raw
+    description: All values are null in this supplement. Inherited field from the common schema. Original yield
+      value where retained for unit conversion.
+    data_type: string
+  - name: yield_unit_raw
+    description: All values are null in this supplement. Inherited field from the common schema. Reported yield
+      unit before conversion.
+    data_type: string
+  - name: uncertainty
+    description: All values are null in this supplement. Inherited field from the common schema. Uncertainty
+      recorded with the source observation.
+    data_type: float64
+  - name: era_irrigation_level_raw
+    description: All values are null in this supplement. Inherited field from the common schema. Recorded ERA
+      irrigation level.
+    data_type: string
+  - name: irrigated
+    description: Irrigation indicator where available.
+    data_type: boolean
+  - name: uri
+    data_type: string
+    description: All values are null in this supplement. Join source and dataset_id to source-licences.csv for
+      study references.
+  - name: reference
+    data_type: string
+    description: All values are null in this supplement. Join source and dataset_id to source-licences.csv for
+      study references.
+- name: nc-daily-weather
+  variables:
+  - name: date
+    data_type: date
+    description: Calendar date of the weather estimate.
+  - name: ea_kpa
+    data_type: float32
+    description: Mean actual vapour pressure.
+    unit: kPa
+  - name: et0_mm
+    data_type: float32
+    description: FAO-56 reference evapotranspiration.
+    unit: mm
+  - name: et0_qc
+    data_type: string
+    description: Reference evapotranspiration quality status.
+  - name: humidity_qc
+    data_type: string
+    description: Humidity quality status.
+  - name: latitude
+    data_type: float64
+    description: Trial latitude; positive north.
+    unit: degree
+  - name: longitude
+    data_type: float64
+    description: Trial longitude; positive east.
+    unit: degree
+  - name: pressure_kpa
+    data_type: float32
+    description: Mean surface pressure.
+    unit: kPa
+  - name: rain_mm
+    data_type: float32
+    description: CHIRPS v3 Daily RNL precipitation.
+    unit: mm
+  - name: rh_pct
+    data_type: float32
+    description: Mean relative humidity.
+    unit: '%'
+  - name: site_id
+    data_type: int64
+    description: Sparse parent site key. Filter site-history.parquet by this identifier.
+  - name: solar_mj_m2
+    data_type: float32
+    description: Daily incoming solar radiation.
+    unit: MJ m-2
+  - name: tmax_c
+    data_type: float32
+    description: Daily maximum air temperature from CHIRTS–ERA5.
+    unit: degC
+  - name: tmin_c
+    data_type: float32
+    description: Daily minimum air temperature from CHIRTS–ERA5.
+    unit: degC
+  - name: vpd_kpa
+    data_type: float32
+    description: Mean vapour pressure deficit.
+    unit: kPa
+  - name: wind10_ms
+    data_type: float32
+    description: Mean wind speed at 10 m.
+    unit: m s-1
+- name: nc-daily-history
+  variables:
+  - name: date
+    data_type: date
+    description: Calendar date of the weather estimate.
+  - name: ea_kpa
+    data_type: float32
+    description: Mean actual vapour pressure.
+    unit: kPa
+  - name: et0_mm
+    data_type: float32
+    description: FAO-56 reference evapotranspiration.
+    unit: mm
+  - name: et0_qc
+    data_type: string
+    description: Reference evapotranspiration quality status.
+  - name: humidity_qc
+    data_type: string
+    description: Humidity quality status.
+  - name: latitude
+    data_type: float64
+    description: Trial latitude; positive north.
+    unit: degree
+  - name: longitude
+    data_type: float64
+    description: Trial longitude; positive east.
+    unit: degree
+  - name: pressure_kpa
+    data_type: float32
+    description: Mean surface pressure.
+    unit: kPa
+  - name: rain_mm
+    data_type: float32
+    description: CHIRPS v3 Daily RNL precipitation.
+    unit: mm
+  - name: rh_pct
+    data_type: float32
+    description: Mean relative humidity.
+    unit: '%'
+  - name: site_id
+    data_type: int64
+    description: Sparse parent site key. Filter site-history.parquet by this identifier.
+  - name: solar_mj_m2
+    data_type: float32
+    description: Daily incoming solar radiation.
+    unit: MJ m-2
+  - name: tmax_c
+    data_type: float32
+    description: Daily maximum air temperature from CHIRTS–ERA5.
+    unit: degC
+  - name: tmin_c
+    data_type: float32
+    description: Daily minimum air temperature from CHIRTS–ERA5.
+    unit: degC
+  - name: vpd_kpa
+    data_type: float32
+    description: Mean vapour pressure deficit.
+    unit: kPa
+  - name: wind10_ms
+    data_type: float32
+    description: Mean wind speed at 10 m.
+    unit: m s-1
 data:
-  - name: era-carob-climate.parquet
-    description:
-      Primary user download. Harmonised agronomic observations and eleven weather features; retain
-      embedded era_carob provenance. 357,270 rows × 362 columns. Selected agronomic discovery fields plus
-      all eleven weather fields are listed here. Linked agronomic dictionary describes the remaining fields.
-      Pair source and source_row for build-local identity.
-    structures:
-      - observations
-    media_type: application/vnd.apache.parquet
-    file_size: 9724112
-    checksum: sha256:065c91e42f3aaf5dcd3606f674f31914f3568776076ca2664130372659f09501
-    locations:
-      - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob/resolve/131821c7db9f474a36194bb24a6392670be2ecbf/era-carob-climate.parquet
-        title: Original Parquet file
-  - name: climate.parquet
-    description:
-      Production long climate linkage input; retain for provider, grid, window and source-row
-      provenance. 1,042,344 long rows × 13 columns; one finite feature per observation and variable.
-    structures:
-      - climate-linkage
-    media_type: application/vnd.apache.parquet
-    file_size: 1763432
-    checksum: sha256:75c1b7d6463ed9628480843efa758c8c9c49a181ea78a8bb9b1388f160111b96
-    locations:
-      - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob/resolve/131821c7db9f474a36194bb24a6392670be2ecbf/climate.parquet
-        title: Original Parquet file
-  - name: era-carob-daily.parquet
-    description:
-      Daily weather companion paired to the observation SHA-256 in its schema metadata. 695,282
-      unique site-days × 6 columns, at 2,097 sites. Pair latitude, longitude and date. Covers linked trial
-      windows only, 1981-01-30 through 2025-01-24; gaps between windows may have no rows.
-    structures:
-      - daily-weather
-    media_type: application/vnd.apache.parquet
-    file_size: 7214677
-    checksum: sha256:a33cd7232f0af7f0ae9431339f3342b578369ab24a14b1f5d5e7449fee4d1837
-    locations:
-      - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob/resolve/131821c7db9f474a36194bb24a6392670be2ecbf/era-carob-daily.parquet
-        title: Original Parquet file
-  - name: era-carob-history.parquet
-    description:
-      "Daily histories for baseline calculations: 208,212,758 site-days × 6 columns across 7,501
-      valid observation coordinates. Exactly 842,730,299 bytes. Weather is float32; coordinates remain float64.
-      Use the supplied history guide and completeness rules."
-    structures:
-      - daily-history
-    media_type: application/vnd.apache.parquet
-    file_size: 842730299
-    checksum: sha256:fba7e39fe47bcf9c73285830cc7f4f369b9e45394be628548e9ba9e19b50d6ad
-    locations:
-      - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob/resolve/131821c7db9f474a36194bb24a6392670be2ecbf/era-carob-history.parquet
-        title: Original Parquet file
-note:
-  This snapshot preserves provider gaps as nulls. History weather uses float32 and coordinates use
-  float64. Complete 1991–2020 baselines require all 10,958 days for each variable. Source-specific licences
-  and citations apply. See carob-source-terms.json and the weather provider notices in the dataset card.
-  Combined-deposit licence, accountable licensor and final citation remain pending. Metadata maintainers
-  were confirmed by Peter Steward on 12 December 2026.
+- name: core-observations
+  description: Core. Use privacy_row_id for the 4,641 protected rows and (source, source_row) elsewhere in this
+    version. Select the needed subset of 456 fields. 332,241 rows. Use asset-rights.csv, source-licences.csv,
+    REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-observations
+  media_type: application/vnd.apache.parquet
+  file_size: 12073384
+  checksum: sha256:2f1d1ab18cd6a6fd558322e77b1698c8cbbdba0a6a57e383cb86badd65e96681
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/era-carob-climate.parquet
+- name: core-trial-days
+  description: Core. Unique days for eligible windows, including the 30 days before planting. 691,993 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-weather
+  media_type: application/vnd.apache.parquet
+  file_size: 12214537
+  checksum: sha256:8e73eba1e402aa91172ae1c856b19084d09a5faa6d522d8cff7a6698b8fae31d
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/era-carob-daily.parquet
+- name: core-history-part-000
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25247851
+  checksum: sha256:97e282d570d9af46f006a2fc2ca35fe262d30123a8d8f9899307894bad57c8f4
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-000.parquet
+- name: core-history-part-001
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 936,852 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24408174
+  checksum: sha256:c0f12de66efcaa149f7d23fbb394fd6fc0258946b17712a7ba9cb6e198c24309
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-001.parquet
+- name: core-history-part-002
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25246100
+  checksum: sha256:e9a7102bb6bbff4faf4e5b0111e774d144406a6a6dc0a474ed26f3a4194c7574
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-002.parquet
+- name: core-history-part-003
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25259003
+  checksum: sha256:c84f66bdba9ee114f2f99e5abeec6fdda6f7f55361e9a5a7baae497db6b90ccf
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-003.parquet
+- name: core-history-part-004
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25120798
+  checksum: sha256:93691a70798302a58327750546817321598ef7a49156900a747d5e27b180e0f7
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-004.parquet
+- name: core-history-part-005
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25215318
+  checksum: sha256:3243335ee7ddb23e133069d7edcd95b9484cb932ab2668573cbb8da7e866d12b
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-005.parquet
+- name: core-history-part-006
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25228421
+  checksum: sha256:d269cefde35dbda62256af98f07f56992d3383c1326e955fd0304f0b9aef18a3
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-006.parquet
+- name: core-history-part-007
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25226965
+  checksum: sha256:c97b3831e9da2bf93659930547cdaeb20c0a4c506a7b55c4091d35c1905ce8f2
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-007.parquet
+- name: core-history-part-008
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25215546
+  checksum: sha256:08731caf48a7b76607d205723236ade188f197f02d0c428b35e6ef2b6976cf63
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-008.parquet
+- name: core-history-part-009
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 936,852 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24551270
+  checksum: sha256:0f9ab63528ede0cde5a0f172f98a42dc38207fffb34a0209039a75da035c4c1b
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-009.parquet
+- name: core-history-part-010
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 936,852 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24730820
+  checksum: sha256:8b5cedb5c449ba9998535e7e4ffc4394264b5fdded4951304737415807cae5e5
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-010.parquet
+- name: core-history-part-011
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25175347
+  checksum: sha256:267f404e38f75f6c6aae9a2fc2d36ff296bd6639d3c5824a923c0d61dde4fb04
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-011.parquet
+- name: core-history-part-012
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25564923
+  checksum: sha256:db49d170cf45a8b2f03790936a12977f0000416b9a9bfcb39522a9cf63a9226f
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-012.parquet
+- name: core-history-part-013
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25710807
+  checksum: sha256:803a1e2a224f7ba2eb3d2471273cfc6c00ed74d228b496db182b4f96b8129cd3
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-013.parquet
+- name: core-history-part-014
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25274841
+  checksum: sha256:0cbfdf60f551c41f3ad79315726b315481aec6be6ee0c73539dd9e3af0edb186
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-014.parquet
+- name: core-history-part-015
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25291424
+  checksum: sha256:96597b2d2cd46796c0baaec9592c8b746f648f0550339bb8eb78cb96d314b9dc
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-015.parquet
+- name: core-history-part-016
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25645961
+  checksum: sha256:9d68286944b2bbb0e6f685c8f37a94d37edc01dfa72d05fae59f020f8bce40a3
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-016.parquet
+- name: core-history-part-017
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25343384
+  checksum: sha256:c25daba71da958302a0fb741ce9dc0bb5a4de5f671474591304a00496be0707c
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-017.parquet
+- name: core-history-part-018
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25623642
+  checksum: sha256:765be063be2b9cb5cdff85fe43b2d77b9b373588c185a28b0e82827d50abfde6
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-018.parquet
+- name: core-history-part-019
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25649380
+  checksum: sha256:db167948e375568015620771a3d8d4f49083c4e3babab91d92fa98c95aa09517
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-019.parquet
+- name: core-history-part-020
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25600995
+  checksum: sha256:27da9a49b3bf3612c44a0b9344bbe03b2578ee29b2f9ed8cbd14b3e881d6d848
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-020.parquet
+- name: core-history-part-021
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25719571
+  checksum: sha256:d90dbf4c02f30f71efe21b22ac42485da6ec753c872503dc9c66c7a748afd6f7
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-021.parquet
+- name: core-history-part-022
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25590850
+  checksum: sha256:1c7e6abcf77f32cffeb3b1049ba477f317f5029b3d96556a5840276cde87369e
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-022.parquet
+- name: core-history-part-023
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25648804
+  checksum: sha256:32a1aae4c207485e921c1faceb46825e9a6464a0268bcc10317e90492c4f1216
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-023.parquet
+- name: core-history-part-024
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25209219
+  checksum: sha256:781166822b9e742de40762affbd2ad7e2ac3db3c3bc51585667ecb6933b7ffeb
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-024.parquet
+- name: core-history-part-025
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25283832
+  checksum: sha256:51304bbb81bcd94b9d35445bd664b5e0db7f22399f514ef9b0670f4869386f88
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-025.parquet
+- name: core-history-part-026
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25814239
+  checksum: sha256:14682b8ac651496a418bc96ecda0f6bdeab8890de7ae4950f24d647333acd273
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-026.parquet
+- name: core-history-part-027
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25299481
+  checksum: sha256:e4cac56e2982cd02bba744cc49df9bd2bbd3c07a7c683029faefd7f2d1362dbe
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-027.parquet
+- name: core-history-part-028
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25694665
+  checksum: sha256:9747f6d1e30117f4bfa5dec494e76daf442c89e5ec9bcfdad6fd7b43f5b17759
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-028.parquet
+- name: core-history-part-029
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 936,852 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24515010
+  checksum: sha256:4c4aaa8c601de4687327f1da57f449cfc2af29a7b5b68cad2d667ddd15f833d4
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-029.parquet
+- name: core-history-part-030
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25316279
+  checksum: sha256:5a8f7195dfeea24bf0ba0b995f2bc71a36f2d6325aedf4060ba133a0c527f437
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-030.parquet
+- name: core-history-part-031
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25732731
+  checksum: sha256:f06feb4292f572fb31b276505c9dba6cbebd0fd2bf980a818d1858a9728b4fd9
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-031.parquet
+- name: core-history-part-032
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 936,852 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24827756
+  checksum: sha256:ca75b437d744157b4a2734e2de557c9f220b092874c56e89648728165e503d09
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-032.parquet
+- name: core-history-part-033
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25696263
+  checksum: sha256:f1b2c23f37864e1f473bd9097c4cb9a2fdcd39299604c4cbb5e1682806398e2d
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-033.parquet
+- name: core-history-part-034
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25650791
+  checksum: sha256:00e03357ebba1d3750569ce237481f6c803c67399973f00f346304f08d7d9c94
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-034.parquet
+- name: core-history-part-035
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25163668
+  checksum: sha256:f760ace24ae0e540859afe6e315ea0a31361b8f7a75f4ad3ecf0406eb05ba728
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-035.parquet
+- name: core-history-part-036
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 936,852 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24729397
+  checksum: sha256:c7a64e313d4a88c4e2cbb9153896e84e56b9da6364fd609126e4207786cc6434
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-036.parquet
+- name: core-history-part-037
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25716713
+  checksum: sha256:0351241a58cb682fe3367b411fb9aacf92286ebbdd09b2fca713315f1a6cfaed
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-037.parquet
+- name: core-history-part-038
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25179807
+  checksum: sha256:0e650e2ff31f991724fc868cf4e1460cd64885e25a90d41442da425518477740
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-038.parquet
+- name: core-history-part-039
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25677581
+  checksum: sha256:6cd0365d783ab91c65b9414f74be25b18005a860eab14a67623ea2b6bea39790
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-039.parquet
+- name: core-history-part-040
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25357874
+  checksum: sha256:562c94e09c7001746661362e80974f40223371e911f5e56e46de2b9980c38437
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-040.parquet
+- name: core-history-part-041
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25212585
+  checksum: sha256:975fb909a3bd5fbeff799e16606bbaaa49eb3999d2f081f5f8e8f8dc3d9460a3
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-041.parquet
+- name: core-history-part-042
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25677303
+  checksum: sha256:4bb99a6ab1d3b200bd5d63460231bc2eff28f2a6cc720997e61565e4e164a5cc
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-042.parquet
+- name: core-history-part-043
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25339453
+  checksum: sha256:c0a47c1fac49d3b8dfccd8b6cdf151e2a4f28a96e036628e3e2ad4d8c7925b40
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-043.parquet
+- name: core-history-part-044
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25241791
+  checksum: sha256:1fdda6a0c59e752d80ef10b66228fce3a80a7c301a54cf3c63c0a484111aed3b
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-044.parquet
+- name: core-history-part-045
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25725452
+  checksum: sha256:5241d1942ba04772d25c18f6889a050900fc599d927654900683910fe83efe95
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-045.parquet
+- name: core-history-part-046
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25662908
+  checksum: sha256:447079440ba29154e79512f55bc06d0657e8d3eb54225d0501466d13cf1f46c6
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-046.parquet
+- name: core-history-part-047
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25870679
+  checksum: sha256:dfba357a25a663a3280563ecb7cc64684b971b1c3e38769cf21dd492e01f29d0
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-047.parquet
+- name: core-history-part-048
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24873806
+  checksum: sha256:e11640623756d1feffbc7a8d5e1bd5d5dfea636f13616a1465e613dfdf70c673
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-048.parquet
+- name: core-history-part-049
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25303972
+  checksum: sha256:e7db09b9dcc3068e52f768a71f52ccecc99a5d90d781fa9a194b64e9e7787eb2
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-049.parquet
+- name: core-history-part-050
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25338749
+  checksum: sha256:503229d044ab23546db24209a1e554cc4fca284c8f81d5038b906f3ee9644fa7
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-050.parquet
+- name: core-history-part-051
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 936,852 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24794001
+  checksum: sha256:a0ead98b0492a64869aec8d4835da1ff805fe00a213e387b3f0efb48ae1e1947
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-051.parquet
+- name: core-history-part-052
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25436362
+  checksum: sha256:ebeaea328b58125617c2f2087b7b4734cd9bc4c9d5c1c135f4417bbffe43304a
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-052.parquet
+- name: core-history-part-053
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25725564
+  checksum: sha256:5dab5dba4512619adb55914378aed63840256bd750c4fc4e90b0880bb44c51c3
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-053.parquet
+- name: core-history-part-054
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25231557
+  checksum: sha256:278f85490e7de65efa490992ea8386aa543487fc8d1b87b21031a1f78bd1749e
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-054.parquet
+- name: core-history-part-055
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25667541
+  checksum: sha256:569305d429b87dc73362ab793ef5dd9abf2ec432f1e246c2fbbb9b3f1534391f
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-055.parquet
+- name: core-history-part-056
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25170175
+  checksum: sha256:ce50abcc954a1bd50d4941c6061a8420ef4ba3ebdec491be3f6ce7108370f8f3
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-056.parquet
+- name: core-history-part-057
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25221710
+  checksum: sha256:04c451249b9f75eef5b30d6a56b109e958867b2b376b39f29291809e9adb672a
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-057.parquet
+- name: core-history-part-058
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25742473
+  checksum: sha256:1c94b11a6849726235057109dffb2708d72c331c211cf6a0c0567b38afb21d2e
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-058.parquet
+- name: core-history-part-059
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24912180
+  checksum: sha256:46311ab47d8f1fa84a3cfd3f0f6db459586c8fd070720395576f542eba0d5e8b
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-059.parquet
+- name: core-history-part-060
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25672692
+  checksum: sha256:f064cfdfcaf65db1015521491b062c2b0948560f8aa335f61d4843a2b4f858c2
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-060.parquet
+- name: core-history-part-061
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25215793
+  checksum: sha256:9acfffee6ccedfd497f441ad46e4e63a154820350c11943530a43a61c4a117c7
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-061.parquet
+- name: core-history-part-062
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25706517
+  checksum: sha256:edafc74aca9cc0f1d028baec708b295837350fa3d4e31bdf0f6712a943fbfaac
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-062.parquet
+- name: core-history-part-063
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25433065
+  checksum: sha256:36f4cee63c458b36557d697b0ecce8fd9d7b40f829f87aa4f170ab074fefd890
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-063.parquet
+- name: core-history-part-064
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25365493
+  checksum: sha256:442c0b8d3e0524d46bcb10b795d25be615023efca74d148754b8c1b050c6dd73
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-064.parquet
+- name: core-history-part-065
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25299024
+  checksum: sha256:afd6aab7ada078c377ae6db223ff578102baf76e19577399e7df3e312034a41f
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-065.parquet
+- name: core-history-part-066
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25701087
+  checksum: sha256:7cbb36d5eba0ad0fb84201420c4e39705df723a000caf36bcb777665d3a25f64
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-066.parquet
+- name: core-history-part-067
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25760179
+  checksum: sha256:e4a07aefa371e93f058257a8eea18342cceb7972948e9addadfbcecab50165ac
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-067.parquet
+- name: core-history-part-068
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25289714
+  checksum: sha256:13c871218213ddc3b4f47711364b08a25955ab1c6d08457a0859d2f2d261edb4
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-068.parquet
+- name: core-history-part-069
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25716964
+  checksum: sha256:16244807245b571740bfcb49195dfacdc786ed64f1af37fb615acfd4514b5606
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-069.parquet
+- name: core-history-part-070
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25345351
+  checksum: sha256:2f101d1b21904f7b3725555475011375002b846ce7a3201d43c7dcad1e414935
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-070.parquet
+- name: core-history-part-071
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25292146
+  checksum: sha256:470af2d8e13e19996485eb55e30494096337f6fb2917ed82af4b6add99b6c47a
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-071.parquet
+- name: core-history-part-072
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25666034
+  checksum: sha256:9fdcf4b17f2fc355800ce6c9f72187a159176c4d83f56a1708e8a37f4d00c473
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-072.parquet
+- name: core-history-part-073
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25616840
+  checksum: sha256:a29ff48aaa7d9a10870564791c716f4c046e6164571a761d9e388eeb37728f84
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-073.parquet
+- name: core-history-part-074
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25698570
+  checksum: sha256:8cfd51249ee6227bb829527f8ad02fe5214f2ad228dfa7c2e226a20724ed0444
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-074.parquet
+- name: core-history-part-075
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 969,724 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25737054
+  checksum: sha256:1aaeab29735a32091b58a3e8dbf9eb89dfbcf5806d9aee33d181d021cdd396f0
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-075.parquet
+- name: core-history-part-076
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25135248
+  checksum: sha256:dc3c46bd2fda72a344cf99acdbd9defedd743ddba89891c384a041b2bc7a495c
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-076.parquet
+- name: core-history-part-077
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 920,416 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24258728
+  checksum: sha256:e94263db67a310a5bdc4c86f300cd906f8698302b08bc235757cd40bb49c8dda
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-077.parquet
+- name: core-history-part-078
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25217138
+  checksum: sha256:00240cb76e6ce6259626b8313202c0eb9f924e8941450c36550680a3a6ca92a2
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-078.parquet
+- name: core-history-part-079
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24909908
+  checksum: sha256:b8c131d1286ecb09f9fabac5c156d19be0b78f55fa8b968863f9cfa94035acab
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-079.parquet
+- name: core-history-part-080
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24773823
+  checksum: sha256:b19b1774735a9fa839f1768e776e653ac11174e7bbe561c977015d95e64587d7
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-080.parquet
+- name: core-history-part-081
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 936,852 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24829772
+  checksum: sha256:f1c0b8e9049259864107d49e5c0f4204a778d2c4e94eaad2fb1263faea9337ba
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-081.parquet
+- name: core-history-part-082
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 936,852 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24696461
+  checksum: sha256:11a361c77eb737e231a6e118a5cf69255199c5c075c8073fa4392184ae344970
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-082.parquet
+- name: core-history-part-083
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25233973
+  checksum: sha256:2d348944c430f4c459ea03213570de4bd21970f44b5da53bb5ffb98f8b36eeed
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-083.parquet
+- name: core-history-part-084
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25287423
+  checksum: sha256:19bd40249a3bc223ec782e5a83d772aec2f06763261ccd894da75432730495db
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-084.parquet
+- name: core-history-part-085
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 936,852 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24846155
+  checksum: sha256:41b171d88970d9c95e70ed62501b3f2fc654a2100eb7c4bfb0cbe43c4352f840
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-085.parquet
+- name: core-history-part-086
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 936,852 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24810709
+  checksum: sha256:427514ebf93c5aab7534a6e9ebf951d47230c1336cfca6ad2d8d3c1966094258
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-086.parquet
+- name: core-history-part-087
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25212734
+  checksum: sha256:f18b07d0bebd22e9f1a4ecea2cd057d4b83e148a474d9e32f950c91a5808aae5
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-087.parquet
+- name: core-history-part-088
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25271780
+  checksum: sha256:d0342ad63b20c94399a0b1aea34ea6e15597a340725b5226ce0e66af76726899
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-088.parquet
+- name: core-history-part-089
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25189791
+  checksum: sha256:77feaad39c3d26b03b46a117842beb59cfb00244c8cbe654dfd3e20094338037
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-089.parquet
+- name: core-history-part-090
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 936,852 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24825491
+  checksum: sha256:b2d846c6be449531dfd7ed20c0264bae057880232c5825d06d2f065d624ae3c0
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-090.parquet
+- name: core-history-part-091
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25181461
+  checksum: sha256:cfd2d178d4cb560ad9ee47b328974b09ead4492a5ee0d9ccc60981cd7de7efac
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-091.parquet
+- name: core-history-part-092
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 936,852 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24812090
+  checksum: sha256:95bd97959eb25ca7a6b265506ca803a6a68ae30dbfd71923a47068cfe9b4b1e2
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-092.parquet
+- name: core-history-part-093
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25265276
+  checksum: sha256:3c6688604c52bf055511d95cd42bf2f6d3841afc82d562a80589565c7cebdfba
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-093.parquet
+- name: core-history-part-094
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 936,852 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24450568
+  checksum: sha256:c654a0c68cbcbd183c749f3c2b504b76007a34cade72785547fe007c7f6c3633
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-094.parquet
+- name: core-history-part-095
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25258716
+  checksum: sha256:59d6c75828d665b6bc326b0db92facb14d517d150853688943edb95c4f7cb5d0
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-095.parquet
+- name: core-history-part-096
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25268810
+  checksum: sha256:96c3bb5b2053606c9f70c4eed50177d176c16c4dd4461135aa90fd0ef1b87f14
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-096.parquet
+- name: core-history-part-097
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25280789
+  checksum: sha256:9c5fa9ed01f4309348d2d87dbfcfcaf1f99dd74b413951c917f0a2f8dedb3c80
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-097.parquet
+- name: core-history-part-098
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25196457
+  checksum: sha256:b023982caf8e40af0e2acfe6411dfd7e8af30fa7ef92134b79f3c53fdd932d34
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-098.parquet
+- name: core-history-part-099
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25215030
+  checksum: sha256:18b28919541ef4325b5706fdb52fa55d9b461609ab9c28df041d98ed5a51e8ac
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-099.parquet
+- name: core-history-part-100
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25243933
+  checksum: sha256:cbd2955a70d9ea5a45721ed81570baa40a7017ac80926655518ead5d4adde730
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-100.parquet
+- name: core-history-part-101
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 936,852 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24397465
+  checksum: sha256:e6762daf062bbae76cd92fccf40691e425c65734f9f49e44d0bdbb7ef46ea29c
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-101.parquet
+- name: core-history-part-102
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24871495
+  checksum: sha256:41b8a4f463bc8895e2d26a44d36b64e65be5b5a73f96ada713fcbb7d68d3f0c1
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-102.parquet
+- name: core-history-part-103
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25256954
+  checksum: sha256:7f06d1540a982ebdb144609bdc5bc9d0e7d8a5b62ba9ab171269c47bf7cbbadf
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-103.parquet
+- name: core-history-part-104
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24760581
+  checksum: sha256:45e639961d715e367cfdd607b29c0d31d1513bffd49d9eaabe158d11c80e865d
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-104.parquet
+- name: core-history-part-105
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 920,416 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24337798
+  checksum: sha256:d584342fcb19b0ab43663e2c888da320c1ee605c54dc3ddf923954a940966e4e
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-105.parquet
+- name: core-history-part-106
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 936,852 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24399658
+  checksum: sha256:70c2831cc4b1e3f5729a4e9ffdc24eae8f4c097db5f4314f1dc941acd44a630f
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-106.parquet
+- name: core-history-part-107
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25211380
+  checksum: sha256:1953663d3044a9a74b3bfe0e81793fb0308abeeac249a0ef1db67ee534a6a9dc
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-107.parquet
+- name: core-history-part-108
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25051135
+  checksum: sha256:795179df3c8488a3e1e5871606c66b85086f0e12577a5519bb89d46882994c30
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-108.parquet
+- name: core-history-part-109
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 936,852 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24386908
+  checksum: sha256:f509f9b28fa626449a4cc4bc5dfdcebe80ffc2090618207fabbcb7aba0dcc5c1
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-109.parquet
+- name: core-history-part-110
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24836966
+  checksum: sha256:316ce1c89c4b8a80cecb5d5bb9032b39de44a4a669620b4d9e13c984c5087f09
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-110.parquet
+- name: core-history-part-111
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25212853
+  checksum: sha256:0d07d63677118be53da5c38e42f40afd89b6355ba4bd0151d505a30f8aa5f79c
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-111.parquet
+- name: core-history-part-112
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25214312
+  checksum: sha256:8b733ea6663840baa0eca6001bb8ec4ddbb7bc66d3f98077c656268fa1850b81
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-112.parquet
+- name: core-history-part-113
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24604590
+  checksum: sha256:c4afcdf3c4dbafe3c97fa0d1c3c95c47a2ebef7911ed8d6ce0ef265c9a1739bd
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-113.parquet
+- name: core-history-part-114
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25182908
+  checksum: sha256:04e69b8a795d4603c860d8718adb67cd3f6a7c7514cff526607d7d4afdcb55e1
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-114.parquet
+- name: core-history-part-115
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25129644
+  checksum: sha256:92bc5e4f5709c60bceea411a9738a76f3f7530c121b4b99d22a2dc55a56ad3a4
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-115.parquet
+- name: core-history-part-116
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24920137
+  checksum: sha256:f337f3a9635b1ead4f3cbf4998551e4944a2a441f97d03b4d22112b94d1e7b14
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-116.parquet
+- name: core-history-part-117
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25304065
+  checksum: sha256:787bbe03bfe8e7c00f30bc2426e6bba131307509a0f3c068285f49fb3cdcc26a
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-117.parquet
+- name: core-history-part-118
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25244393
+  checksum: sha256:bce9f06c1fd5bc46274da476a4e236e9a25c94eec9ac2e515b5ee01914b1cdff
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-118.parquet
+- name: core-history-part-119
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25184838
+  checksum: sha256:5279bd4f5538879d165822f3baaf74ff1956e6bec4329cc6d8699ec617a55b38
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-119.parquet
+- name: core-history-part-120
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25265627
+  checksum: sha256:8e36d25fd0ae9a31735232967c0b4c336bc9d5ca1e744e97b0cedce9658d882a
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-120.parquet
+- name: core-history-part-121
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25137092
+  checksum: sha256:8c5c4818f612e3ed1257cb52efb8d19b9cc9d6cb731ec9842c82e18641dc825b
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-121.parquet
+- name: core-history-part-122
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 25295800
+  checksum: sha256:d63173d1a0b9de73fcfdbd9448e87d4ef70f8483ba8311118297a6aaca4871b6
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-122.parquet
+- name: core-history-part-123
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 936,852 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24785854
+  checksum: sha256:e64f9b25df2f745ccb8c4305baa1f55703cd4474051dcfd752adac8fe9b0922b
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-123.parquet
+- name: core-history-part-124
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24851181
+  checksum: sha256:b38faa98f017a33bcc101a488c3cdfc02fd0d6ad31aba80c450b9c7e8a03cf08
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-124.parquet
+- name: core-history-part-125
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24894708
+  checksum: sha256:05c20e1ee3981f4755db2ba76903608fafa96f9f7a1eb7392ea2aedd86eaf731
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-125.parquet
+- name: core-history-part-126
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 953,288 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24892732
+  checksum: sha256:a4109c5fd4b6f69fdd21e8d2a74cca9139f12d513a42af1ec1f132f20052e9ec
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-126.parquet
+- name: core-history-part-127
+  description: Core. One row group per site. Use retained site_id modulo 128 and filter dates. 936,852 rows.
+    Use asset-rights.csv, source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - core-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 24453581
+  checksum: sha256:0987f429bcd4958b6f5dbcdf899849bd5a6de2ceb26c8fe20ef09b1fa957b403
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/history-128/part-127.parquet
+- name: nc-observations
+  description: Non-commercial component. 10,873 rows. Standalone non-commercial research supplement. Use asset-rights.csv,
+    source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - nc-observations
+  media_type: application/vnd.apache.parquet
+  file_size: 548004
+  checksum: sha256:606b4145187348cbc0bdefeb32f2a30aa2bc2b326bdfcb6287d1ab13821fcc74
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/non-commercial/observations.parquet
+- name: nc-trial-days
+  description: Non-commercial component. 2,939 rows. Standalone non-commercial research supplement. Use asset-rights.csv,
+    source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - nc-daily-weather
+  media_type: application/vnd.apache.parquet
+  file_size: 204161
+  checksum: sha256:18b76d8f051faaa794f52342862f8a4b0f104ce2d20a9977c64581022388d932
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/non-commercial/trial-weather.parquet
+- name: nc-history
+  description: Non-commercial component. 213,668 rows. Standalone non-commercial research supplement. Use asset-rights.csv,
+    source-licences.csv, REUSE.md and NOTICES.md with this file.
+  structures:
+  - nc-daily-history
+  media_type: application/vnd.apache.parquet
+  file_size: 10048552
+  checksum: sha256:7cad4e482e1e8de4ce8f4343dec109060c5ae83865508cd82e613f4b0b42554c
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/non-commercial/site-history.parquet
+note: Limitations. The compilers harmonised fields and units from corrected ERA issue 94 and 147 Carob source
+  groups. They linked eligible observations to weather by site and growing period. Daily histories cover 1981–2025
+  and support comparison with the 1981–2010 and 1991–2020 reference periods. Reported study years and weather
+  together span 1954–2025. Repeated outcomes can share weather exposures. Check dates and weather_status before
+  analysis. Keep the component name with each record. For the core use privacy_row_id when present and otherwise
+  source with source_row. Preserve study terms and provider notices for all outputs. Seasonal rainfall totals
+  in the observations sum gridded daily estimates rounded to 0.01 mm per day. The Explorer also reports sums
+  from unrounded daily values. Small differences are expected.
+spatial:
+  bbox:
+  - -156.321273803711
+  - -43.8426094055176
+  - 172.483337402344
+  - 60.7
+temporal:
+  start_date: '1954'
+  end_date: '2025'
+additional_assets:
+- name: core-manifest-json
+  roles:
+  - metadata
+  media_type: application/json
+  file_size: 43827
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/manifest.json
+- name: core-source-licences-csv
+  roles:
+  - metadata
+  media_type: text/csv
+  file_size: 1688566
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/source-licences.csv
+- name: core-asset-rights-csv
+  roles:
+  - metadata
+  media_type: text/csv
+  file_size: 100343
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/asset-rights.csv
+- name: core-site-sources-csv
+  roles:
+  - metadata
+  media_type: text/csv
+  file_size: 301115
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/site-sources.csv
+- name: core-reuse-md
+  roles:
+  - metadata
+  media_type: text/markdown
+  file_size: 6827
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/REUSE.md
+- name: core-notices-md
+  roles:
+  - metadata
+  media_type: text/markdown
+  file_size: 6579
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/NOTICES.md
+- name: core-fields-csv
+  roles:
+  - metadata
+  media_type: text/csv
+  file_size: 59836
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/fields.csv
+- name: core-carob-source-terms-json
+  roles:
+  - metadata
+  media_type: application/json
+  file_size: 57773
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/carob-source-terms.json
+- name: core-sources-json
+  roles:
+  - metadata
+  media_type: application/json
+  file_size: 8070
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/sources.json
+- name: core-source-index-csv
+  roles:
+  - metadata
+  media_type: text/csv
+  file_size: 83066
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/source-index.csv
+- name: core-citation-and-terms-md
+  roles:
+  - metadata
+  media_type: text/markdown
+  file_size: 3390
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/CITATION-AND-TERMS.md
+- name: core-icrisat-credits-csv
+  roles:
+  - metadata
+  media_type: text/csv
+  file_size: 4767
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/icrisat-credits.csv
+- name: core-exports-md
+  roles:
+  - metadata
+  media_type: text/markdown
+  file_size: 5043
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/EXPORTS.md
+- name: core-privacy-md
+  roles:
+  - metadata
+  media_type: text/markdown
+  file_size: 4015
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/PRIVACY.md
+- name: core-coverage-csv
+  roles:
+  - metadata
+  media_type: text/csv
+  file_size: 3748
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/coverage.csv
+- name: core-feature_windows-csv
+  roles:
+  - metadata
+  media_type: text/csv
+  file_size: 1337
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/feature_windows.csv
+- name: core-privacy-scope-csv
+  roles:
+  - metadata
+  media_type: text/csv
+  file_size: 398
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/privacy-scope.csv
+- name: core-source-review-csv
+  roles:
+  - metadata
+  media_type: text/csv
+  file_size: 36767
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/source-review.csv
+- name: core-weather-status-csv
+  roles:
+  - metadata
+  media_type: text/csv
+  file_size: 371
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/weather-status.csv
+- name: nc-manifest-json
+  roles:
+  - metadata
+  media_type: application/json
+  file_size: 2230
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/non-commercial/manifest.json
+- name: nc-source-licences-csv
+  roles:
+  - metadata
+  media_type: text/csv
+  file_size: 13081
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/non-commercial/source-licences.csv
+- name: nc-asset-rights-csv
+  roles:
+  - metadata
+  media_type: text/csv
+  file_size: 2372
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/non-commercial/asset-rights.csv
+- name: nc-site-sources-csv
+  roles:
+  - metadata
+  media_type: text/csv
+  file_size: 2823
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/non-commercial/site-sources.csv
+- name: nc-reuse-md
+  roles:
+  - metadata
+  media_type: text/markdown
+  file_size: 4333
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/non-commercial/REUSE.md
+- name: nc-notices-md
+  roles:
+  - metadata
+  media_type: text/markdown
+  file_size: 5466
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/non-commercial/NOTICES.md
+- name: nc-fields-csv
+  roles:
+  - metadata
+  media_type: text/csv
+  file_size: 58420
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/non-commercial/fields.csv
+- name: nc-carob-source-terms-json
+  roles:
+  - metadata
+  media_type: application/json
+  file_size: 4786
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/non-commercial/carob-source-terms.json
+- name: nc-sources-json
+  roles:
+  - metadata
+  media_type: application/json
+  file_size: 3319
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/non-commercial/sources.json
+- name: nc-source-review-md
+  roles:
+  - metadata
+  media_type: text/markdown
+  file_size: 1013
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/non-commercial/SOURCE-REVIEW.md
+- name: nc-version-review-csv
+  roles:
+  - metadata
+  media_type: text/csv
+  file_size: 6278
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/non-commercial/version-review.csv
+- name: licensing
+  roles:
+  - metadata
+  media_type: text/markdown
+  file_size: 7597
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/LICENSING.md
+- name: licence-index
+  roles:
+  - metadata
+  media_type: text/csv
+  file_size: 143340
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/LICENCE-INDEX.csv
+- name: citation-cff
+  roles:
+  - metadata
+  media_type: text/plain
+  file_size: 1660
+  locations:
+  - url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/CITATION.cff
+license: LicenseRef-ERA-Carob-Source-Terms
+citation:
+  title: ERA–Carob agronomy and daily site weather (SF-001)
+  authors:
+  - given: Cedric
+    family: Ngakou
+  - given: Namita
+    family: Joshi
+  - given: Oscar Vicente
+    family: Bautista-Cespedes
+  - given: Peter
+    family: Steward
+  url: https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy
+  date: '2026-12-22'
