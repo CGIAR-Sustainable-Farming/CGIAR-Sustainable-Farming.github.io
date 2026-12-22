@@ -4,26 +4,48 @@
 import { EXPLORER_VERSION } from "@/lib/era-carob/version";
 
 interface Props {
+  nonCommercial?: boolean;
   current: "practice" | "site" | "changelog";
 }
 
-const { current } = Astro.props;
+const { current, nonCommercial = false } = Astro.props;
+const view = current === "practice" ? "practice-climate/" : "";
+const route = nonCommercial ? "/era-carob/non-commercial/" : "/era-carob/";
 const tabs = [
   {
     id: "site",
-    href: "/era-carob/",
+    href: route,
     label: "Study site guide",
     hint: "One site: baseline, season weather, data and code",
   },
   {
     id: "practice",
-    href: "/era-carob/practice-climate/",
+    href: route + "practice-climate/",
     label: "Practice × climate",
     hint: "Across studies: does a practice work better in some seasons?",
   },
 ];
 ---
 
+<nav aria-label="Choose a dataset component" class="container components">
+  <strong>ERA–Carob R7</strong>
+  <a href="https://doi.org/10.57967/hf/12670">Cite dataset</a>
+  <a
+    aria-current={!nonCommercial ? "true" : undefined}
+    href={"/era-carob/" + view}
+    >Core · 332,241</a
+  >
+  <a
+    aria-current={nonCommercial ? "true" : undefined}
+    href={"/era-carob/non-commercial/" + view}
+    >Non-commercial · 10,873</a
+  >
+  <a href="/wikis/era-carob/">Dataset guide</a>
+  <a
+    href="https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/blob/4ed19fadbecf70eac84fcb91c4735feffaa59d32/LICENSING.md"
+    >Licensing and reuse</a
+  >
+</nav>
 <nav aria-label="ERA–Carob explorer views" class="container tabs">
   {tabs.map((t) => (
     <a
@@ -45,6 +67,23 @@ const tabs = [
 </nav>
 
 <style>
+.components {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  padding-block: var(--space-3);
+}
+.components a {
+  padding: var(--space-2);
+  text-underline-offset: 0.2em;
+}
+.components [aria-current] {
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: solid currentColor;
+}
+
 .tabs {
   display: flex;
   gap: var(--space-2);

@@ -4,6 +4,7 @@ import EraCarobLoading from "@/components/EraCarobLoading.astro";
 import EraCarobTabs from "@/components/EraCarobTabs.astro";
 import PageHead from "@/components/PageHead.astro";
 import Layout from "@/layouts/Layout.astro";
+import { RELEASE } from "@/lib/era-carob/release";
 ---
 
 <Layout
@@ -18,14 +19,23 @@ import Layout from "@/layouts/Layout.astro";
   <EraCarobTabs current="practice" />
   <div aria-busy="true" class="container pc" id="pc-main">
     <p class="intro">
-      <a href="/wikis/era-carob/">Dataset, downloads and source terms</a>
+      <strong>R7 release · Core · {RELEASE}</strong>. Centro Internacional de
+      Agricultura Tropical (CIAT) licenses its own ERA contribution and new core
+      work under
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Original study, Carob and weather provider terms apply separately.
+      Unversioned CC BY labels remain unversioned. Compilation by Cedric Ngakou,
+      Namita Joshi, Oscar Vicente Bautista-Cespedes, Peter Steward. Credit each
+      study separately. Keep citations, source terms and provider notices with
+      every export. Keep the comparison CSV with each chart for study citations,
+      source labels and weather credits.
     </p>
-    <noscript
+    <button class="btn btn-ghost" id="core-notices" type="button">
+      Download provider notices (Markdown)
+    </button><noscript
       ><p>
-        This explorer needs JavaScript.
-        <a href="/wikis/era-carob/"
-          >Download the original data and query it locally.</a
-        >
+        This explorer needs JavaScript. Use the matching verified subset for
+        local analysis.
       </p></noscript
     >
 
@@ -87,10 +97,15 @@ import Layout from "@/layouts/Layout.astro";
     <section aria-labelledby="pc-chart-title" class="panel">
       <h2 id="pc-chart-title">Yield change against seasonal weather</h2>
       <p class="muted">
-        Each point is one comparison: the mean yield with the practice divided
-        by the mean yield without it, in the same site and season. Above the
-        line, the practice raised yield. Hover for details; click to see source
-        rows.
+        This analysis requires positive yields for log ratios. Of 92,796 rows
+        with accepted weather windows, 84,056 have positive yields before
+        practice matching. It excludes 241 recorded zeros and 8,499 missing
+        yields. This can hide crop failures. The site guide retains zeros.
+        Repeated observations can share controls. These comparisons do not
+        establish causality. Each point is one comparison: the mean yield with
+        the practice divided by the mean yield without it, in the same site and
+        season. Above the line, yield was higher in the group using the
+        practice. Hover for details; click to see source rows.
       </p>
       <fieldset class="legend" id="pc-legend">
         <legend class="visually-hidden">Studies in the chart</legend>
@@ -108,7 +123,8 @@ import Layout from "@/layouts/Layout.astro";
         </li>
         <li>
           All treatments in one site and season share one gridded weather value,
-          from CHIRPS rainfall and ERA5-Land temperature.
+          from CHIRPS v3 RNL rainfall and CHIRTS–ERA5 temperature. Comparisons
+          use recorded inputs. Practice codes B69 and b99 remain unresolved.
         </li>
         <li>
           Summary lines count each study once (median of study medians), so a
@@ -132,8 +148,12 @@ import Layout from "@/layouts/Layout.astro";
     </section>
 
     <section aria-labelledby="pc-studies-title" class="panel">
+      <p aria-live="polite" id="pc-terms"></p>
       <h2 id="pc-studies-title">Studies behind this view</h2>
       <div class="actions">
+        <button class="btn btn-ghost" disabled id="pc-credits" type="button">
+          Selected study licences and citations (CSV)
+        </button>
         <button class="btn btn-primary" id="pc-download" type="button">
           Download these comparisons (CSV)
         </button>
@@ -147,7 +167,7 @@ import Layout from "@/layouts/Layout.astro";
       <details>
         <summary>How comparisons are built (SQL used)</summary>
         <p class="muted">
-          Everything is derived in your browser from the published
+          Everything is derived in your browser from the verified subset
           era-carob-climate.parquet. A site-season is one dataset, place, crop,
           yield part and planting–harvest window. Nitrogen uses N applied
           (kg/ha) &gt; 0 vs = 0; organic matter uses the amount, or the yes/no

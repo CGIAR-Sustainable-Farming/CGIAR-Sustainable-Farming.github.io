@@ -30,6 +30,28 @@ const external = ["isric-total-phosphorus", "isric-extractable-phosphorus"].map(
   },
 );
 
+// Validate the public R7 discovery entry separately from approved records.
+const era = resolve(".cache/isric/drafts/era-carob-sf001.yaml");
+const review = JSON.parse(
+  readFileSync(
+    resolve(".cache/isric/reviews/drafts/era-carob-sf001.yaml.json"),
+    "utf8",
+  ),
+);
+assert.deepEqual(
+  readFileSync(era),
+  readFileSync("public/metadata/era-carob-sf001.yaml"),
+);
+assert.equal(
+  review.sha256,
+  createHash("sha256").update(readFileSync(era)).digest("hex"),
+);
+assert.equal(review.authored_with, "cdh-metadata");
+const result = review["cdh-metadata-verify"];
+assert.equal(result.id, "era-carob-sf001");
+assert.ok(result.assets_inspected === 133 && review.score >= 8);
+assert.ok(!result.findings.some((f) => f.severity === "HIGH"));
+
 const options = { cwd: resolve(".cache/standard"), stdio: "inherit" };
 execFileSync("npm", ["ci", "--ignore-scripts"], options);
 execFileSync(
@@ -40,6 +62,7 @@ execFileSync(
     "spec/schemas/profiles/cdh.schema.json",
     ...(published.length ? [records] : []),
     ...external,
+    era,
   ],
   options,
 );
@@ -50,20 +73,40 @@ const { checkFiles, assets } = await import(
   "../.cache/isric/.agents/skills/sfp-hugging-face/scripts/check.mjs"
 );
 const passed = new Set([
-  ...(await checkFiles(resolve(".cache/isric"), external)),
+  ...(await checkFiles(resolve(".cache/isric"), [...external, era])),
   ...(await checkFiles(resolve(records, ".."), published)),
 ]);
 
 // Bind rendered downloads to the record that passed verification.
 const verified = [];
-for (const file of [...external, ...published]) {
+for (const file of [...external, ...published, era]) {
   const doc = parse(readFileSync(file, "utf8"));
-  const page = external.includes(file)
-    ? `/catalog/isric/${doc.id.replace(/^isric-/, "")}/`
-    : `/catalog/${doc.id}/`;
+  const page =
+    file === era
+      ? "/era-carob/"
+      : external.includes(file)
+        ? `/catalog/isric/${doc.id.replace(/^isric-/, "")}/`
+        : `/catalog/${doc.id}/`;
   for (const { url } of assets(doc)) {
     assert.ok(passed.has(url), `Missing Hugging Face check for ${file}`);
     verified.push({ page, url });
   }
 }
 writeFileSync(".cache/verified-hf.json", JSON.stringify(verified));
+
+// The explorer checks the original route bytes at runtime. Retain their exact serialization.
+for (const component of ["era-carob", "era-carob-nc"]) {
+  const { manifest, routes } = JSON.parse(
+    readFileSync(`src/lib/${component}/routes.json`, "utf8"),
+  );
+  const root = resolve("public/era-carob/routes", manifest);
+  assert.equal(readdirSync(root).length, routes.length);
+  for (const [index, hash] of routes.entries()) {
+    assert.equal(
+      createHash("sha256")
+        .update(readFileSync(resolve(root, `${index}.json`)))
+        .digest("hex"),
+      hash,
+    );
+  }
+}

@@ -30,16 +30,17 @@ November 2026.
 
 ## First release
 
-[ERA–Carob agronomy and seasonal weather](/wikis/era-carob/) is publicly
-available through versioned Hugging Face downloads. Its formal SFP catalogue
-metadata is under review. [GAIA metadata drafts](/wikis/dataset-drafts/) retain
-unresolved licensing-role and source-date questions. Selected Climate Data Hub
-records link to their original catalogue. Dataset inclusion does not imply that
-SFP produced the source data.
+[ERA–Carob R7](/wikis/era-carob/) is public on Hugging Face. Its formal SFP
+catalogue metadata is under review.
+[GAIA metadata drafts](/wikis/dataset-drafts/) retain unresolved licensing-role
+and source-date questions. Selected Climate Data Hub records link to their
+original catalogue. Dataset inclusion does not imply that SFP produced the
+source data.
 
 The [static STAC root](/stac/catalog.json) is an empty starting point, not a
-populated catalogue or a searchable STAC API. ERA–Carob public downloads are
-available independently of formal STAC publication.
+populated catalogue or a searchable STAC API. The
+[earlier public ERA–Carob dataset](https://huggingface.co/datasets/CGIAR-SFP/era-carob)
+remains available separately.
 
 ## Shared CDH foundations
 

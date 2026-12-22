@@ -1,0 +1,190 @@
+{
+  "rain": "CHIRPS v3 RNL, doi:10.15780/G2JQ0P",
+  "temperature": "Climate Hazards Center, UC Santa Barbara, doi:10.15780/G2F08J. CGIAR-CDH CC BY 4.0.",
+  "drivers": "Modified Copernicus Climate Change Service ERA5-Land hourly data, doi:10.24381/cds.e2161bac",
+  "gdd": {
+    "base_c": 10,
+    "crop": "maize",
+    "formula": "sum(max(0, (max(Tmin,10)+min(Tmax,30))/2-10))",
+    "source": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/cdus/degree_days/gdd.shtml",
+    "stage": "planting through harvest",
+    "upper_c": 30
+  },
+  "gdd_extensions": {
+    "AquaCrop_method_3": {
+      "formula": "sum(max(0,(clip(Tmax,base,upper)+min(Tmin,upper))/2-base))",
+      "implementation": "https://raw.githubusercontent.com/aquacropos/aquacrop/a1a616f97c8ea6911a9f13bdad838775a5b5841c/aquacrop/solution/growing_degree_day.py",
+      "implementation_sha256": "ee85a2d45aa3dccca3db58faf988f9b7692e4495f1e5ece56e4d203d0d226f04",
+      "method_reference": "https://www.fao.org/fileadmin/user_upload/faowater/docs/AquaCropV40Chapter3.pdf#page=19",
+      "parameters": "https://raw.githubusercontent.com/aquacropos/aquacrop/a1a616f97c8ea6911a9f13bdad838775a5b5841c/aquacrop/entities/crops/crop_params.py",
+      "parameters_by_crop": [
+        {
+          "base_c": 0,
+          "crop": "wheat",
+          "entry": "WheatGDD",
+          "upper_c": 26
+        },
+        {
+          "base_c": 5,
+          "crop": "soybean",
+          "entry": "SoybeanGDD",
+          "upper_c": 30
+        },
+        {
+          "base_c": 8,
+          "crop": "sorghum",
+          "entry": "SorghumGDD",
+          "upper_c": 30
+        },
+        {
+          "base_c": 12,
+          "crop": "cotton",
+          "entry": "CottonGDD",
+          "upper_c": 35
+        },
+        {
+          "base_c": 4,
+          "crop": "sunflower",
+          "entry": "SunflowerGDD",
+          "upper_c": 30
+        },
+        {
+          "base_c": 0,
+          "crop": "barley",
+          "entry": "BarleyGDD",
+          "upper_c": 15
+        },
+        {
+          "base_c": 2,
+          "crop": "potato",
+          "entry": "PotatoGDD",
+          "upper_c": 26
+        },
+        {
+          "base_c": 7,
+          "crop": "tomato",
+          "entry": "TomatoGDD",
+          "upper_c": 28
+        },
+        {
+          "base_c": 5,
+          "crop": "sugar beet",
+          "entry": "SugarBeetGDD",
+          "upper_c": 30
+        }
+      ],
+      "sha256": "b98fe009af4f42f72486e7084096530046fe7aab1d0f59532c4575651e84fd4a"
+    },
+    "scope": "Planting to harvest inclusive. Degree Celsius days. Model defaults for thermal exposure only. No cultivar, local calibration or crop stage inference. Require both extrema on every day. CPC rule retained for maize. Unmatched crops stay null."
+  },
+  "version": "2026-12-21-core-r7",
+  "explorer": {
+    "alternate_reference": "1981-2010. Suffix _1981_2010 on normals, counts and percentile ranks. Same rules as 1991-2020, including independent preplant completeness.",
+    "maps": {
+      "aridity_class": "UNEP lower limits 0, 0.05, 0.2, 0.5, 0.65. Native grid with containing pixel, east/south on exact edges. No interpolation.",
+      "aridity_index": "Zomer et al. 2022, doi:10.1038/s41597-022-01493-1, 1970-2000 annual v3, doi:10.6084/m9.figshare.7504448.v5, AI / 10000 with companion ET0 land mask",
+      "koppen_class": "Beck et al. 2023, doi:10.1038/s41597-023-02549-6, 1991-2020 1 km native subtype, Stanford NatCap COG",
+      "sha256": {
+        "ai_v3_yr.tif": "40e827956b86c1d0d82987d9946edbbc3bb195ea7dd4ef393d00da2f4849c0e7",
+        "et0_v3_yr.tif": "528d258231769d426d411b9e5af39b90b4224b0f44b97030feb861b9189151d8",
+        "kg.tif": "3b5a7ddda98e501d7045a7dc35951d22b486630aee4ac015dde04e0d1216a9d0"
+      }
+    },
+    "missing": "No valid calendar gives null counts. Zero indicates no usable references. A fully dated season outside the record may have normals but no observed window or percentile.",
+    "percentile": "100*(number below + half tied)/ref_n with ties rounded to 3 decimal places for rain totals and 6 for other metrics. Retrospective only.",
+    "practices": "ERA Data.Out ordinal. Preserve T.Codes verbatim. Aligned code and Subpractice lists split on hyphen and $$, omitting NA and empty tokens. Unmatched labels null. Control fields describe only explicitly flagged control rows. No pairing.",
+    "rain": "CHIRPS v3 RNL. Rainy day >=1 mm, dry day <1 mm, longest contiguous dry run >=7 days else 0.",
+    "reference": "1991-2020. Require every one of 10958 days per input. Use complete planting-to-harvest windows within range with original year offset. Skip invalid leap endpoints. Preplant is independently the 30 days ending the day before planting.",
+    "seasonal_drivers": "Planting through harvest inclusive. Require all daily values. Exclude flagged humidity for RH and VPD.",
+    "temperature": "CGIAR-CDH/chirts-era5-daily@ce9fbfbeb3fb45e61ba9f2e60fa284b39b4266e8 via 2026-12-12-enriched-r1",
+    "thermal_time": {
+      "AquaCrop_method_3": {
+        "formula": "sum(max(0,(clip(Tmax,base,upper)+min(Tmin,upper))/2-base))",
+        "implementation": "https://raw.githubusercontent.com/aquacropos/aquacrop/a1a616f97c8ea6911a9f13bdad838775a5b5841c/aquacrop/solution/growing_degree_day.py",
+        "implementation_sha256": "ee85a2d45aa3dccca3db58faf988f9b7692e4495f1e5ece56e4d203d0d226f04",
+        "method_reference": "https://www.fao.org/fileadmin/user_upload/faowater/docs/AquaCropV40Chapter3.pdf#page=19",
+        "parameters": "https://raw.githubusercontent.com/aquacropos/aquacrop/a1a616f97c8ea6911a9f13bdad838775a5b5841c/aquacrop/entities/crops/crop_params.py",
+        "parameters_by_crop": [
+          {
+            "base_c": 0,
+            "crop": "wheat",
+            "entry": "WheatGDD",
+            "upper_c": 26
+          },
+          {
+            "base_c": 5,
+            "crop": "soybean",
+            "entry": "SoybeanGDD",
+            "upper_c": 30
+          },
+          {
+            "base_c": 8,
+            "crop": "sorghum",
+            "entry": "SorghumGDD",
+            "upper_c": 30
+          },
+          {
+            "base_c": 12,
+            "crop": "cotton",
+            "entry": "CottonGDD",
+            "upper_c": 35
+          },
+          {
+            "base_c": 4,
+            "crop": "sunflower",
+            "entry": "SunflowerGDD",
+            "upper_c": 30
+          },
+          {
+            "base_c": 0,
+            "crop": "barley",
+            "entry": "BarleyGDD",
+            "upper_c": 15
+          },
+          {
+            "base_c": 2,
+            "crop": "potato",
+            "entry": "PotatoGDD",
+            "upper_c": 26
+          },
+          {
+            "base_c": 7,
+            "crop": "tomato",
+            "entry": "TomatoGDD",
+            "upper_c": 28
+          },
+          {
+            "base_c": 5,
+            "crop": "sugar beet",
+            "entry": "SugarBeetGDD",
+            "upper_c": 30
+          }
+        ],
+        "sha256": "b98fe009af4f42f72486e7084096530046fe7aab1d0f59532c4575651e84fd4a"
+      },
+      "scope": "Planting to harvest inclusive. Degree Celsius days. Model defaults for thermal exposure only. No cultivar, local calibration or crop stage inference. Require both extrema on every day. CPC rule retained for maize. Unmatched crops stay null."
+    },
+    "wrsi": "Screen only. No complete eligible water balance inputs. Null is unknown.",
+    "yield": "Only doi_10.5061_dryad.mf42f in pinned Carob input ae6529e8. Store original t/ha and multiply by 1000 for kg/ha. Upstream fix 3e83962975b0db7c97e35beac83de92ae7643021."
+  },
+  "elevation": {
+    "bands": [
+      "mea"
+    ],
+    "projection": {
+      "crs": "EPSG:4326",
+      "transform": [
+        0.0020833333333333333,
+        0,
+        -180.0001388888889,
+        0,
+        -0.0020833333333333333,
+        89.99986111111112
+      ],
+      "type": "Projection"
+    },
+    "source": "USGS/GMTED2010_FULL"
+  },
+  "licence": "Source-specific terms. See REUSE.md.",
+  "manifest_sha256": "b35bec58f6d5a180f72c8fe8cd2bde77c6d6cda9b18b42cdb68c466cc43504aa"
+}

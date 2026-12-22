@@ -1,0 +1,34 @@
+# ERA–Carob · Supplement · Provider notices
+
+**Compilation credit** · Peter Steward. ERA–Carob non-commercial research supplement (SF-001). Version 2026-12-21-nc-r7. Credit revision 2026-12-19-ciat-r5. [Data manifest](manifest.json). These credits cover only the local selection and compilation of the supplement. Preserve original study credits and separate provider terms with each extract.
+
+Centro Internacional de Agricultura Tropical (CIAT) is the licensor for CIAT’s covered adaptations in the supplement under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Each underlying dataset retains its own authors, citation and terms. Weather products and other third-party material retain their separate terms.
+
+Use the selected credit records with this notice. Preserve original authors, terms, source identifiers, provider statements and changes. No permission for public distribution is implied.
+
+Non-commercial supplement only. Retain [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) and the individual source credits. Keep separate from the core. Review adaptation and database obligations before distribution.
+
+[Carob](https://carob-data.org/data/using.html), standardised agricultural research data, agronomy compilation dated 3 June 2026, retrieved from [UC Davis](https://geodata.ucdavis.edu/carob/carob_agronomy-cc.zip) on 12 November 2026. ERA–Carob harmonised fields and units, selected observations and linked weather where available. Cite the original datasets in the selected credits. Keep each adaptation statement after the corresponding citation.
+
+## Precipitation and temperature
+
+- UC Santa Barbara Climate Hazards Center, [CHIRPS v3](https://doi.org/10.15780/G2JQ0P), 2025. Used [Daily RNL](https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHC_CHIRPS_V3_DAILY_RNL), the ERA5-disaggregated daily product. Extracted site precipitation and derived totals, counts, dry spells and historical comparisons. The collection describes CHIRPS as public domain.
+- UC Santa Barbara Climate Hazards Center, [CHIRTS–ERA5](https://doi.org/10.15780/G2F08J), 2025, via [CGIAR Climate Data Hub, pinned daily distribution](https://huggingface.co/datasets/CGIAR-CDH/chirts-era5-daily/tree/ce9fbfbeb3fb45e61ba9f2e60fa284b39b4266e8). Apply [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) to the credited input. Extracted daily minimum and maximum 2 m air temperatures and derived thermal time, heat metrics, seasonal statistics and historical comparisons.
+
+## Hourly meteorology and elevation
+
+Contains modified Copernicus Climate Change Service information for 1981–2025, processed in 2026. Neither the European Commission nor ECMWF is responsible for how the Copernicus data in this compilation are used.
+
+Credit Muñoz-Sabater (2019), [ERA5-Land hourly data from 1950 to present](https://doi.org/10.24381/cds.e2161bac), Copernicus Climate Change Service Climate Data Store, [CC BY 4.0](https://cds.climate.copernicus.eu/licences/cc-by). Accessed through [Earth Engine](https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_HOURLY) during the 12–16 December 2026 extraction campaign. Aggregated hourly temperature and dewpoint for actual vapour pressure, relative humidity and vapour pressure deficit. Derived wind speed from wind components and aggregated pressure and solar radiation to UTC days.
+
+Credit US Geological Survey and National Geospatial-Intelligence Agency, Danielson and Gesch (2011), [GMTED2010](https://doi.org/10.3133/ofr20111073). Sampled mean elevation from [GMTED2010 FULL](https://developers.google.com/earth-engine/datasets/catalog/USGS_GMTED2010_FULL) for clear-sky radiation in [FAO-56 reference evapotranspiration](https://www.fao.org/4/x0490e/x0490e00.htm) with CHIRTS temperature extremes and hourly-derived inputs. Source-reported elevation remains a separate agronomic field.
+
+## Climate classifications
+
+- Beck et al. (2023), [High-resolution Köppen–Geiger maps](https://doi.org/10.1038/s41597-023-02549-6), [data archive](https://doi.org/10.6084/m9.figshare.21789074), via [Stanford Natural Capital Alliance](https://data.naturalcapitalalliance.stanford.edu/dataset/sts-b04939b0df93eb3f4305a065933c66122a0edc6fa425b157b99aa7b4b4446d20), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Sampled the containing 1 km pixel for 1991–2020 and decoded its subtype.
+- Trabucco and Zomer, [Global Aridity Index and Potential Evapotranspiration Database, version 3, Figshare revision 5](https://doi.org/10.6084/m9.figshare.7504448.v5), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cite [Zomer et al. (2022)](https://doi.org/10.1038/s41597-022-01493-1) for methods. Sampled 1970–2000 annual aridity, divided stored values by 10,000, used companion ET0 as a land mask and assigned UNEP classes. That climatology differs from the daily FAO-56 estimates.
+
+## Agronomic and method boundaries
+
+Reported soil properties come from original studies. Gridded SoilGrids profiles are excluded. Growing degree days use [NOAA Climate Prediction Center maize conventions](https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/cdus/degree_days/gdd.shtml) and identified [AquaCrop model rules](https://www.fao.org/fileadmin/user_upload/faowater/docs/AquaCropV40Chapter3.pdf#page=19). Keep [method references](sources.json) with thermal-time fields. No third-party software is included in the three Parquet files.
+
