@@ -37,8 +37,8 @@ and source-date questions. Selected Climate Data Hub records link to their
 original catalogue. Dataset inclusion does not imply that SFP produced the
 source data.
 
-The [static STAC root](/stac/catalog.json) is an empty starting point, not a
-populated catalogue or a searchable STAC API. The
+The [static STAC root](/stac/catalog.json) links to ERA–Carob R7 trial weather.
+The [notebook and guide](/wikis/stac/) demonstrate how to read these files. The
 [earlier public ERA–Carob dataset](https://huggingface.co/datasets/CGIAR-SFP/era-carob)
 remains available separately.
 

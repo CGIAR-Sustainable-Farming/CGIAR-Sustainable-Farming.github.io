@@ -2,13 +2,14 @@
 title: ERA–Carob agronomy and daily site weather
 description: Explore 343,114 observations in one dataset. Select the core or non-commercial component and check weather coverage and reuse conditions.
 group: The Hub
-updated: 2026-12-22
+updated: 2026-12-23
 order: 1
 ---
 
-**Public release R7.** One dataset links agronomic observations from Evidence
-for Resilient Agriculture (ERA) and Carob to gridded estimates of rainfall and
-temperature. Download from
+**Public release R7.** Try the [STAC rainfall notebook](/wikis/stac/) for a
+reproducible season comparison. One dataset links agronomic observations from
+Evidence for Resilient Agriculture (ERA) and Carob to gridded estimates of
+rainfall and temperature. Download from
 [Hugging Face](https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy)
 without signing in. Read the
 [licensing guide](https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/blob/30b0f350cae52774a069e26564fc2c9cf4fe343f/LICENSING.md)

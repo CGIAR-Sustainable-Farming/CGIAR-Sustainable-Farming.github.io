@@ -2,7 +2,7 @@
 title: How to use the SFP STAC catalogue
 description: Check catalogue coverage, follow links to data and verify what a map represents before using it.
 group: Data standards
-updated: 2026-12-18
+updated: 2026-12-23
 order: 3
 ---
 
@@ -14,10 +14,28 @@ spatial data by following links in a static JSON file.
 
 ## Check what is available
 
-On 18 December 2026, the [discovery list](/catalog.json) had six entries. These
-were ERA–Carob, ISRIC total and extractable phosphorus, NPKGRIDS, SoilGrids 2.0
-and MAPSPAM 2020. The public STAC root had no collections or items. A dataset
-can be available from its provider while its STAC metadata is under review.
+The [discovery list](/catalog.json) includes resources beyond the STAC tree. The
+[ERA–Carob R7 collection](/stac/era-carob-r7/collection.json) describes trial
+weather. Its core item contains 691,993 site-days and its non-commercial item
+contains 2,939. Each links to a different daily file and its own reuse
+conditions. The dates bound sparse observations. The collection box spans trial
+coordinates and the items have no polygon. Use the files to check coverage at a
+site.
+
+### Compare one season with local rainfall history
+
+Download the [Python notebook](/stac/ERA-Carob-climate.ipynb) and open it in
+Jupyter with requests, pyarrow and matplotlib. Run it from a directory without
+another catalog.json. It follows this site's static links, verifies R7 file
+sizes and hashes, and checks every day from planting to harvest. Default
+download is about 26 MB. The Nigerian example spans 113 days. Seasonal rainfall
+was 751.11 mm against a 1991–2020 average of 721.63 mm for matching windows.
+Daily values at file precision sum to 751.13 mm because the seasonal calculation
+rounds each day first.
+
+Review [credits and reuse](/wikis/era-carob/) before changing examples. Use the
+optional second example only for compatible non-commercial work. The
+[Explorer](/era-carob/) reads the published data directly.
 
 Run this example with Python 3. It reads only the root, lists the next available
 links and downloads no data files.

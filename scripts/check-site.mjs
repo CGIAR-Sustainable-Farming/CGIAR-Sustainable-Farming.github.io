@@ -3,7 +3,7 @@ import { existsSync, lstatSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parse } from "yaml";
 
-process.env.STANDARD_DIR = resolve(".cache/standard");
+process.env.STANDARD_DIR = resolve(".cache/validation");
 const { isHuggingFace } = await import(
   "../.cache/isric/.agents/skills/sfp-hugging-face/scripts/check.mjs"
 );
@@ -180,6 +180,62 @@ for (const [slug, property, conversion] of [
 const stac = JSON.parse(readFileSync("dist/stac/catalog.json", "utf8"));
 assert.equal(stac.type, "Catalog");
 assert.equal(stac.id, "sfp");
+// Bind the static weather mapping to the exact reviewed R7 distribution.
+const collectionLink = stac.links.find(
+  (link) =>
+    link.rel === "child" && link.href === "./era-carob-r7/collection.json",
+);
+assert.ok(collectionLink);
+const readStac = (path) =>
+  JSON.parse(readFileSync(resolve("dist/stac", path), "utf8"));
+const collection = readStac(collectionLink.href);
+assert.equal(collection.id, "era-carob-r7");
+assert.equal(collection.license, "other");
+const r7 = parse(readFileSync("dist/metadata/era-carob-sf001.yaml", "utf8"));
+const locations = new Map(
+  [...r7.data, ...r7.additional_assets].map((entry) => [
+    entry.locations[0].url,
+    entry,
+  ]),
+);
+function verifyAsset(asset) {
+  const entry = locations.get(asset.href);
+  assert.ok(entry, "Asset missing from R7 metadata");
+  assert.equal(asset["sfp:bytes"], entry.file_size);
+  assert.match(asset["sfp:sha256"], /^[a-f0-9]{64}$/);
+  if (entry.checksum)
+    assert.equal(entry.checksum, "sha256:" + asset["sfp:sha256"]);
+  return entry.name;
+}
+for (const asset of Object.values(collection.assets)) verifyAsset(asset);
+for (const key of ["core", "nc"]) {
+  assert.ok(
+    collection.links.some(
+      (link) => link.rel === "item" && link.href === "./" + key + ".json",
+    ),
+  );
+  const item = readStac(collection.id + "/" + key + ".json");
+  assert.equal(item.collection, collection.id);
+  assert.equal(item.properties["sfp:component"], key);
+  assert.equal(
+    verifyAsset(collection.assets[key + "-observations"]),
+    key + "-observations",
+  );
+  assert.equal(verifyAsset(item.assets.daily), key + "-trial-days");
+  for (const role of [
+    "sources",
+    "rights",
+    "notices",
+    "reuse",
+    "manifest",
+    "fields",
+  ])
+    assert.ok(verifyAsset(item.assets[role]).startsWith(key + "-"));
+}
+const notebook = readStac("ERA-Carob-climate.ipynb");
+assert.equal(notebook.nbformat, 4);
+assert.ok(notebook.cells.some((c) => c.cell_type === "code"));
+assert.ok(notebook.cells.every((c) => !c.outputs?.length));
 const home = readFileSync("dist/index.html", "utf8");
 assert.match(home, /Sustainable Farming/);
 assert.match(home, /under review/);

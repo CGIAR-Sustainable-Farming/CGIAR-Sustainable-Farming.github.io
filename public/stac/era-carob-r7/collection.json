@@ -1,0 +1,119 @@
+{
+  "stac_version": "1.1.0",
+  "type": "Collection",
+  "id": "era-carob-r7",
+  "title": "ERA–Carob R7 · Daily trial weather",
+  "description": "Daily gridded weather estimates for recorded trial windows. Two items separate core and non-commercial data. Dates and bounds describe the trial-day files only. Linked observation tables include unlinked rows. No continuous coverage or field precision is implied. Match site and date within a component. Keep missing values unknown. Public download. Use huggingface_hub.hf_hub_download with repo_type=\"dataset\", the revision after /resolve/ and the full component-relative filename. Never share credentials or temporary download links. The accompanying LICENSING.md and LICENCE-INDEX.csv map source terms to records. CIAT licenses its corrected ERA contribution and original core compilation work under CC BY 4.0. Underlying sources retain their own terms, including CC0 and CC BY. The ten non-commercial studies and CIAT’s covered adaptations of them use CC BY-NC-SA 4.0. Keep attribution, changes, provider notices and restrictions with extracts. Weather products have independent terms. No single licence covers all material. For 12,353 observations from 25 IFPRI datasets, report aggregates only, retain required citations and adaptation statements and respect exceptions. Row-level redistribution remains unconfirmed. The IITA bean study (27,368 observations) lists both CC BY 4.0 and an embargo ending 30 July 2027. The compilers treat CC BY 4.0 as provisional for those cases. Retain privacy protections on 4,641 observations in eight studies. Do not attempt re-identification.",
+  "license": "other",
+  "links": [
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.57967/hf/12670",
+      "type": "text/html"
+    },
+    {
+      "rel": "license",
+      "href": "https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/LICENSING.md",
+      "type": "text/markdown",
+      "title": "R7 rights by source and component"
+    },
+    {
+      "rel": "about",
+      "href": "https://cgiar-sustainable-farming.github.io/wikis/era-carob/",
+      "type": "text/html"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/30b0f350cae52774a069e26564fc2c9cf4fe343f/era-carob-sf001.yaml",
+      "type": "application/yaml"
+    },
+    {
+      "rel": "item",
+      "href": "./core.json",
+      "type": "application/geo+json",
+      "title": "Core trial days"
+    },
+    {
+      "rel": "item",
+      "href": "./nc.json",
+      "type": "application/geo+json",
+      "title": "Non-commercial trial days"
+    }
+  ],
+  "assets": {
+    "licensing": {
+      "href": "https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/LICENSING.md",
+      "title": "Licensing",
+      "type": "text/markdown",
+      "roles": ["metadata"],
+      "sfp:sha256": "02a082878843d77e2dea2d67c76ba32db55af59329a2a461646fb0398a89ad20",
+      "sfp:bytes": 7597
+    },
+    "licence-index": {
+      "href": "https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/LICENCE-INDEX.csv",
+      "title": "Licence index",
+      "type": "text/csv",
+      "roles": ["metadata"],
+      "sfp:sha256": "999c455e50d152175b9240adf162a74bee0748aee702dbd430ac886d79bd2751",
+      "sfp:bytes": 143340
+    },
+    "citation-cff": {
+      "href": "https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/CITATION.cff",
+      "title": "Citation cff",
+      "type": "text/plain",
+      "roles": ["metadata"],
+      "sfp:sha256": "0d3b2edde31fa5719c830ec5869b9deb6b0363c51f37059ba13ceb29405fafb6",
+      "sfp:bytes": 1660
+    },
+    "core-observations": {
+      "href": "https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/era-carob-climate.parquet",
+      "title": "Core observations",
+      "type": "application/vnd.apache.parquet",
+      "roles": ["data"],
+      "sfp:sha256": "2f1d1ab18cd6a6fd558322e77b1698c8cbbdba0a6a57e383cb86badd65e96681",
+      "sfp:bytes": 12073384
+    },
+    "core-privacy-md": {
+      "href": "https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/PRIVACY.md",
+      "title": "Core privacy md",
+      "type": "text/markdown",
+      "roles": ["metadata"],
+      "sfp:sha256": "3a2044fac9bc8d7a61f35bab3efdda6bc484f65ad795c09ef0b0949215fd1270",
+      "sfp:bytes": 4015
+    },
+    "core-exports-md": {
+      "href": "https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/EXPORTS.md",
+      "title": "Core exports md",
+      "type": "text/markdown",
+      "roles": ["metadata"],
+      "sfp:sha256": "0e6e799af46e95889ece38ef2d417faff46188c8b26a4d6de75f67ff1df9111e",
+      "sfp:bytes": 5043
+    },
+    "nc-observations": {
+      "href": "https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/non-commercial/observations.parquet",
+      "title": "Nc observations",
+      "type": "application/vnd.apache.parquet",
+      "roles": ["data"],
+      "sfp:sha256": "606b4145187348cbc0bdefeb32f2a30aa2bc2b326bdfcb6287d1ab13821fcc74",
+      "sfp:bytes": 548004
+    }
+  },
+  "extent": {
+    "spatial": {
+      "bbox": [[-110.1, -43.39, 172.28, 55.6500015258789]]
+    },
+    "temporal": {
+      "interval": [["1981-01-30T00:00:00Z", "2025-01-24T23:59:59Z"]]
+    }
+  }
+}
