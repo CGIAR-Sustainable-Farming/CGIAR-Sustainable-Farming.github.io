@@ -39,9 +39,11 @@ The [SFP catalogue](https://github.com/CGIAR-Sustainable-Farming/catalog)
 separates approved `records/` from `drafts/`. No CDH dataset is copied into SFP
 holdings by default. Links to upstream examples retain their CDH provenance.
 
-The site's `/catalog.json` uses Schema.org; it is not STAC. The
-[STAC root](/stac/catalog.json) is currently empty scaffolding. No dynamic STAC
-API is claimed. [ERA–Carob R7](/wikis/era-carob/) is public on Hugging Face.
-Formal SFP metadata remains under review. Populating STAC requires approved
-records, supported mappings and separate validation of extents, links and
-assets.
+The [discovery list](/catalog.json) uses Schema.org. The separate
+[static STAC catalogue](/stac/catalog.json) links to the
+[ERA–Carob
+R7](/wikis/era-carob/)
+trial weather collection. Its items distinguish the two components. The
+[notebook](/wikis/stac/) follows relative links to revision-pinned files on
+Hugging Face. There is no dynamic search service. Check catalogue approval,
+extents, links, rights and hashes before each update.

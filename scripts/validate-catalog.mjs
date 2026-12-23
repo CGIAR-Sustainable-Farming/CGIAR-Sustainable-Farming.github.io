@@ -1,7 +1,14 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { resolve } from "node:path";
 import { parse } from "yaml";
 
@@ -52,7 +59,24 @@ assert.equal(result.id, "era-carob-sf001");
 assert.ok(result.assets_inspected === 133 && review.score >= 8);
 assert.ok(!result.findings.some((f) => f.severity === "HIGH"));
 
-const options = { cwd: resolve(".cache/standard"), stdio: "inherit" };
+// Keep the pinned CDH implementation and schemas. Install only the runtime
+// dependencies of the YAML validator and the Hugging Face checker.
+const standard = resolve(".cache/standard");
+const runtime = resolve(".cache/validation");
+const readVersion = (dir) =>
+  JSON.parse(readFileSync(resolve(dir, "package.json"), "utf8")).version;
+assert.equal(
+  readVersion(standard),
+  readVersion("scripts/validator"),
+  "Review validation runtime for new CDH version",
+);
+rmSync(runtime, { recursive: true, force: true });
+mkdirSync(runtime, { recursive: true });
+for (const file of ["spec", "scripts/validate-yaml.js", "scripts/_ajv.js"])
+  cpSync(resolve(standard, file), resolve(runtime, file), { recursive: true });
+for (const file of ["package.json", "package-lock.json"])
+  cpSync(resolve("scripts/validator", file), resolve(runtime, file));
+const options = { cwd: runtime, stdio: "inherit" };
 execFileSync("npm", ["ci", "--ignore-scripts"], options);
 execFileSync(
   "node",

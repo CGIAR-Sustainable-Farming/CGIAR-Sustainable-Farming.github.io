@@ -54,10 +54,10 @@ without a dispatch event.
 with explicit gaps. The approved catalogue is initially empty. Schema success
 does not approve roles, licences or scientific claims.
 
-`/stac/catalog.json` is an empty STAC 1.1.0 Catalog scaffold, not a populated
-catalogue or search API. `/catalog.json` is Schema.org JSON-LD and is not STAC.
-ERA–Carob registration and a source-backed STAC mapping remain separate work; do
-not fabricate extents or observation dates.
+The static STAC 1.1.0 tree at /stac/catalog.json describes R7 trial weather. The
+separate discovery list at /catalog.json uses Schema.org. Check formal record
+approval before publishing the tree. Follow the STAC guide for the Python
+example. Keep the core and non-commercial items distinct.
 
 ## Content ownership and contribution
 
@@ -76,3 +76,14 @@ or credentials into these repositories.
   trademark rights are granted by the code licence.
 - Datasets: individual source licences and attribution apply; no blanket data
   licence or redistribution claim.
+
+## Validation dependencies
+
+The build runs the pinned CDH validator and schemas with a version-matched
+runtime lock in scripts/validator. Its dependencies cover YAML, JSON Schema,
+SPDX and the Hugging Face checker's Markdown parser. Update the runtime and
+rerun both audits when changing the standard. Use npm audit from
+scripts/validator and bun audit from the repository root.
+
+The CSS selector overrides keep the SVG optimiser on patched parser and DOM
+libraries. Review them when upgrading SVGO.

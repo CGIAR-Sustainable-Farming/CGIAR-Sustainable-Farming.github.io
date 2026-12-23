@@ -1,0 +1,103 @@
+{
+  "stac_version": "1.1.0",
+  "type": "Feature",
+  "id": "era-carob-r7-core",
+  "collection": "era-carob-r7",
+  "properties": {
+    "title": "Core trial days",
+    "description": "691,993 site-days at 2,091 site IDs. Date bounds refer to daily labels. Sparse point series have no single footprint. Use the coordinates in the file. Observe the IFPRI aggregate-only rule, IITA qualification and privacy rules. Apply source-specific terms.",
+    "datetime": null,
+    "start_datetime": "1981-01-30T00:00:00Z",
+    "end_datetime": "2025-01-24T23:59:59Z",
+    "sfp:component": "core",
+    "sfp:site_days": 691993,
+    "sfp:sites": 2091
+  },
+  "geometry": null,
+  "assets": {
+    "daily": {
+      "href": "https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/4ed19fadbecf70eac84fcb91c4735feffaa59d32/core/era-carob-daily.parquet",
+      "title": "Core trial days",
+      "type": "application/vnd.apache.parquet",
+      "roles": ["data"],
+      "sfp:sha256": "8e73eba1e402aa91172ae1c856b19084d09a5faa6d522d8cff7a6698b8fae31d",
+      "sfp:bytes": 12214537
+    },
+    "sources": {
+      "href": "https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/source-licences.csv",
+      "title": "Core source licences csv",
+      "type": "text/csv",
+      "roles": ["metadata"],
+      "sfp:sha256": "4ecde133b5e1686d75962d79d575c4420b1c5418dfcd3ad5188687ee0e7b30b5",
+      "sfp:bytes": 1688566
+    },
+    "notices": {
+      "href": "https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/NOTICES.md",
+      "title": "Core notices md",
+      "type": "text/markdown",
+      "roles": ["metadata"],
+      "sfp:sha256": "46b7fc77ed5a8a02ca6567e5713b8125f7e8ba69e431a7769828fae4479e813a",
+      "sfp:bytes": 6579
+    },
+    "reuse": {
+      "href": "https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/REUSE.md",
+      "title": "Core reuse md",
+      "type": "text/markdown",
+      "roles": ["metadata"],
+      "sfp:sha256": "ca140666a18908267e8a9058ce20e883efc10d07abc9aabc364efb8bb47e4114",
+      "sfp:bytes": 6827
+    },
+    "rights": {
+      "href": "https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/asset-rights.csv",
+      "title": "Core asset rights csv",
+      "type": "text/csv",
+      "roles": ["metadata"],
+      "sfp:sha256": "377e608ecd2408f0920041d98c6e423d1821d9a421e9ef7c61ca6c0fbc5ef674",
+      "sfp:bytes": 100343
+    },
+    "fields": {
+      "href": "https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/fields.csv",
+      "title": "Core fields csv",
+      "type": "text/csv",
+      "roles": ["metadata"],
+      "sfp:sha256": "b1e2792c08a55dbc985ce2b81dc3054992c1780fb0d1ddbae80833171882bac4",
+      "sfp:bytes": 59836
+    },
+    "manifest": {
+      "href": "https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/core/manifest.json",
+      "title": "Core manifest json",
+      "type": "application/json",
+      "roles": ["metadata"],
+      "sfp:sha256": "b35bec58f6d5a180f72c8fe8cd2bde77c6d6cda9b18b42cdb68c466cc43504aa",
+      "sfp:bytes": 43827
+    }
+  },
+  "links": [
+    {
+      "rel": "collection",
+      "href": "./collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "./collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "license",
+      "href": "https://huggingface.co/datasets/CGIAR-SFP/era-carob-agronomy/resolve/e7d103446e32062ebf750e43d5fc7d4687a4b259/LICENSING.md",
+      "type": "text/markdown",
+      "title": "R7 rights by source and component"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.57967/hf/12670",
+      "type": "text/html"
+    }
+  ]
+}
